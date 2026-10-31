@@ -9,8 +9,14 @@ export async function GET(
   const { slug } = await context.params;
 
   if (slug === 'cold-gas-lab') {
-    const zipPath = path.resolve('..', 'COLD-GAS-LAB.zip');
-    if (fs.existsSync(zipPath)) {
+    const candidates = [
+      path.resolve(process.cwd(), 'public', 'downloads', 'cold-gas-lab.zip'),
+      path.resolve('public', 'downloads', 'cold-gas-lab.zip'),
+      path.resolve('..', 'COLD-GAS-LAB.zip'),
+      path.resolve('COLD-GAS-LAB.zip'),
+    ];
+    const zipPath = candidates.find((p) => fs.existsSync(p));
+    if (zipPath) {
       const stat = fs.statSync(zipPath);
       const stream = fs.createReadStream(zipPath);
 
