@@ -9,12 +9,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#050608',
+        // Cuatro roles cromáticos esenciales
+        obsidian: '#08090B',
+        ivory: '#F4F1EA',
+        stone: {
+          light: '#FAF8F4',
+          DEFAULT: '#EAE5DB',
+          dark: '#D5CFC3',
+        },
+        copper: {
+          DEFAULT: '#C86D51',
+          hover: '#E07D5F',
+          dark: '#9B4E36',
+          muted: 'rgba(200, 109, 81, 0.12)',
+        },
+
+        // Mapeo retrocompatible para componentes del sistema
+        background: '#08090B',
         surface: {
           DEFAULT: '#0B0D12',
           base: '#0B0D12',
           elevated: '#11151E',
           secondary: '#161B26',
+          obsidian: '#08090B',
           ivory: '#F4F1EA',
           stone: '#EAE5DB',
           alabaster: '#FAF8F4',
@@ -56,6 +73,28 @@ const config: Config = {
         display: ['var(--font-display)', 'var(--font-jakarta)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-jakarta)', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
+      },
+      borderRadius: {
+        none: '0',
+        sm: '4px',
+        DEFAULT: '6px',
+        md: '8px',
+        lg: '12px',
+        xl: '16px',
+        '2xl': '24px',
+        full: '9999px',
+      },
+      transitionDuration: {
+        tap: '160ms',
+        panel: '240ms',
+        layout: '340ms',
+        follow: '120ms',
+      },
+      transitionTimingFunction: {
+        tap: 'cubic-bezier(0.2, 0.9, 0.3, 1)',
+        panel: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        layout: 'cubic-bezier(0.25, 1, 0.35, 1)',
+        follow: 'cubic-bezier(0.1, 0.9, 0.2, 1)',
       },
       boxShadow: {
         'architectural': '0 1px 0 0 rgba(255, 255, 255, 0.07) inset, 0 20px 40px -15px rgba(0, 0, 0, 0.7)',

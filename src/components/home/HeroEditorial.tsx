@@ -45,17 +45,17 @@ interface HeroEcosystemNode {
 const HERO_NODES: HeroEcosystemNode[] = [
   {
     id: 'zenithpulse',
-    code: 'NODE 01 // AUDIO ENGINE',
+    code: 'APLICACIÓN WINDOWS',
     title: 'ZenithPulse',
     domain: 'WinUI 3 · WASAPI Loopback · C# .NET 8',
     color: '#E58E3C',
-    badgeText: '0.78ms FFT',
+    badgeText: 'BETA',
     summary:
-      'Captura de audio en modo exclusivo sin hooks destructivos y analizador espectral Blackman-Harris de 2048 bins con overlay DirectX.',
+      'Captura de audio en modo exclusivo mediante WASAPI y analizador espectral Blackman-Harris de 2048 bins con aceleración por hardware.',
     metrics: [
-      { label: 'LATENCIA', value: '< 1.0 ms' },
-      { label: 'CPU LOAD', value: '~0.8%' },
-      { label: 'ESTADO', value: 'v0.9.4 Beta' },
+      { label: 'ESTADO', value: 'Beta pública' },
+      { label: 'TAMAÑO', value: '510 KB' },
+      { label: 'VERSIÓN', value: 'v0.9.4' },
     ],
     href: '/products/zenithpulse',
     cta: 'Inspeccionar ZenithPulse',
@@ -64,17 +64,17 @@ const HERO_NODES: HeroEcosystemNode[] = [
   },
   {
     id: 'alvryx-works',
-    code: 'NODE 02 // CLOUD HUB',
+    code: 'SERVICIO EN NUBE',
     title: 'Alvryx Works',
-    domain: 'Render Cloud · Fastify · HMAC-SHA256',
+    domain: 'Render Cloud · Fastify · REST API',
     color: '#10B981',
-    badgeText: '99.98% LIVE',
+    badgeText: 'EN LÍNEA',
     summary:
-      'Microservicio operativo en nube con monitoreo asíncrono de salud cada 60s, orquestación de webhooks autenticados y consola de telemetría.',
+      'Servicio operativo en la nube para supervisión de estado, orquestación de webhooks y telemetría de infraestructura.',
     metrics: [
-      { label: 'RESPUESTA', value: '24 ms' },
-      { label: 'UPTIME', value: '99.98%' },
-      { label: 'ESTADO', value: 'v1.4.2 Prod' },
+      { label: 'ESTADO', value: 'Operativo' },
+      { label: 'PLATAFORMA', value: 'Render Cloud' },
+      { label: 'VERSIÓN', value: 'v1.4.2' },
     ],
     href: '/products/alvryx-works',
     cta: 'Explorar Alvryx Works',
@@ -83,17 +83,17 @@ const HERO_NODES: HeroEcosystemNode[] = [
   },
   {
     id: 'cold-gas-lab',
-    code: 'NODE 03 // WEBGL PHYSICS',
+    code: 'SIMULADOR FÍSICO',
     title: 'Cold-Gas Lab 3D',
     domain: 'Three.js / WebGL · Integrador RK4',
     color: '#38BDF8',
-    badgeText: '60 FPS RK4',
+    badgeText: 'LABORATORIO',
     summary:
-      'Simulador aerotermodinámico de toberas isentrópicas De Laval (N₂, He, Ar) y dinámica orbital con paquete ZIP portable 100% verificable.',
+      'Simulador aerotermodinámico de toberas isentrópicas y dinámica orbital con paquete portable descargable.',
     metrics: [
-      { label: 'INTEGRADOR', value: 'RK4 4to Orden' },
-      { label: 'PAQUETE', value: '209.9 KB ZIP' },
-      { label: 'ESTADO', value: 'v1.2.0 Verif.' },
+      { label: 'ESTADO', value: 'Verificado' },
+      { label: 'TAMAÑO', value: '214 KB ZIP' },
+      { label: 'VERSIÓN', value: 'v1.2.0' },
     ],
     href: '/products/cold-gas-lab',
     cta: 'Abrir Cold-Gas Lab 3D',
@@ -102,17 +102,17 @@ const HERO_NODES: HeroEcosystemNode[] = [
   },
   {
     id: 'sha256-vault',
-    code: 'NODE 04 // CRYPTOGRAPHIC VAULT',
-    title: 'FIPS 180-4 & Stream Guard',
-    domain: 'Web Crypto SHA-256 · PE/MZ Header Guard',
+    code: 'SEGURIDAD CRIPTOGRÁFICA',
+    title: 'Verificador SHA-256',
+    domain: 'Web Crypto API · Validación Local',
     color: '#C86D51',
-    badgeText: 'ZERO-TRUST',
+    badgeText: 'SHA-256',
     summary:
-      'Arquitectura de distribución soberana con validación server-side de cabeceras ejecutables MZ/ZIP, URLs firmadas GCS V4 (15m) y verificador local.',
+      'Verificación de integridad de archivos directamente en el navegador mediante sumas criptográficas calculadas en memoria.',
     metrics: [
       { label: 'ALGORITMO', value: 'SHA-256' },
-      { label: 'TTL FIRMA', value: '900 seg' },
-      { label: 'TELEMETRÍA', value: '0% Comercial' },
+      { label: 'CÓMPUTO', value: 'En navegador' },
+      { label: 'PRIVACIDAD', value: '100% Local' },
     ],
     href: '/downloads#verifier',
     cta: 'Abrir Verificador SHA-256',
@@ -197,28 +197,28 @@ export function HeroEditorial() {
   const introDelay = skipFullIntro || prefersReducedMotion ? 0 : 0.06;
 
   return (
-    <section className="relative w-full border-b border-border bg-[#050608] overflow-hidden">
+    <section className="relative w-full border-b border-border bg-[#08090B] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Metadata Telemetry Bar */}
+        {/* Top Metadata Bar */}
         <div className="py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-text-tertiary">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-text-primary font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>NEXORA // ECOSYSTEM v3.4</span>
+              <span>NEXORA · ECOSISTEMA DIGITAL</span>
             </span>
             <span>·</span>
             <span className="uppercase tracking-[0.16em] text-text-secondary">
-              YOUR DIGITAL ECOSYSTEM BY ALVRYX SYSTEMS
+              ALVRYX SYSTEMS
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-domain-zenith">WINUI 3</span>
+            <span className="text-domain-zenith">WINDOWS</span>
             <span>·</span>
             <span className="text-domain-works">RENDER CLOUD</span>
             <span>·</span>
-            <span className="text-domain-coldgas">WEBGL RK4</span>
+            <span className="text-domain-coldgas">WEBGL 3D</span>
             <span className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline text-text-secondary">FIPS 180-4 SHA-256</span>
+            <span className="hidden sm:inline text-text-secondary">SHA-256 VERIFICABLE</span>
           </div>
         </div>
 
@@ -239,18 +239,18 @@ export function HeroEditorial() {
                 <div className="flex flex-col justify-center">
                   <NexoraWordmarkSvg height={19} color="#F4F2ED" />
                   <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-text-secondary mt-1.5">
-                    ARQUITECTURA SOBERANA DE SOFTWARE · BY ALVRYX
+                    ARQUITECTURA DE SOFTWARE · ALVRYX
                   </span>
                 </div>
               </motion.div>
 
-              {/* Stage 2: Monumental Editorial Headline */}
+              {/* Stage 2: Monumental Editorial Headline (7 words max 8 words) */}
               <div className="space-y-5">
                 <KineticHeading
                   as="h1"
                   delay={introDelay + 0.12}
-                  accentWords={['nativo,', 'física', 'criptográfica.']}
-                  text="Ingeniería de software nativo, física computacional y distribución con precisión criptográfica."
+                  accentWords={['física', 'verificable.']}
+                  text="Software nativo, física computacional y arquitectura verificable."
                   className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-text-primary tracking-[-0.035em] leading-[1.05]"
                 />
 
@@ -260,8 +260,8 @@ export function HeroEditorial() {
                   transition={{ duration: 0.45, delay: introDelay + 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl"
                 >
-                  <strong className="text-text-primary font-semibold">NEXORA</strong> reúne en una arquitectura cohesiva los sistemas creados por{' '}
-                  <strong className="text-text-primary font-semibold">Alvryx</strong>: procesamiento acústico sub-milisegundo en C# y WinUI 3, microservicios operativos en la nube, simulación orbital WebGL y artefactos verificados con sumas SHA-256.
+                  <strong className="text-text-primary font-semibold">NEXORA</strong> reúne las aplicaciones desarrolladas por{' '}
+                  <strong className="text-text-primary font-semibold">Alvryx</strong>: análisis acústico en Windows, simulación orbital y distribución protegida con sumas criptográficas.
                 </motion.p>
               </div>
             </div>
@@ -367,11 +367,11 @@ export function HeroEditorial() {
                   style={{ backgroundColor: activeNode.color }}
                 />
                 <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-text-primary font-semibold">
-                  TOPOLOGÍA INTERACTIVA DEL ECOSISTEMA
+                  COMPONENTES DEL SISTEMA
                 </span>
               </div>
               <span className="font-mono text-[10px] text-text-secondary px-2 py-0.5 rounded bg-surface border border-border">
-                4 NODOS ACTIVOS
+                4 MÓDULOS
               </span>
             </div>
 

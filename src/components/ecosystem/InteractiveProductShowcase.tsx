@@ -76,7 +76,7 @@ export function InteractiveProductShowcase() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
             <span className="w-2 h-2 rounded-full bg-surface-ivory" />
-            <span>01 // OBJETOS DIGITALES &amp; SIMULACIÓN EN VIVO</span>
+            <span>PRODUCTOS DEL ECOSISTEMA</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
             Ecosistema de Productos con Identidad Propia
@@ -143,7 +143,7 @@ export function InteractiveProductShowcase() {
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
                 <span className="font-mono text-xs uppercase tracking-widest text-text-tertiary block">
-                  CINEMÁTICA ESPACIAL // FANNING STUDIO STACK
+                  VISTA EN ABANICO
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-text-primary mt-1">
                   Selecciona una tarjeta del abanico para traer su arquitectura al frente
@@ -283,7 +283,7 @@ export function InteractiveProductShowcase() {
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 font-mono text-xs text-domain-zenith uppercase tracking-widest font-semibold">
                         <Radio className="w-3.5 h-3.5" />
-                        <span>SYS-01 · WINUI 3 NATIVE AUDIO</span>
+                        <span>AUDIO NATIVO EN WINDOWS</span>
                       </span>
                       <Badge variant="amber">{zenith.status} · {zenith.version}</Badge>
                     </div>
@@ -378,9 +378,9 @@ export function InteractiveProductShowcase() {
                       <div className="p-6 min-h-[310px] flex flex-col justify-between bg-[#090C12]">
                         <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs">
                           <span className="text-text-primary font-semibold">
-                            ZENITHPULSE HUD // {fftWindow.toUpperCase()} 2048-BIN FFT
+                            ZENITHPULSE HUD · {fftWindow.toUpperCase()} 2048-BIN FFT
                           </span>
-                          <span className="text-emerald-400">0.78ms FRAME TIME</span>
+                          <span className="text-emerald-400">WASAPI EXCLUSIVO</span>
                         </div>
 
                         <div className="my-5">
@@ -557,7 +557,7 @@ export function InteractiveProductShowcase() {
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <span className="inline-flex items-center gap-2 font-mono text-xs text-domain-works uppercase tracking-wider font-semibold">
                       <span className="w-2 h-2 rounded-full bg-domain-works animate-pulse" />
-                      <span>SYS-02 · CLOUD INFRASTRUCTURE</span>
+                      <span>INFRAESTRUCTURA CLOUD</span>
                     </span>
                     <Badge variant="emerald">Operativo · {alvryxWorks.version}</Badge>
                   </div>
@@ -579,7 +579,7 @@ export function InteractiveProductShowcase() {
                   <div className="p-4 rounded-lg bg-[#070A0F] border border-emerald-500/30 space-y-3">
                     <div className="flex items-center justify-between font-mono text-[11px]">
                       <span className="text-emerald-400 font-semibold">
-                        NODO RENDER // srv-dbf5t5jrjlhs73fk1580
+                        SERVICIO EN RENDER CLOUD
                       </span>
                       <button
                         type="button"
@@ -595,8 +595,8 @@ export function InteractiveProductShowcase() {
                         <span className="text-emerald-400 font-bold">{lastLatency} ms</span>
                       </div>
                       <div className="p-2 rounded bg-background border border-border">
-                        <span className="text-[10px] text-text-tertiary block">UPTIME</span>
-                        <span className="text-text-primary font-bold">99.98%</span>
+                        <span className="text-[10px] text-text-tertiary block">ESTADO</span>
+                        <span className="text-text-primary font-bold">Activo</span>
                       </div>
                       <div className="p-2 rounded bg-background border border-border">
                         <span className="text-[10px] text-text-tertiary block">SONDEOS</span>
@@ -638,7 +638,7 @@ export function InteractiveProductShowcase() {
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <span className="inline-flex items-center gap-2 font-mono text-xs text-domain-coldgas uppercase tracking-wider font-semibold">
                       <Gauge className="w-3.5 h-3.5" />
-                      <span>SYS-03 · WEBGL PROPULSION SIMULATOR</span>
+                      <span>SIMULACIÓN FÍSICA WEBGL</span>
                     </span>
                     <Badge variant="emerald">Descarga Verificada · v{coldGas.version}</Badge>
                   </div>

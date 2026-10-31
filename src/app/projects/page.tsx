@@ -289,7 +289,7 @@ export const NEXORA_SPRING_TOKEN = {
               >
                 <div className="lg:col-span-8 space-y-4">
                   <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                    <span className="text-accent font-bold">EXP-0{index + 1}</span>
+                    <span className="text-accent font-bold">PROYECTO 0{index + 1}</span>
                     <span className="text-text-tertiary">·</span>
                     <span className="text-text-secondary">{project.category}</span>
                     <Badge variant="neutral">{project.status}</Badge>

@@ -35,7 +35,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
         aria-label="Esquema espectral FFT de ZenithPulse"
       >
         <text x="12" y="20" fill="#E58E3C" fontSize="9" fontFamily="monospace" fontWeight="bold">
-          SYS-01 // WASAPI LOOPBACK → 2048-BIN FFT
+          WASAPI LOOPBACK · ESPECTROGRAMA FFT
         </text>
         {[24, 38, 64, 92, 110, 86, 72, 98, 114, 80, 58, 46, 74, 88, 62, 44, 32, 26, 20, 14].map(
           (h, idx) => (
@@ -64,7 +64,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
         aria-label="Esquema de topología cloud de Alvryx Works"
       >
         <text x="12" y="20" fill="#10B981" fontSize="9" fontFamily="monospace" fontWeight="bold">
-          SYS-02 // RENDER CLOUD MICROSERVICE NODE
+          RENDER CLOUD · SERVICIO REST
         </text>
         <rect x="24" y="54" width="92" height="72" rx="6" fill="#11151E" stroke="#2E3646" />
         <text x="70" y="88" fill="#F4F2ED" fontSize="9" fontFamily="monospace" textAnchor="middle">
@@ -98,7 +98,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
           ALVRYX WORKS
         </text>
         <text x="200" y="102" fill="#10B981" fontSize="8.5" fontFamily="monospace" textAnchor="middle">
-          24ms RESPONSE
+          OPERATIVO
         </text>
 
         <line x1="252" y1="90" x2="280" y2="90" stroke="#10B981" strokeWidth="1.5" />
@@ -118,7 +118,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
       aria-label="Esquema de tobera De Laval en Cold-Gas Lab 3D"
     >
       <text x="12" y="20" fill="#38BDF8" fontSize="9" fontFamily="monospace" fontWeight="bold">
-        SYS-03 // DE LAVAL ISENTROPIC EXPANSION (RK4)
+        EXPANSIÓN ISENTRÓPICA DE LAVAL (RK4)
       </text>
       <polygon points="136,74 330,30 330,158 136,114" fill="#38BDF8" fillOpacity="0.14" />
       <path
@@ -232,7 +232,7 @@ export default function ProductsPage() {
                   <div className="lg:col-span-4 space-y-4">
                     <div className="flex items-center justify-between font-mono text-xs">
                       <span className={`font-bold ${domainClass.split(' ')[0]}`}>
-                        SYS-0{index + 1} · {product.category.toUpperCase()}
+                        {product.category.toUpperCase()}
                       </span>
                       {getStatusBadge(product.status)}
                     </div>

@@ -51,7 +51,7 @@ export default function HomePage() {
               <div className="space-y-3 max-w-3xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.16em]">
                   <Compass className="w-3.5 h-3.5 text-accent" />
-                  <span>02 // COMPOSICIÓN EDITORIAL &amp; INGENIERÍA DE INTERACCIÓN</span>
+                  <span>LABORATORIO EXPERIMENTAL</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink-primary leading-[1.06]">
                   Tipografía calculada en memoria y experimentos de física a 120Hz.
@@ -78,7 +78,7 @@ export default function HomePage() {
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                       <span className="inline-flex items-center gap-2 text-[#9B4E36] font-bold">
                         <Cpu className="w-3.5 h-3.5" />
-                        <span>PROYECTO ANCLA // EXP-01 · {anchorProject.category.toUpperCase()}</span>
+                        <span>PROYECTO DESTACADO · {anchorProject.category.toUpperCase()}</span>
                       </span>
                       <span className="px-2.5 py-0.5 rounded bg-ink-primary text-surface-ivory text-[10px] uppercase tracking-wider">
                         {anchorProject.status}
@@ -95,7 +95,7 @@ export default function HomePage() {
 
                     <div className="p-4 rounded-xl bg-surface-ivory border border-border-stone space-y-2">
                       <div className="font-mono text-[10px] uppercase tracking-wider text-ink-tertiary">
-                        ARQUITECTURA INTERNA VERIFICADA
+                        ARQUITECTURA INTERNA
                       </div>
                       <p className="text-xs text-ink-secondary leading-relaxed">
                         {anchorProject.details}
@@ -150,7 +150,7 @@ export default function HomePage() {
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between font-mono text-xs">
                         <span className="text-[#9B4E36] font-bold">
-                          EXP-0{index + 2} · {proj.category.toUpperCase()}
+                          {proj.category.toUpperCase()}
                         </span>
                         <span className="px-2 py-0.5 rounded bg-surface-stone text-ink-primary text-[10px]">
                           {proj.status}
@@ -214,7 +214,7 @@ export default function HomePage() {
           <div className="space-y-10">
             <div className="max-w-3xl space-y-3">
               <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
-                03 // ARQUITECTURA CONECTADA DEL SISTEMA
+                ARQUITECTURA DEL SISTEMA
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
                 Mapa de Módulos, Distribución Criptográfica y Autoría
@@ -232,7 +232,7 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-2">
                 <div className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                  04 // IDENTIDAD VISUAL &amp; GEOMETRÍA VECTORIAL
+                  IDENTIDAD VISUAL
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
                   Hoja de Identidad NEXORA sobre Sustratos Claros y Oscuros
@@ -257,7 +257,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center p-8 sm:p-12 rounded-2xl bg-surface-alabaster border border-border-stone shadow-editorial-light">
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.16em]">
-                  <span>05 // AUTORÍA E INGENIERÍA · ALVRYX</span>
+                  <span>AUTORÍA E INGENIERÍA · ALVRYX</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-[1.08] text-ink-primary">
                   Construido con obsesión por el rendimiento nativo, la claridad visual y la verdad técnica.
@@ -312,7 +312,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between border-b border-border-stone pb-4">
                   <div>
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold block">
-                      06 // DOCUMENTACIÓN EDITORIAL
+                      DOCUMENTACIÓN TÉCNICA
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary mt-1">
                       Especificaciones y Manuales Técnicos
@@ -360,7 +360,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between border-b border-border-stone pb-4">
                   <div>
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold block">
-                      07 // HISTORIAL DE VERSIONES
+                      REGISTRO DE CAMBIOS
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary mt-1">
                       Registro de Lanzamientos

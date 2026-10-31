@@ -61,14 +61,14 @@ export default function NotFound() {
                 href="/products/zenithpulse"
                 className="p-3.5 rounded-lg bg-surface hover:bg-surface-elevated border border-border hover:border-amber-500/40 transition-colors"
               >
-                <span className="text-[10px] text-domain-zenith block">SYS-01</span>
+                <span className="text-[10px] text-domain-zenith block">WINDOWS</span>
                 <span className="text-text-primary font-semibold">ZenithPulse →</span>
               </Link>
               <Link
                 href="/products/cold-gas-lab"
                 className="p-3.5 rounded-lg bg-surface hover:bg-surface-elevated border border-border hover:border-sky-500/40 transition-colors"
               >
-                <span className="text-[10px] text-domain-coldgas block">SYS-03</span>
+                <span className="text-[10px] text-domain-coldgas block">WEBGL 3D</span>
                 <span className="text-text-primary font-semibold">Cold-Gas Lab 3D →</span>
               </Link>
               <Link

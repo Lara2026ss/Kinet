@@ -25,7 +25,7 @@ interface EcosystemNode {
 const ECOSYSTEM_NODES: EcosystemNode[] = [
   {
     id: 'products',
-    code: 'NODE 01 // PRODUCTOS',
+    code: 'PRODUCTOS',
     title: 'Software & Aplicaciones',
     role: 'Ejecución Nativa, Cloud & Simulación',
     summary:
@@ -38,7 +38,7 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
   },
   {
     id: 'projects',
-    code: 'NODE 02 // PROYECTOS',
+    code: 'PROYECTOS',
     title: 'Laboratorio de Ingeniería',
     role: 'Investigación Aplicada & Prototipos',
     summary:
@@ -51,9 +51,9 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
   },
   {
     id: 'distribution',
-    code: 'NODE 03 // DISTRIBUCIÓN',
+    code: 'DISTRIBUCIÓN',
     title: 'Centro de Descargas',
-    role: 'Entrega Binaria & Verificación FIPS 180-4',
+    role: 'Entrega Binaria & Verificación Criptográfica',
     summary:
       'Canal de distribución con validación server-side de cabeceras PE/MZ, URLs firmadas de 15 minutos y calculador local SHA-256 mediante Web Crypto API.',
     specs: ['Stream Guard PE/ZIP', 'GCS V4 Signed URLs', 'Verificador Local SHA-256'],
@@ -64,7 +64,7 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
   },
   {
     id: 'documentation',
-    code: 'NODE 04 // DOCUMENTACIÓN',
+    code: 'DOCUMENTACIÓN',
     title: 'Manuales & Especificaciones',
     role: 'Arquitectura, Ecuaciones & Auditoría',
     summary:
@@ -77,7 +77,7 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
   },
   {
     id: 'alvryx',
-    code: 'NODE 05 // AUTORÍA',
+    code: 'AUTORÍA',
     title: 'Alvryx (Creador)',
     role: 'Dirección Técnica & Arquitectura',
     summary:

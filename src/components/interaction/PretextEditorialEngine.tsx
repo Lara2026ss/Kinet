@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Sliders, Cpu, RotateCcw, Sparkles } from 'lucide-react';
+import { Sliders, Cpu, RotateCcw } from 'lucide-react';
 
 interface MeasuredWord {
   text: string;
@@ -221,23 +221,21 @@ export function PretextEditorialEngine() {
           className="lg:col-span-8 p-6 sm:p-8 bg-surface-ivory bg-editorial-stone-grid relative select-none cursor-crosshair overflow-hidden"
           style={{ minHeight: Math.max(300, layoutResult.totalHeight + 48) }}
         >
-          {/* Floating Exclusion Core (Draggable / Pointer-Reactive) */}
+          {/* Floating Obstacle Core (Interactive / Pointer-Reactive) */}
           <div
             style={{
               width: orbRadius * 2,
               height: orbRadius * 2,
               transform: `translate3d(${orbPos.x - orbRadius + 24}px, ${orbPos.y - orbRadius + 24}px, 0)`,
             }}
-            className="pointer-events-none absolute top-0 left-0 rounded-full bg-[#090B0F] text-[#F4F1EA] border-2 border-[#C86D51] shadow-[0_18px_40px_rgba(9,11,15,0.28)] flex flex-col items-center justify-center text-center p-2 z-20 transition-transform duration-75 ease-out"
+            className="pointer-events-none absolute top-0 left-0 rounded-full bg-[#08090B] text-[#F4F1EA] border border-[#C86D51] shadow-[0_14px_32px_rgba(9,11,15,0.22)] flex flex-col items-center justify-center text-center p-2 z-20 transition-transform duration-75 ease-out"
           >
-            <Sparkles className="w-4 h-4 text-[#C86D51] mb-1" />
-            <span className="font-mono text-[9px] uppercase tracking-widest text-[#C86D51] font-bold">
-              EXCLUSION ORB
+            <span className="font-mono text-[9px] uppercase tracking-wider text-[#C86D51] font-semibold">
+              OBSTÁCULO
             </span>
-            <span className="font-mono text-[10px] text-[#F4F1EA]">
-              X:{Math.round(orbPos.x)} Y:{Math.round(orbPos.y)}
+            <span className="font-mono text-[9.5px] text-[#F4F1EA]">
+              R = {orbRadius}px
             </span>
-            <span className="font-mono text-[9px] text-[#9BA2B0]">R={orbRadius}px</span>
           </div>
 
           {/* Arithmetically Positioned Text Lines */}
@@ -254,12 +252,9 @@ export function PretextEditorialEngine() {
                   fontSize: `${fontSize}px`,
                   lineHeight: `${layoutResult.lineHeight}px`,
                 }}
-                className="absolute top-0 left-0 whitespace-nowrap font-sans font-medium text-ink-primary tracking-[-0.01em] flex items-center gap-2"
+                className="absolute top-0 left-0 whitespace-nowrap font-sans font-medium text-ink-primary tracking-[-0.01em]"
               >
                 <span>{line.text}</span>
-                <span className="font-mono text-[9px] text-ink-tertiary opacity-55 hidden sm:inline">
-                  [{line.usedWidth}px]
-                </span>
               </div>
             ))}
           </div>
