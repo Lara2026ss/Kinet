@@ -1,0 +1,27 @@
+{
+  "name": "NEXORA — Your Digital Ecosystem by Alvryx",
+  "short_name": "NEXORA",
+  "description": "Ecosistema digital de ingeniería por Alvryx: software nativo, simulaciones físicas, microservicios y descargas verificadas mediante SHA-256.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#C86D51",
+  "icons": [
+    {
+      "src": "/brand/nexora-favicon-16.svg",
+      "sizes": "16x16",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/brand/nexora-favicon-32.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/brand/nexora-app-icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

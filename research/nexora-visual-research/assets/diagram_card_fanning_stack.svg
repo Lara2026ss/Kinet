@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%" style="background:#07090e; font-family:'JetBrains Mono', monospace;">
+  <defs>
+    <linearGradient id="cardA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cardB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0a0f1d"/>
+    </linearGradient>
+    <linearGradient id="cardC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="520" fill="#07090e"/>
+  <text x="40" y="42" fill="#f8fafc" font-size="18" font-weight="bold" letter-spacing="1">FANNING 3D ISOMETRIC STACK &amp; PARALLAX KINEMATICS</text>
+  <text x="40" y="64" fill="#64748b" font-size="12">Reverse-engineered from 'The whole f*cking studio' 20-repo physics stack reference</text>
+
+  <g transform="translate(180, 110)">
+    <!-- Card 1 -->
+    <g transform="translate(0, 70) rotate(-16) scale(0.85)" opacity="0.6">
+      <rect x="0" y="0" width="240" height="300" rx="16" fill="url(#cardA)" stroke="#475569" stroke-width="1.5"/>
+      <text x="24" y="80" fill="#cbd5e1" font-size="18" font-weight="bold">Lottie Vector</text>
+      <text x="24" y="105" fill="#64748b" font-size="12">Motion Layer</text>
+      <circle cx="120" cy="180" r="45" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="4,4"/>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(340, 100) rotate(14) scale(0.9)" opacity="0.75">
+      <rect x="0" y="0" width="240" height="300" rx="16" fill="url(#cardB)" stroke="#334155" stroke-width="1.5"/>
+      <text x="24" y="80" fill="#cbd5e1" font-size="18" font-weight="bold">Jolt Physics</text>
+      <text x="24" y="105" fill="#64748b" font-size="12">Rigid Body Engine</text>
+      <rect x="80" y="140" width="80" height="80" rx="8" fill="none" stroke="#34d399" stroke-width="2"/>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(110, 40) rotate(-6) scale(0.95)" opacity="0.9">
+      <rect x="0" y="0" width="250" height="310" rx="16" fill="url(#cardC)" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="24" y="80" fill="#ffffff" font-size="18" font-weight="bold">Three.quarks</text>
+      <text x="24" y="105" fill="#94a3b8" font-size="12">GPU Particle System</text>
+      <circle cx="125" cy="190" r="50" fill="none" stroke="#a5b4fc" stroke-width="1"/>
+    </g>
+
+    <!-- Card 4: Foreground Focus -->
+    <g transform="translate(230, 20) rotate(1)">
+      <rect x="0" y="0" width="260" height="320" rx="18" fill="#0d1424" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="24" y="24" width="80" height="14" rx="7" fill="#0284c7"/>
+      <text x="32" y="35" fill="#f0f9ff" font-size="10" font-weight="bold">MCP ACTIVE</text>
+      <text x="24" y="80" fill="#ffffff" font-size="20" font-weight="bold">MCP for Blender</text>
+      <text x="24" y="104" fill="#38bdf8" font-size="12">Claude-controlled 3D scenes</text>
+      
+      <g transform="translate(130, 190)" stroke="#e2e8f0" stroke-width="2" fill="none">
+        <polygon points="0,-35 30,-18 30,18 0,35 -30,18 -30,-18" stroke="#38bdf8" fill="#0284c7" fill-opacity="0.1"/>
+        <line x1="0" y1="-35" x2="0" y2="35" stroke="#38bdf8" stroke-opacity="0.6"/>
+      </g>
+      
+      <rect x="24" y="260" width="212" height="36" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+      <text x="130" y="283" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">Inspect Node ↗</text>
+    </g>
+  </g>
+
+  <g transform="translate(60, 460)">
+    <rect x="0" y="0" width="840" height="40" rx="8" fill="#0b0f19" stroke="#1e293b" stroke-width="1"/>
+    <text x="20" y="25" fill="#94a3b8" font-size="11">Rotational Transform: rotateZ(i * 7deg - offset) | Perspective: 1200px | Spring: stiffness 280, damping 24</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // ==============================================================
+    // 1. ZONA INMUTABLE: Bucket privado para releases
+    // Bloqueo total de clientes en lectura y escritura.
+    // Descargas operadas exclusivamente mediante URLs firmadas GCS V4 generadas por el servidor.
+    // ==============================================================
+    match /releases/immutable/{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // ==============================================================
+    // 2. ZONA PENDIENTE: Subidas autorizadas de administradores
+    // - Lectura permitida a administradores
+    // - Escritura permitida EXCLUSIVAMENTE cuando resource == null (nueva creación)
+    // - Sobrescritura de objetos existentes BLOQUEADA (resource != null es denegado)
+    // - Eliminación directa de clientes BLOQUEADA (gestionada vía Admin SDK en backend)
+    // - Validación de tamaño (<= 250 MB) y tipos admitidos
+    // ==============================================================
+    match /uploads/pending/{uploadId}/{filename} {
+      allow read: if isAdmin();
+      allow write: if isAdmin() 
+                   && resource == null 
+                   && request.resource.size <= 250 * 1024 * 1024
+                   && (request.resource.contentType == 'application/x-msdownload' 
+                       || request.resource.contentType == 'application/zip'
+                       || request.resource.contentType == 'application/octet-stream'
+                       || request.resource.contentType == 'application/vnd.microsoft.portable-executable');
+    }
+
+    // ==============================================================
+    // 3. ASSETS PÚBLICOS DE INTERFAZ (Logos, capturas)
+    // ==============================================================
+    match /assets/public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Bloqueo total por defecto
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

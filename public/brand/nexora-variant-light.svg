@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284 48" width="284" height="48" fill="none" role="img" aria-label="NEXORA — Light Lockup">
+  <title>NEXORA — Light Variation</title>
+  <g transform="translate(0, 2) scale(0.6875)">
+    
+  <!-- Left Monolithic Tower + Upper Lintel Cantilever -->
+  <path fill="#0A0B0E" d="M 8 56 L 8 14 L 16 6 L 44 6 L 44 16 L 20 16 L 20 56 L 8 56 Z"/>
+  <!-- Right Monolithic Tower + Lower Threshold -->
+  <path fill="#0A0B0E" d="M 56 8 L 56 50 L 48 58 L 25 58 L 29.5 48 L 44 48 L 44 8 L 56 8 Z"/>
+  <!-- Central Kinetic Diagonal Nexus Beam (Piercing the Negative Portal with 3px Optical Gaps) -->
+  <polygon fill="#0A0B0E" points="24,20 35,20 40,44 29,44"/>
+
+  </g>
+  <rect x="54" y="8" width="1.25" height="32" fill="#B85A3E" opacity="0.9"/>
+  <g transform="translate(66, 8) scale(1)">
+    
+  <!-- N (x: 2..24) -->
+  <path fill="#0A0B0E" d="M 2 28 L 2 4 L 7.4 4 L 19.0 19.8 L 19.0 4 L 24 4 L 24 28 L 18.6 28 L 7.0 12.2 L 7.0 28 L 2 28 Z"/>
+  <!-- E (x: 36..56) -->
+  <path fill="#0A0B0E" d="M 36 28 L 36 4 L 56 4 L 56 8.4 L 41.0 8.4 L 41.0 13.8 L 53.0 13.8 L 53.0 18.0 L 41.0 18.0 L 41.0 23.6 L 56 23.6 L 56 28 L 36 28 Z"/>
+  <!-- X (x: 67..91) -->
+  <path fill="#0A0B0E" d="M 66.8 28 L 76.2 15.8 L 67.6 4 L 73.4 4 L 79.2 12.3 L 85.0 4 L 90.8 4 L 82.2 15.8 L 91.6 28 L 85.8 28 L 79.2 19.2 L 72.6 28 L 66.8 28 Z"/>
+  <!-- O (x: 102..128) — Architectural Octagonal-Superellipse Ring -->
+  <path fill="#0A0B0E" fill-rule="evenodd" clip-rule="evenodd" d="
+    M 109.5 4 L 120.5 4 L 128 11.2 L 128 20.8 L 120.5 28 L 109.5 28 L 102 20.8 L 102 11.2 L 109.5 4 Z
+    M 111.5 8.4 L 107.0 12.8 L 107.0 19.2 L 111.5 23.6 L 118.5 23.6 L 123.0 19.2 L 123.0 12.8 L 118.5 8.4 L 111.5 8.4 Z
+  "/>
+  <!-- R (x: 140..164) -->
+  <path fill="#0A0B0E" fill-rule="evenodd" clip-rule="evenodd" d="
+    M 140 28 L 140 4 L 154.5 4 L 162.5 10.5 L 162.5 14.5 L 157.0 18.8 L 163.8 28 L 158.0 28 L 151.8 19.4 L 145.0 19.4 L 145.0 28 L 140 28 Z
+    M 145.0 8.4 L 145.0 15.2 L 153.2 15.2 L 157.2 12.4 L 157.2 11.2 L 153.2 8.4 L 145.0 8.4 Z
+  "/>
+  <!-- A (x: 173..200) — Architectural Open-Bridge A -->
+  <path fill="#0A0B0E" d="
+    M 183.4 4 L 189.6 4 L 200 28 L 194.4 28 L 186.5 9.2 L 178.6 28 L 173 28 L 183.4 4 Z
+  "/>
+  <polygon fill="#0A0B0E" points="181.2,19.5 191.8,19.5 193.4,23.5 179.6,23.5"/>
+
+  </g>
+</svg>

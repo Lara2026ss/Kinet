@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA v3.4 — Dirección 3: Neo-Technic Cyber-Glass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cyber: #05070B;
+      --glass-surface: rgba(14, 18, 27, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --copper-core: #C86D51;
+      --copper-neon: #FF6B3D;
+      --cyan-subtle: #38BDF8;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cyber);
+      color: #E2E8F0;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-mono-data {
+      font-family: 'Geist Mono', monospace;
+    }
+    /* Sustrato Texturizado Procedimental */
+    .cyber-substrate {
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(200, 109, 81, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 100% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    .cyber-glass {
+      background: var(--glass-surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+        0 16px 40px -8px rgba(0, 0, 0, 0.7);
+    }
+    .cyber-glass-glow {
+      position: relative;
+    }
+    .cyber-glass-glow::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 107, 61, 0.6) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(56, 189, 248, 0.3) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="cyber-substrate min-h-screen">
+  <!-- Navegación Cápsula Cyber-Glass -->
+  <header class="sticky top-4 z-50 max-w-5xl mx-auto px-4">
+    <div class="cyber-glass rounded-2xl px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FF6B3D] to-[#38BDF8] p-[1.5px] shadow-[0_0_15px_rgba(255,107,61,0.4)]">
+          <div class="w-full h-full bg-[#05070B] rounded-[10px] flex items-center justify-center font-bold text-xs text-white">
+            N×A
+          </div>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-sm">NEXORA</span>
+          <span class="text-[10px] font-mono-data text-white/50 tracking-wider ml-1">v3.4-NEO</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 font-mono-data text-xs">
+        <a href="#core" class="text-white hover:text-[#FF6B3D] transition-colors">Core::01</a>
+        <a href="#synapse" class="text-white/60 hover:text-white transition-colors">Synapse::02</a>
+        <a href="#flux" class="text-white/60 hover:text-white transition-colors">Flux::03</a>
+        <a href="#quantum" class="text-white/60 hover:text-white transition-colors">Quantum::04</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono-data text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> SYNC_ONLINE
+        </span>
+        <button class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#FF6B3D] to-[#C86D51] text-white font-semibold text-xs shadow-[0_0_20px_rgba(255,107,61,0.4)] hover:brightness-110 transition-all">
+          Connect Core
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Neo-Technic -->
+  <main class="max-w-6xl mx-auto px-6 pt-16 pb-24">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-xs font-mono-data text-white/80 mb-6 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-[#FF6B3D]"></span>
+        TACTILE SUBSTRATE · NEXT-GEN GLASS PHYSICS
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+        Sustrato Reactivo y <br>
+        <span class="bg-gradient-to-r from-white via-[#FF6B3D] to-[#38BDF8] bg-clip-text text-transparent">
+          Capa Cuántica de Interacción.
+        </span>
+      </h1>
+      <p class="text-base sm:text-lg text-white/70 font-normal leading-relaxed mb-8">
+        Reflexión volumétrica, micro-estados táctiles y respuesta de baja latencia inspirada en terminales aeroespaciales avanzadas.
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <button class="px-6 py-3 rounded-xl bg-[#FF6B3D] hover:bg-[#FF6B3D]/90 text-white font-bold text-xs tracking-wider shadow-[0_0_25px_rgba(255,107,61,0.5)] transition-all">
+          LANZAR SIMULACIÓN CUÁNTICA
+        </button>
+        <button class="px-6 py-3 rounded-xl cyber-glass text-white/90 hover:text-white text-xs font-semibold tracking-wider transition-all">
+          ESPECIFICACIÓN TÁCTIL
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Central de Telemetría Táctil -->
+    <div class="cyber-glass cyber-glass-glow rounded-3xl p-6 sm:p-10 mb-16">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+        <div>
+          <span class="text-xs font-mono-data text-[#38BDF8] uppercase tracking-wider">MATRIZ SPECTROGRÁFICA EN TIEMPO REAL</span>
+          <h2 class="text-2xl font-bold text-white mt-1">Simulación de Flujo Cuántico y Refracción</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-mono-data">FPS: 60.00</span>
+          <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-mono-data">RES: 0.18ms</span>
+        </div>
+      </div>
+
+      <!-- Espectrograma SVG / Canvas Visual -->
+      <div class="h-48 w-full bg-[#080B11] rounded-2xl border border-white/10 relative overflow-hidden flex items-end px-4 py-3 gap-1">
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[45%] rounded-t-sm opacity-80"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[75%] rounded-t-sm opacity-90"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[30%] rounded-t-sm opacity-70"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#38BDF8] to-transparent h-[90%] rounded-t-sm opacity-95"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#38BDF8] to-transparent h-[60%] rounded-t-sm opacity-85"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[85%] rounded-t-sm opacity-90"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[50%] rounded-t-sm opacity-80"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#38BDF8] to-transparent h-[95%] rounded-t-sm opacity-100"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#38BDF8] to-transparent h-[40%] rounded-t-sm opacity-75"></div>
+        <div class="flex-1 bg-gradient-to-t from-[#FF6B3D] to-transparent h-[65%] rounded-t-sm opacity-85"></div>
+      </div>
+      <div class="mt-4 flex items-center justify-between text-xs font-mono-data text-white/50">
+        <span>Frecuencia::2.40 GHz</span>
+        <span>Mapeo Espectral::KryptonCore V2</span>
+        <span>Cripto-Vector::SHA256_ACTIVE</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 px-6 text-center text-xs font-mono-data text-white/40">
+    NEXORA v3.4 · DIRECCIÓN 3: NEO-TECHNIC CYBER-GLASS · ALVRYX SYSTEMS
+  </footer>
+</body>
+</html>

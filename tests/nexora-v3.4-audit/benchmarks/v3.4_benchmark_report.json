@@ -1,0 +1,35 @@
+{
+  "version": "3.4.0",
+  "timestamp": "2026-10-31T17:42:25.860Z",
+  "apiReport": {
+    "downloadPublic": {
+      "status": 200,
+      "bytes": 214959,
+      "sha256": "4DCF87E1B1D1D2C9794ACF1C67936E7B0EB2DF01DF5322FBF3B59D0EDF8EA5AE",
+      "isZipMagic": true,
+      "ok": true
+    },
+    "downloadRestricted": {
+      "status": 403,
+      "ok": false
+    },
+    "supportTicket": {
+      "status": 201,
+      "ticketId": "NX-E86BFCE3",
+      "ok": true
+    },
+    "adminLogin": {
+      "status": 401,
+      "hasCookie": false,
+      "ok": false
+    }
+  },
+  "totalViewportChecks": 132,
+  "horizontalOverflows": 0,
+  "videoGenerated": "C:\\Users\\mauri\\.gemini\\antigravity\\scratch\\nexora\\tests\\nexora-v3.4-audit\\video\\nexora_v3.4_reinvention.mp4",
+  "viewportSummary": {
+    "total": 132,
+    "passed": 132,
+    "failed": 0
+  }
+}

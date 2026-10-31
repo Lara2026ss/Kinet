@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA v3.4 — Dirección 1: Precision Monolith</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-monolith: #07090D;
+      --surface-obsidian: #0D1117;
+      --surface-elevated: #131822;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --copper-keystone: #C86D51;
+      --copper-glow: #E0562B;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-monolith);
+      color: #E2E8F0;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: 'Geist Mono', monospace;
+    }
+    .monolith-border {
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 32px -8px rgba(0, 0, 0, 0.8);
+    }
+    .monolith-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .keystone-gradient {
+      background: linear-gradient(135deg, #E0562B 0%, #C86D51 60%, #8C3E27 100%);
+    }
+  </style>
+</head>
+<body class="monolith-grid min-h-screen">
+  <!-- HUD Superior de Telemetría -->
+  <header class="border-b border-white/10 bg-[#07090D]/90 backdrop-blur-md sticky top-0 z-50 px-6 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-[#E0562B] to-[#C86D51] p-[1px]">
+          <div class="w-full h-full bg-[#07090D] rounded flex items-center justify-center font-mono-tech font-bold text-xs text-[#E0562B]">
+            N×A
+          </div>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-base">NEXORA</span>
+          <span class="text-[10px] font-mono-tech text-white/50 tracking-widest uppercase ml-2">ARCH_SYS_3.4</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 font-mono-tech text-xs tracking-wider">
+        <a href="#ecosystem" class="text-white hover:text-[#E0562B] transition-colors">[01] ECOSISTEMA</a>
+        <a href="#telemetry" class="text-white/60 hover:text-white transition-colors">[02] TELEMETRÍA</a>
+        <a href="#lab" class="text-white/60 hover:text-white transition-colors">[03] LABORATORIO</a>
+        <a href="#access" class="text-white/60 hover:text-white transition-colors">[04] PROTOCOLO</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded bg-[#0D1117] border border-white/10 font-mono-tech text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-white/80">LATENCIA: 4.1ms</span>
+        </div>
+        <button class="px-4 py-1.5 rounded bg-[#C86D51] hover:bg-[#E0562B] text-black font-semibold text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(200,109,81,0.3)]">
+          CONSOLA
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Monolítico -->
+  <main class="max-w-7xl mx-auto px-6 pt-16 pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#131822] border border-white/10 font-mono-tech text-xs text-[#E0562B] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#E0562B]"></span>
+          SUSTRATO DE INGENIERÍA DIGITAL · ALVRYX SYSTEMS
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white leading-[1.08] mb-6">
+          INFRAESTRUCTURA DE PRECISIÓN MONOLÍTICA.
+        </h1>
+        <p class="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mb-8">
+          Arquitectura computacional determinista construida para ecosistemas de misión crítica. Conexión sinérgica de microservicios, telemetría espectral y control criptográfico de recursos.
+        </p>
+        <div class="flex flex-wrap gap-4 font-mono-tech text-xs">
+          <button class="px-6 py-3 rounded-sm bg-white text-black font-bold tracking-wider hover:bg-white/90 transition-all">
+            DESPLEGAR VINCULACIÓN →
+          </button>
+          <button class="px-6 py-3 rounded-sm bg-[#0D1117] border border-white/20 text-white hover:border-[#E0562B] transition-all">
+            DOCUMENTACIÓN_CORE
+          </button>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <!-- Tarjeta de Apertura de Precisión -->
+        <div class="monolith-border rounded-lg bg-[#0D1117] p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <span class="font-mono-tech text-xs text-white/60 tracking-wider">ESTADO DEL NÚCLEO N×A</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono-tech bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">DETERMINISTA</span>
+          </div>
+          <div class="space-y-4 font-mono-tech text-xs">
+            <div class="p-3 bg-[#131822] rounded border border-white/5 flex items-center justify-between">
+              <span class="text-white/60">ZenithPulse Sync</span>
+              <span class="text-[#E0562B] font-bold">99.998% UPTIME</span>
+            </div>
+            <div class="p-3 bg-[#131822] rounded border border-white/5 flex items-center justify-between">
+              <span class="text-white/60">KryptonCore V2</span>
+              <span class="text-white font-bold">ACTIVO · SHA256 VALID</span>
+            </div>
+            <div class="p-3 bg-[#131822] rounded border border-white/5 flex items-center justify-between">
+              <span class="text-white/60">ColdGas Fluid Lab</span>
+              <span class="text-white font-bold">3.842 Pa / ESTABLE</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono-tech text-white/50">
+            <span>HASH: 4e9f...c28b</span>
+            <span>BLQ: 142,891</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Grid de Módulos Monolíticos -->
+    <section class="mt-16">
+      <div class="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-white">SUBSISTEMAS EN RED</h2>
+          <p class="text-xs font-mono-tech text-white/50">MATRIZ DE CAPACIDADES DISTRIBUIDAS</p>
+        </div>
+        <span class="font-mono-tech text-xs text-[#E0562B]">CUADRÍCULA_4×_PRECISIÓN</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Módulo 1 -->
+        <div class="monolith-border rounded-lg bg-[#0D1117] p-6 hover:border-[#E0562B]/50 transition-all">
+          <div class="w-10 h-10 rounded bg-[#131822] border border-white/10 flex items-center justify-center font-mono-tech font-bold text-[#E0562B] mb-4">
+            01
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">ZenithPulse</h3>
+          <p class="text-xs text-white/70 leading-relaxed mb-4">
+            Pipeline de orquestación de datos temporales con latencia ultra-baja y agregación en memoria sin pérdida de precisión.
+          </p>
+          <div class="font-mono-tech text-[11px] text-emerald-400">● 100K EVENTOS/SEG</div>
+        </div>
+        <!-- Módulo 2 -->
+        <div class="monolith-border rounded-lg bg-[#0D1117] p-6 hover:border-[#E0562B]/50 transition-all">
+          <div class="w-10 h-10 rounded bg-[#131822] border border-white/10 flex items-center justify-center font-mono-tech font-bold text-[#E0562B] mb-4">
+            02
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">ColdGas Fluid Lab</h3>
+          <p class="text-xs text-white/70 leading-relaxed mb-4">
+            Simulador termodinámico y modelo hidrodinámico con integración en WebGL para renderizado computacional en tiempo real.
+          </p>
+          <div class="font-mono-tech text-[11px] text-sky-400">● 60 FPS DETERMINISTA</div>
+        </div>
+        <!-- Módulo 3 -->
+        <div class="monolith-border rounded-lg bg-[#0D1117] p-6 hover:border-[#E0562B]/50 transition-all">
+          <div class="w-10 h-10 rounded bg-[#131822] border border-white/10 flex items-center justify-center font-mono-tech font-bold text-[#E0562B] mb-4">
+            03
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">KryptonCore V2</h3>
+          <p class="text-xs text-white/70 leading-relaxed mb-4">
+            Capa de autenticación criptográfica con derivación PBKDF2 y persistencia atómica en almacén local inmutable.
+          </p>
+          <div class="font-mono-tech text-[11px] text-amber-400">● HARDENED AES-256</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#07090D] py-8 px-6 text-center text-xs font-mono-tech text-white/40">
+    NEXORA v3.4 · ALVRYX SYSTEMS ARCHITECTURE · PRECISIÓN MONOLÍTICA
+  </footer>
+</body>
+</html>

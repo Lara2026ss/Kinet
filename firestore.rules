@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // ==============================================================
+    // 1. PRODUCTOS (/products)
+    // Lectura pública condicionada a isPublished y visibility == 'public'
+    // ESCRITURA EN CLIENTE BLOQUEADA: Toda mutación administrativa se ejecuta vía Admin SDK
+    // ==============================================================
+    match /products/{productId} {
+      allow get: if resource.data.isPublished == true && resource.data.visibility == 'public';
+      allow list: if request.query.limit <= 50 
+                  && resource.data.isPublished == true 
+                  && resource.data.visibility == 'public';
+      allow read: if isAdmin();
+      
+      // Bloqueo total de create, update y delete desde clientes
+      allow write: if false;
+    }
+
+    // ==============================================================
+    // 2. ARTEFACTOS INMUTABLES (/release_artifacts)
+    // ARTEFACTOS 100% PRIVADOS: Clientes tienen bloqueado get, list y escrituras.
+    // Metadatos entregados al frontend exclusivamente mediante endpoints autenticados en servidor.
+    // ==============================================================
+    match /release_artifacts/{artifactId} {
+      allow read, write: if false;
+    }
+
+    // ==============================================================
+    // 3. PUBLICACIONES DE RELEASE (/release_publications)
+    // Lectura pública de publicaciones activas; escrituras de clientes bloqueadas.
+    // ==============================================================
+    match /release_publications/{publicationId} {
+      allow get: if resource.data.isPublished == true && resource.data.visibility == 'public';
+      allow list: if request.query.limit <= 50 
+                  && resource.data.isPublished == true 
+                  && resource.data.visibility == 'public';
+      allow read: if isAdmin();
+
+      // Bloqueo total de escrituras directas desde clientes
+      allow write: if false;
+    }
+
+    // ==============================================================
+    // 4. COLECCIONES INTERNAS BLOQUEADAS
+    // ==============================================================
+    match /support_tickets/{ticketId} {
+      allow read, write: if false;
+    }
+    match /system_rate_limits/{ipHash} {
+      allow read, write: if false;
+    }
+    match /system_used_nonces/{nonce} {
+      allow read, write: if false;
+    }
+
+    // Bloqueo total por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

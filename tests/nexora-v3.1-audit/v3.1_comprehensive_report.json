@@ -1,0 +1,572 @@
+{
+  "version": "3.1.0-full-validation",
+  "timestamp": "2026-10-31T05:53:15.151Z",
+  "serverUrl": "http://localhost:3000",
+  "apiChecks": {
+    "downloadAuthorized": {
+      "status": 200,
+      "byteLength": 214959,
+      "sha256Header": "4DCF87E1B1D1D2C9794ACF1C67936E7B0EB2DF01DF5322FBF3B59D0EDF8EA5AE",
+      "isZipMagic": true,
+      "ok": true
+    },
+    "downloadRestricted": {
+      "status": 403,
+      "ok": true
+    },
+    "supportEndpoint": {
+      "status": 201,
+      "ticketId": "NX-33B9607D",
+      "ok": true
+    }
+  },
+  "viewportMatrix": [
+    {
+      "viewport": "1440x900",
+      "route": "/",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/products",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/products/zenithpulse",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/projects",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/downloads",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/docs",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/changelog",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/about",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/support",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/non-existent-route-404",
+      "scrollW": 1434,
+      "clientW": 1434,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/products",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/products/zenithpulse",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/projects",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/downloads",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/docs",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/changelog",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/about",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/support",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1280x800",
+      "route": "/non-existent-route-404",
+      "scrollW": 1274,
+      "clientW": 1274,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/products",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/products/zenithpulse",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/projects",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/downloads",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/docs",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/changelog",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/about",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/support",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024x768",
+      "route": "/non-existent-route-404",
+      "scrollW": 1018,
+      "clientW": 1018,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/products",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/products/zenithpulse",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/projects",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/downloads",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/docs",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/changelog",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/about",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/support",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "768x1024",
+      "route": "/non-existent-route-404",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/products",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/products/zenithpulse",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/projects",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/downloads",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/docs",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/changelog",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/about",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/support",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/non-existent-route-404",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/products",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/products/zenithpulse",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/projects",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/downloads",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/docs",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/docs/verificacion-sha256",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/changelog",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/about",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/support",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    },
+    {
+      "viewport": "360x740",
+      "route": "/non-existent-route-404",
+      "scrollW": 360,
+      "clientW": 360,
+      "overflowPx": 0,
+      "status": "PASS"
+    }
+  ],
+  "brandIntroVerified": true,
+  "benchmarkPretext": {
+    "iterations": 1000,
+    "avgUs": 2.9,
+    "medianUs": 0,
+    "p95Us": 0,
+    "p99Us": 100,
+    "domReflows": 0
+  },
+  "reducedMotionCompliance": {
+    "compliant": true
+  },
+  "keyboardCompliance": {
+    "compliant": true
+  },
+  "touchCompliance": {
+    "compliant": true
+  },
+  "consoleErrors": []
+}

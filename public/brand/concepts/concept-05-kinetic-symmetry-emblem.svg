@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NEXORA KINETIC SYMMETRY ARCH">
+  <title>NEXORA — KINETIC SYMMETRY ARCH (Split Compression Arch & Buttresses)</title>
+  
+  <path fill="#F4F3EF" d="M 29.5 6 L 29.5 18 C 21 19.2 16 25.5 16 35 L 16 58 L 6 58 L 6 34 C 6 18 15.5 7.2 29.5 6 Z"/>
+  <path fill="#F4F3EF" d="M 34.5 6 C 48.5 7.2 58 18 58 34 L 58 58 L 48 58 L 48 35 C 48 25.5 43 19.2 34.5 18 L 34.5 6 Z"/>
+  <polygon fill="#F4F3EF" points="29,25 35,25 43,58 34.5,58 32,45 29.5,58 21,58"/>
+
+</svg>
