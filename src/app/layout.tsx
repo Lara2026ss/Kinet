@@ -53,7 +53,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-background text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-text-primary"
+        className="bg-background text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-text-primary pb-24 lg:pb-0"
       >
         <a href="#main-content" className="skip-to-content-link">
           Saltar al contenido principal
