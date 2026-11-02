@@ -35,14 +35,14 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
 
     setShouldRender(true);
 
-    // Timeline sequencing
-    const tLock = setTimeout(() => setPhase('lock'), 600);
-    const tDissolve = setTimeout(() => setPhase('dissolve'), 1300);
+    // Calibrated timeline sequencing: ~1.4s total duration without blocking
+    const tLock = setTimeout(() => setPhase('lock'), 500);
+    const tDissolve = setTimeout(() => setPhase('dissolve'), 950);
     const tDone = setTimeout(() => {
       setPhase('done');
       sessionStorage.setItem('nexora_intro_v31', 'true');
       onComplete?.();
-    }, 1850);
+    }, 1400);
 
     const handleSkip = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
@@ -147,17 +147,6 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
                   transition={{ type: 'spring', stiffness: 440, damping: 30, mass: 0.6 }}
                 />
               </svg>
-
-              {/* Sub-surface Specular Radial Glow during Lock phase */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{
-                  opacity: phase === 'lock' ? 0.35 : 0,
-                  scale: phase === 'lock' ? 1.25 : 0.6,
-                }}
-                transition={{ duration: 0.45 }}
-                className="absolute inset-0 rounded-full bg-[#C86D51] blur-2xl -z-10 pointer-events-none"
-              />
             </div>
 
             {/* Wordmark Reveal with Monumental Tracking */}
@@ -177,17 +166,17 @@ export function BrandIntro({ onComplete }: BrandIntroProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: phase === 'lock' || phase === 'dissolve' ? 0.8 : 0 }}
                 transition={{ duration: 0.35 }}
-                className="font-mono text-[10px] sm:text-xs text-[#9BA2B0] tracking-[0.32em] uppercase mt-1"
+                className="font-mono text-[10px] sm:text-xs text-[#9BA2B0] tracking-[0.22em] uppercase mt-1"
               >
-                Your Digital Ecosystem // by Alvryx
+                Arquitectura de Software · Alvryx
               </motion.p>
             </motion.div>
           </div>
 
           {/* Micro Telemetry Footer Indicator */}
           <div className="absolute bottom-8 flex items-center gap-3 font-mono text-[10px] text-[#666E7E] tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>INITIALIZING SOVEREIGN KERNEL</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>INICIANDO NEXORA</span>
             <span className="text-[#3B404C]">•</span>
             <span className="text-[#9BA2B0]">ESC PARA SALTAR</span>
           </div>

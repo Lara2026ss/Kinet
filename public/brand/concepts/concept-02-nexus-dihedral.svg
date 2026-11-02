@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NEXORA Nexus Dihedral Isotype">
+  <title>NEXORA — Concept 02: Nexus Dihedral</title>
+  <!-- Left Column -->
+  <path fill="#F4F2ED" d="M 8 56 L 8 16 L 21 7 L 21 47 L 8 56 Z"/>
+  <!-- Top Transverse Apex Face -->
+  <polygon fill="#C86D51" points="21,17 43,6 43,20 21,31"/>
+  <!-- Bottom Transverse Diagonal Face -->
+  <polygon fill="#F4F2ED" points="21,38 43,27 43,41 21,52"/>
+  <!-- Right Column -->
+  <path fill="#F4F2ED" d="M 43 7 L 56 7 L 56 47 L 43 56 L 43 7 Z"/>
+</svg>

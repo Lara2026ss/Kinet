@@ -49,18 +49,15 @@ export function NexoraSymbolSvg({
         aria-hidden="true"
         className={`shrink-0 ${className}`}
       >
-        {/* Left Ascending Monolith Pillar */}
+        {/* Monolith Pillars in compound path with evenodd */}
         <path
           fill={color}
-          d="M 6 56 L 6 15 L 15 6 L 44 6 L 38 17 L 18 17 L 18 50 L 6 56 Z"
-        />
-        {/* Right Descending Monolith Pillar */}
-        <path
-          fill={color}
-          d="M 58 8 L 58 49 L 49 58 L 20 58 L 26 47 L 46 47 L 46 14 L 58 8 Z"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M 5 59 L 5 14 L 16 5 L 43 5 L 36 18 L 19 18 L 19 49 L 5 59 Z M 59 5 L 59 50 L 48 59 L 21 59 L 28 46 L 45 46 L 45 15 L 59 5 Z"
         />
         {/* Suspended Precision Prism */}
-        <polygon fill={coreColor} points="24,22 36.5,19 40,42 27.5,45" />
+        <polygon fill={coreColor} points="23,21 37,18 41,43 27,46" />
       </svg>
     );
   }
@@ -78,6 +75,8 @@ export function NexoraSymbolSvg({
       {/* Left Ascending Architectural Monolith with 45° Chamfer & Precision Notch */}
       <motion.path
         fill={color}
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M 7 55 L 7 15.5 L 15.5 7 L 44.5 7 L 39 16.5 L 18.5 16.5 L 18.5 49.5 L 7 55 Z"
         initial={useAnim ? { opacity: 0, y: 5 } : false}
         animate={
@@ -95,6 +94,8 @@ export function NexoraSymbolSvg({
       {/* Right Descending Architectural Monolith (Counter-phase symmetry) */}
       <motion.path
         fill={color}
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M 57 9 L 57 48.5 L 48.5 57 L 19.5 57 L 25 47.5 L 45.5 47.5 L 45.5 14.5 L 57 9 Z"
         initial={useAnim ? { opacity: 0, y: -5 } : false}
         animate={

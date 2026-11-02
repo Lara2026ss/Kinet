@@ -22,7 +22,7 @@ export function BrandIdentitySheet() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-accent" />
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-text-primary font-semibold">
-            SISTEMA DE IDENTIDAD // NEXORA GEOMETRIC MONOLITH v3.0
+            SISTEMA DE IDENTIDAD · NEXORA N×A
           </span>
         </div>
 

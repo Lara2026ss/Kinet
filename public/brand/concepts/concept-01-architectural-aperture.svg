@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NEXORA ARCHITECTURAL APERTURE">
-  <title>NEXORA — ARCHITECTURAL APERTURE (Monolithic N-Portal & Negative-Space Vault)</title>
-  
-  <!-- Left Monolithic Tower + Upper Lintel Cantilever -->
-  <path fill="#F4F3EF" d="M 8 56 L 8 14 L 16 6 L 44 6 L 44 16 L 20 16 L 20 56 L 8 56 Z"/>
-  <!-- Right Monolithic Tower + Lower Threshold -->
-  <path fill="#F4F3EF" d="M 56 8 L 56 50 L 48 58 L 25 58 L 29.5 48 L 44 48 L 44 8 L 56 8 Z"/>
-  <!-- Central Kinetic Diagonal Nexus Beam (Piercing the Negative Portal with 3px Optical Gaps) -->
-  <polygon fill="#F4F3EF" points="24,20 35,20 40,44 29,44"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NEXORA Architectural Aperture Isotype">
+  <title>NEXORA — Concept 01: Architectural Aperture</title>
+  <!-- Left Ascending Monolith Tower -->
+  <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 7 55 L 7 15.5 L 15.5 7 L 44.5 7 L 39 16.5 L 18.5 16.5 L 18.5 49.5 L 7 55 Z"/>
+  <!-- Right Descending Monolith Tower -->
+  <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 57 9 L 57 48.5 L 48.5 57 L 19.5 57 L 25 47.5 L 45.5 47.5 L 45.5 14.5 L 57 9 Z"/>
+  <!-- Central Keystone Accent -->
+  <polygon fill="#C86D51" points="24.5,22.5 36.2,19.5 39.5,41.5 27.8,44.5"/>
 </svg>

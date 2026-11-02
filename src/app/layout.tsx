@@ -27,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NEXORA v3.4 — Your Digital Ecosystem by Alvryx Systems',
+  title: 'NEXORA — Arquitectura de Software por Alvryx',
   description:
-    'Plataforma soberana de ingeniería digital por Alvryx Systems: software de escritorio nativo, simulaciones físicas en WebGL, microservicios en nube y distribución verificada mediante SHA-256.',
+    'Ecosistema digital de ingeniería por Alvryx Systems: aplicaciones de escritorio nativas, simuladores físicos, microservicios en nube y distribución con verificación SHA-256.',
   manifest: '/manifest.json',
   icons: {
     icon: [

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="NEXORA Continuous Ribbon Isotype">
+  <title>NEXORA — Concept 03: Continuous Ribbon</title>
+  <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 8 56 L 8 16 L 19 7 L 45 7 L 56 16 L 56 56 L 44 56 L 44 20 L 20 20 L 20 56 L 8 56 Z M 20 29 L 44 29 L 44 46 L 33 46 L 33 37 L 20 37 L 20 29 Z"/>
+  <rect x="20" y="30" width="24" height="6" rx="1" fill="#C86D51"/>
+</svg>

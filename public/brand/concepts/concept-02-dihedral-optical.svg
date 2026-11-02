@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="22" height="22" fill="none" role="img" aria-label="NEXORA Nexus Dihedral Optical Variant">
+  <title>NEXORA — Concept 02: Dihedral Optical Variant (≤22px)</title>
+  <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 6 58 L 6 16 L 20 6 L 20 44 L 6 58 Z M 44 6 L 58 6 L 58 48 L 44 58 L 44 6 Z"/>
+  <polygon fill="#C86D51" points="20,18 44,6 44,22 20,34"/>
+  <polygon fill="#F4F2ED" points="20,40 44,28 44,44 20,56"/>
+</svg>
