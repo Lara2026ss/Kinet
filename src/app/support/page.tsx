@@ -112,8 +112,8 @@ export default function SupportPage() {
       <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-x border-border">
         <div className="max-w-3xl space-y-4 pb-12 border-b border-border">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
-            <span className="w-2 h-2 rounded-full bg-surface-ivory" />
-            <span>07 // CENTRO DE SOPORTE TÉCNICO Y REPORTES</span>
+            <span className="w-2 h-2 rounded-full bg-accent" />
+            <span>CANAL DIRECTO DE INGENIERÍA Y SOPORTE</span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
             Asistencia de Ingeniería y Canal de Reportes
@@ -131,7 +131,7 @@ export default function SupportPage() {
                 <h2 className="font-display text-2xl font-bold text-text-primary">
                   Registrar Ticket Técnico
                 </h2>
-                <span className="font-mono text-xs text-emerald-400">ZOD VALIDATED API</span>
+                <span className="font-mono text-xs text-text-tertiary">CANAL VERIFICADO</span>
               </div>
 
               {receipt ? (

@@ -17,7 +17,7 @@ export interface NexoraLogoProps {
 export function NexoraSymbolSvg({
   size = 28,
   color = 'currentColor',
-  accentColor = '#C86D51',
+  accentColor = '#CB6D51',
   monochrome = false,
   smallOptical = false,
   isHovered = false,
@@ -146,7 +146,7 @@ export function NexoraSymbolSvg({
 export function NexoraWordmarkSvg({
   height = 18,
   color = 'currentColor',
-  accentColor = '#C86D51',
+  accentColor = '#CB6D51',
   monochrome = false,
   className = '',
 }: {
@@ -222,8 +222,8 @@ export function NexoraLogo({
   const effectiveVariant = showWordmark === false ? 'icon' : variant;
   const isLight = effectiveVariant === 'light';
   const isMono = effectiveVariant === 'monochrome';
-  const fgColor = isLight ? '#090B0F' : '#F4F2ED';
-  const accentColor = isLight ? '#9B4E36' : '#C86D51';
+  const fgColor = isLight ? '#08080B' : '#F4F2ED';
+  const accentColor = isLight ? '#9B4E36' : '#CB6D51';
 
   let inner: React.ReactNode = null;
 

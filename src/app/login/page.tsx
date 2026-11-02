@@ -5,8 +5,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { useAuth } from '@/components/auth/AuthContext';
-import { NexoraLogo } from '@/components/brand/NexoraLogo';
-import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
+import { NexoraLogo, NexoraSymbolSvg } from '@/components/brand/NexoraLogo';
+import {
+  ArrowRight,
+  ShieldCheck,
+  Terminal,
+  AlertCircle,
+  Eye,
+  EyeOff,
+  RefreshCw,
+} from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -30,7 +38,6 @@ export default function LoginPage() {
         setError(res.error || 'Credenciales incorrectas');
         setLoading(false);
       } else {
-        // Redirigir al dashboard
         router.push('/dashboard');
       }
     } catch {
@@ -51,10 +58,13 @@ export default function LoginPage() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-background selection:bg-accent/30 selection:text-text-primary">
+    <main
+      id="main-content"
+      className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#08080B] text-text-primary selection:bg-accent/30 selection:text-text-primary"
+    >
       {/* COLUMNA IZQUIERDA: MONOLITO DE MARCA & AMBIENTE CINEMÁTICO (7 Columnas en Desktop) */}
-      <div className="hidden lg:flex lg:col-span-7 relative flex-col justify-between p-12 bg-[#060709] border-r border-border overflow-hidden">
-        {/* Fondo de retícula sutil */}
+      <div className="hidden lg:flex lg:col-span-7 relative flex-col justify-between p-12 bg-[#08080B] border-r border-border overflow-hidden">
+        {/* Fondo de retícula arquitectónica */}
         <div
           className="absolute inset-0 pointer-events-none opacity-20"
           style={{
@@ -71,30 +81,23 @@ export default function LoginPage() {
         {/* Cabecera de la columna izquierda */}
         <div className="relative z-10 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <NexoraLogo size={32} showWordmark={false} />
-            <div className="flex flex-col">
-              <span className="font-display text-sm font-bold tracking-widest text-text-primary group-hover:text-accent transition-colors">
-                NEXORA
-              </span>
-              <span className="text-[10px] tracking-wider text-text-tertiary uppercase">
-                Alvryx Systems
-              </span>
-            </div>
+            <NexoraLogo size={32} showSubtitle />
           </Link>
-          <span className="px-2.5 py-1 rounded border border-border text-[11px] font-mono text-accent bg-surface-base/80">
+          <span className="px-2.5 py-1 rounded border border-border text-[11px] font-mono text-accent bg-surface/80">
             SECURE GATEWAY v3.4
           </span>
         </div>
 
-        {/* Núcleo visual cinemático */}
+        {/* Núcleo visual cinemático con Emblema Monumental N×A */}
         <div className="relative z-10 my-auto py-12 max-w-lg">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="w-16 h-16 rounded-xl border border-border bg-surface-elevated flex items-center justify-center mb-8 shadow-2xl">
-              <EcosystemIcon name="security" size={28} accentColor="#E07A5F" />
+            {/* Emblema Arquitectónico N×A */}
+            <div className="w-20 h-20 rounded-2xl border border-white/10 bg-surface-elevated/90 flex items-center justify-center mb-8 shadow-2xl">
+              <NexoraSymbolSvg size={48} color="#F4F2ED" accentColor="#CB6D51" animated />
             </div>
 
             <h1 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-text-primary leading-tight">
@@ -113,23 +116,23 @@ export default function LoginPage() {
           </motion.div>
 
           {/* Accesos rápidos de desarrollo para evaluación */}
-          <div className="mt-8 p-4 rounded-lg border border-border/70 bg-surface-base/60 backdrop-blur-sm">
+          <div className="mt-8 p-4 rounded-xl border border-border bg-surface/60 backdrop-blur-sm">
             <div className="text-[11px] font-mono uppercase tracking-wider text-text-tertiary mb-2.5 flex items-center gap-1.5">
-              <EcosystemIcon name="terminal" size={13} accentColor="#E07A5F" />
-              Credenciales de Verificación Local:
+              <Terminal className="w-3.5 h-3.5 text-accent" />
+              <span>Credenciales de Evaluación Local:</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => fillQuickAccess('admin')}
-                className="px-3 py-1.5 text-xs rounded border border-accent/40 bg-accent/10 text-accent font-medium hover:bg-accent/20 transition-colors"
+                className="px-3 py-1.5 text-xs rounded-md border border-accent/40 bg-accent/10 text-accent font-medium hover:bg-accent/20 transition-colors cursor-pointer"
               >
                 Cargar Rol Admin (Alvryx Architect)
               </button>
               <button
                 type="button"
                 onClick={() => fillQuickAccess('dev')}
-                className="px-3 py-1.5 text-xs rounded border border-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:border-border-active transition-colors"
+                className="px-3 py-1.5 text-xs rounded-md border border-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:border-white/20 transition-colors cursor-pointer"
               >
                 Cargar Rol Developer
               </button>
@@ -138,19 +141,21 @@ export default function LoginPage() {
         </div>
 
         {/* Pie de columna izquierda */}
-        <div className="relative z-10 flex items-center justify-between text-xs text-text-tertiary font-mono pt-4 border-t border-border/40">
-          <span>SHA-512 PBKDF2 // HTTP-Only Lax</span>
+        <div className="relative z-10 flex items-center justify-between text-xs text-text-tertiary font-mono pt-4 border-t border-border">
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>SHA-512 PBKDF2 // HTTP-Only Lax</span>
+          </span>
           <span>© 2026 Alvryx Systems</span>
         </div>
       </div>
 
       {/* COLUMNA DERECHA: FORMULARIO DE ACCESO (5 Columnas en Desktop) */}
-      <div className="lg:col-span-5 flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-surface-base">
+      <div className="lg:col-span-5 flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-[#08080B]">
         {/* Cabecera móvil */}
         <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-border">
           <Link href="/" className="flex items-center gap-2">
-            <NexoraLogo size={28} showWordmark={false} />
-            <span className="font-display font-bold text-sm tracking-wider">NEXORA</span>
+            <NexoraLogo size={28} showSubtitle />
           </Link>
           <span className="text-xs font-mono text-accent">v3.4 AUTH</span>
         </div>
@@ -172,7 +177,7 @@ export default function LoginPage() {
               animate={{ opacity: 1, y: 0 }}
               className="mb-6 p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-xs text-red-400 flex items-start gap-2.5"
             >
-              <EcosystemIcon name="cross" size={16} color="#F87171" className="mt-0.5" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </motion.div>
           )}
@@ -229,9 +234,10 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-[10px] font-mono uppercase text-text-secondary hover:text-text-primary bg-surface-base border border-border"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-[10px] font-mono uppercase text-text-secondary hover:text-text-primary bg-surface border border-border cursor-pointer flex items-center gap-1"
                 >
-                  {showPassword ? 'Ocultar' : 'Mostrar'}
+                  {showPassword ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                  <span>{showPassword ? 'Ocultar' : 'Ver'}</span>
                 </button>
               </div>
             </div>
@@ -252,17 +258,17 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 px-4 rounded-lg bg-text-primary text-background font-sans font-semibold text-sm hover:bg-accent hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg"
+              className="w-full mt-2 py-3 px-4 rounded-lg bg-surface-ivory text-[#08080B] font-sans font-semibold text-sm hover:bg-accent hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               {loading ? (
                 <>
-                  <EcosystemIcon name="refresh" size={16} className="animate-spin" />
+                  <RefreshCw className="w-4 h-4 animate-spin" />
                   <span>Autenticando sesión...</span>
                 </>
               ) : (
                 <>
                   <span>Ingresar a NEXORA</span>
-                  <EcosystemIcon name="arrowRight" size={16} />
+                  <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>

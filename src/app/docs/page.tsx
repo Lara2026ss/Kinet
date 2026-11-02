@@ -46,8 +46,8 @@ export default function DocsIndexPage() {
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-x border-border">
           <div className="max-w-3xl space-y-4 pb-10 border-b border-border">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
-              <span className="w-2 h-2 rounded-full bg-surface-ivory" />
-              <span>04 // DOCUMENTACIÓN EDITORIAL Y ESPECIFICACIONES</span>
+              <span className="w-2 h-2 rounded-full bg-accent" />
+              <span>DOCUMENTACIÓN TÉCNICA Y ESPECIFICACIONES</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
               Manuales Técnicos y Guías del Ecosistema
@@ -79,7 +79,7 @@ export default function DocsIndexPage() {
 
           {/* Editorial Documentation List */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-10">
-            {filteredDocs.map((article, idx) => (
+            {filteredDocs.map((article) => (
               <Link
                 key={article.slug}
                 href={`/docs/${article.slug}`}
@@ -92,7 +92,7 @@ export default function DocsIndexPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between font-mono text-xs">
                       <span className="text-domain-coldgas font-semibold">
-                        DOC-0{idx + 1} // {article.category.toUpperCase()}
+                        {article.category}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-text-tertiary">
                         <Clock className="w-3.5 h-3.5" />

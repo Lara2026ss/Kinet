@@ -4,6 +4,6 @@
   <rect x="8" y="8" width="496" height="496" rx="104" stroke="#1D222D" stroke-width="4" stroke-opacity="0.8" />
   <g transform="translate(106, 106) scale(4.6875)">
     <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 7 55 L 7 15.5 L 15.5 7 L 44.5 7 L 39 16.5 L 18.5 16.5 L 18.5 49.5 L 7 55 Z M 57 9 L 57 48.5 L 48.5 57 L 19.5 57 L 25 47.5 L 45.5 47.5 L 45.5 14.5 L 57 9 Z" />
-    <polygon fill="#C86D51" points="24.5,22.5 36.2,19.5 39.5,41.5 27.8,44.5" />
+    <polygon fill="#CB6D51" points="24.5,22.5 36.2,19.5 39.5,41.5 27.8,44.5" />
   </g>
 </svg>

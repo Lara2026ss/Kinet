@@ -23,7 +23,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { KineticHeading } from '@/components/interaction/KineticText';
-import { NexoraSymbolSvg, NexoraWordmarkSvg } from '@/components/brand/NexoraLogo';
 
 const INTRO_STORAGE_KEY = 'nexora_intro_choreography_done_v30';
 
@@ -197,51 +196,26 @@ export function HeroEditorial() {
   const introDelay = skipFullIntro || prefersReducedMotion ? 0 : 0.06;
 
   return (
-    <section className="relative w-full border-b border-border bg-[#08090B] overflow-hidden">
+    <section className="relative w-full border-b border-border bg-[#08080B] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Metadata Bar */}
-        <div className="py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-text-tertiary">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-text-primary font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>NEXORA · ECOSISTEMA DIGITAL</span>
-            </span>
-            <span>·</span>
-            <span className="uppercase tracking-[0.16em] text-text-secondary">
-              ALVRYX SYSTEMS
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-domain-zenith">WINDOWS</span>
-            <span>·</span>
-            <span className="text-domain-works">RENDER CLOUD</span>
-            <span>·</span>
-            <span className="text-domain-coldgas">WEBGL 3D</span>
-            <span className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline text-text-secondary">SHA-256 VERIFICABLE</span>
-          </div>
-        </div>
-
         {/* Main Hero Split Composition (7 Cols Editorial Monument / 5 Cols Interactive Node Topology) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-border">
-          {/* LEFT COLUMN (7 Cols): Prominent Wordmark, Editorial Headline & Actions */}
+          {/* LEFT COLUMN (7 Cols): Editorial Monument, Headline & Actions */}
           <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border bg-architectural-grid">
             <div className="space-y-8">
-              {/* Stage 1: Prominent NEXORA Wordmark & Emblem Lockup Card */}
+              {/* Stage 1: Distintivo de ingeniería editorial */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, delay: introDelay, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex flex-wrap items-center gap-4 p-3 pr-5 rounded-lg bg-surface/90 border border-border shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-elevated/90 border border-white/10 text-xs font-mono shadow-sm"
               >
-                <NexoraSymbolSvg size={38} color="#F4F2ED" animated />
-                <div className="h-7 w-[1px] bg-border-bright" />
-                <div className="flex flex-col justify-center">
-                  <NexoraWordmarkSvg height={19} color="#F4F2ED" />
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-text-secondary mt-1.5">
-                    ARQUITECTURA DE SOFTWARE · ALVRYX
-                  </span>
-                </div>
+                <span className="w-2 h-2 rounded-full bg-[#CB6D51]" />
+                <span className="text-text-primary font-semibold">NEXORA</span>
+                <span className="text-text-tertiary">/</span>
+                <span className="text-text-secondary text-[11px] uppercase tracking-wider">
+                  Arquitectura Soberana por Alvryx
+                </span>
               </motion.div>
 
               {/* Stage 2: Monumental Editorial Headline (7 words max 8 words) */}

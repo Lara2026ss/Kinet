@@ -7,9 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { BrandIntro } from '@/components/brand/BrandIntro';
 import { HeroEditorial } from '@/components/home/HeroEditorial';
 import { InteractiveProductShowcase } from '@/components/ecosystem/InteractiveProductShowcase';
-import { EcosystemArchitecture } from '@/components/ecosystem/EcosystemArchitecture';
 import { PretextEditorialEngine } from '@/components/interaction/PretextEditorialEngine';
-import { BrandIdentitySheet } from '@/components/brand/BrandIdentitySheet';
 import { Button } from '@/components/ui/Button';
 import {
   PROJECTS_CATALOG,
@@ -23,11 +21,11 @@ import {
   FileCheck2,
   Compass,
   Cpu,
+  Layers,
 } from 'lucide-react';
 
 export default function HomePage() {
   const anchorProject = PROJECTS_CATALOG[0];
-  const satelliteProjects = PROJECTS_CATALOG.slice(1);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-text-primary">
@@ -35,18 +33,18 @@ export default function HomePage() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* SECTION A (OBSIDIAN ABYSS #050608): MONUMENTAL HERO & REACTIVE NODE TOPOLOGY */}
+        {/* SECCIÓN 1: HERO MONUMENTAL CON GRAFO NODAL DE TOPOLOGÍA */}
         <HeroEditorial />
 
-        {/* SECTION B (CARBON STUDIO #07090E): BESPOKE PRODUCT OBJECTS & 3D FANNING DECK */}
+        {/* SECCIÓN 2: CATÁLOGO DE PRODUCTOS DEL ECOSISTEMA (ZENITHPULSE, ALVRYX WORKS, COLD-GAS LAB) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border">
           <InteractiveProductShowcase />
         </section>
 
-        {/* SECTION C (ARCHITECTURAL IVORY #F4F1EA): PRETEXT DYNAMIC TYPOGRAPHY & RESEARCH LAB */}
+        {/* SECCIÓN 3: LABORATORIO EXPERIMENTAL (PRETEXT EN MEMORIA + PIEZA DESTACADA SOBRE MARFIL) */}
         <section className="w-full bg-surface-ivory text-ink-primary border-y border-border-stone">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border-stone space-y-14">
-            {/* Editorial Section Header on Ivory */}
+            {/* Cabecera Editorial sobre Marfil */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-border-stone">
               <div className="space-y-3 max-w-3xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.16em]">
@@ -62,23 +60,23 @@ export default function HomePage() {
               </div>
               <Link href="/projects" className="shrink-0">
                 <Button variant="dark" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Abrir Laboratorio Completo
+                  Ver Laboratorio Completo
                 </Button>
               </Link>
             </div>
 
-            {/* Live Pretext Interactive Demo */}
+            {/* Motor Tipográfico Pretext Interactivo */}
             <PretextEditorialEngine />
 
-            {/* Asymmetric 12-Column Architectural Bento Grid (7-Col Anchor + 5-Col Stacked Satellites) */}
+            {/* Pieza Destacada del Laboratorio (1 Proyecto Principal + Panel Lateral hacia /projects) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {anchorProject && (
-                <article className="lg:col-span-7 p-7 sm:p-9 rounded-2xl surface-depth-light border border-border-stone flex flex-col justify-between gap-8 hover:border-[#9B4E36] transition-all">
+                <article className="lg:col-span-8 p-7 sm:p-9 rounded-2xl surface-depth-light border border-border-stone flex flex-col justify-between gap-8 hover:border-[#9B4E36] transition-all">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                       <span className="inline-flex items-center gap-2 text-[#9B4E36] font-bold">
                         <Cpu className="w-3.5 h-3.5" />
-                        <span>PROYECTO DESTACADO · {anchorProject.category.toUpperCase()}</span>
+                        <span>PIEZA DESTACADA · {anchorProject.category.toUpperCase()}</span>
                       </span>
                       <span className="px-2.5 py-0.5 rounded bg-ink-primary text-surface-ivory text-[10px] uppercase tracking-wider">
                         {anchorProject.status}
@@ -141,119 +139,149 @@ export default function HomePage() {
                 </article>
               )}
 
-              <div className="lg:col-span-5 flex flex-col gap-6">
-                {satelliteProjects.map((proj, index) => (
-                  <article
-                    key={proj.id}
-                    className="flex-1 p-6 rounded-2xl surface-depth-light border border-border-stone flex flex-col justify-between gap-5 hover:border-[#9B4E36] transition-all"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="text-[#9B4E36] font-bold">
-                          {proj.category.toUpperCase()}
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-surface-stone text-ink-primary text-[10px]">
-                          {proj.status}
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-xl font-bold text-ink-primary">
-                        {proj.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                        {proj.summary}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3 pt-3 border-t border-border-stone">
-                      <div className="grid grid-cols-2 gap-2">
-                        {proj.metrics.slice(0, 2).map((m) => (
-                          <div
-                            key={m.label}
-                            className="p-2 rounded bg-surface-ivory border border-border-stone font-mono"
-                          >
-                            <div className="text-[9px] text-ink-tertiary uppercase">{m.label}</div>
-                            <div className="text-xs font-bold text-ink-primary mt-0.5">
-                              {m.value}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div className="flex flex-wrap gap-1">
-                          {proj.techStack.slice(0, 3).map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-stone text-ink-secondary"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <Link
-                          href={`/projects#${proj.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#9B4E36] hover:underline"
-                        >
-                          <span>Explorar</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION D (OBSIDIAN #050608): SYSTEM TOPOLOGY & INTERACTIVE BRAND IDENTITY SHEET */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border space-y-24">
-          {/* D.1 Connected Spatial Architecture */}
-          <div className="space-y-10">
-            <div className="max-w-3xl space-y-3">
-              <div className="font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
-                ARQUITECTURA DEL SISTEMA
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
-                Mapa de Módulos, Distribución Criptográfica y Autoría
-              </h2>
-              <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-                Inspecciona cómo se articula el núcleo de NEXORA con cada dominio funcional de la plataforma.
-              </p>
-            </div>
-
-            <EcosystemArchitecture />
-          </div>
-
-          {/* D.2 Interactive Brand Identity Specification Sheet */}
-          <div className="space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <div className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                  IDENTIDAD VISUAL
+              {/* Panel Lateral: Acceso a Proyectos Satélite y Hoja de Marca */}
+              <div className="lg:col-span-4 flex flex-col justify-between gap-6 p-7 rounded-2xl bg-surface-alabaster border border-border-stone shadow-editorial-light">
+                <div className="space-y-4">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold flex items-center gap-2">
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>MÁS INVESTIGACIÓN</span>
+                  </div>
+                  <h4 className="font-display text-xl font-bold text-ink-primary">
+                    Simuladores y Modelado Numérico en I+D
+                  </h4>
+                  <p className="text-xs text-ink-secondary leading-relaxed">
+                    NEXORA mantiene en experimentación activa toberas supersónicas De Laval con integración Runge-Kutta 4, análisis espectral WASAPI y sistemas de memoria compartida.
+                  </p>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary tracking-tight">
-                  Hoja de Identidad NEXORA sobre Sustratos Claros y Oscuros
-                </h2>
-              </div>
-              <Link
-                href="/about"
-                className="font-mono text-xs text-text-secondary hover:text-text-primary transition-colors"
-              >
-                Conocer Filosofía de Alvryx →
-              </Link>
-            </div>
 
-            <BrandIdentitySheet />
+                <div className="space-y-3 pt-4 border-t border-border-stone">
+                  <Link href="/projects" className="w-full block">
+                    <Button variant="dark" className="w-full justify-between" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                      Explorar Todos los Proyectos
+                    </Button>
+                  </Link>
+                  <Link href="/brand" className="w-full block">
+                    <Button variant="outline" className="w-full justify-between border-border-stone" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                      Identidad Visual &amp; Isotipo N×A
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* SECTION E (WARM STONE & IVORY #EAE5DB): ALVRYX AUTHORSHIP, DOCS & CHANGELOG */}
+        {/* SECCIÓN 4: ESPECIFICACIONES TÉCNICAS Y REGISTRO DE VERSIONES (DOCS + CHANGELOG RESUMIDOS) */}
+        <section className="w-full bg-[#08080B] text-text-primary border-t border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border space-y-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              {/* Documentación (7 Cols) */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div>
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent font-bold block">
+                      DOCUMENTACIÓN TÉCNICA
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary mt-1">
+                      Especificaciones y Manuales
+                    </h3>
+                  </div>
+                  <Link
+                    href="/docs"
+                    className="font-mono text-xs font-bold text-text-secondary hover:text-text-primary"
+                  >
+                    Todos los Manuales →
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {DOCS_ARTICLES.slice(0, 4).map((doc) => (
+                    <Link
+                      key={doc.slug}
+                      href={`/docs/${doc.slug}`}
+                      className="group p-5 rounded-xl bg-surface/80 border border-border hover:border-white/20 transition-all flex flex-col justify-between gap-4 shadow-sm"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between font-mono text-[11px] text-text-tertiary">
+                          <span className="text-accent font-semibold">{doc.category}</span>
+                          <span>{doc.readingTime}</span>
+                        </div>
+                        <h4 className="font-display text-base font-bold text-text-primary group-hover:text-accent transition-colors">
+                          {doc.title}
+                        </h4>
+                        <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
+                          {doc.summary}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-text-primary">
+                        <BookOpen className="w-3.5 h-3.5 text-accent" />
+                        <span>Leer Especificación</span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-auto group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Changelog & Versiones (5 Cols) */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div>
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent font-bold block">
+                      REGISTRO DE CAMBIOS
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary mt-1">
+                      Versiones Publicadas
+                    </h3>
+                  </div>
+                  <Link
+                    href="/changelog"
+                    className="font-mono text-xs font-bold text-text-secondary hover:text-text-primary"
+                  >
+                    Historial Completo →
+                  </Link>
+                </div>
+
+                <div className="p-6 rounded-xl bg-surface/80 border border-border space-y-5 shadow-sm">
+                  {CHANGELOG_FEED.slice(0, 3).map((entry, idx) => (
+                    <div
+                      key={entry.version}
+                      className={`pl-4 border-l-2 ${
+                        idx === 0 ? 'border-accent' : 'border-border'
+                      } space-y-1`}
+                    >
+                      <div className="flex items-center justify-between font-mono text-xs">
+                        <span className="font-bold text-text-primary">{entry.version}</span>
+                        <span className="text-text-tertiary">{entry.date}</span>
+                      </div>
+                      <h4 className="font-display text-sm font-bold text-text-primary">
+                        {entry.title}
+                      </h4>
+                      <p className="text-xs text-text-secondary line-clamp-2">{entry.summary}</p>
+                    </div>
+                  ))}
+
+                  <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
+                    <Link href="/support" className="w-full">
+                      <Button
+                        variant="secondary"
+                        className="w-full justify-between"
+                        leftIcon={<LifeBuoy className="w-4 h-4 text-accent" />}
+                        rightIcon={<ArrowRight className="w-4 h-4" />}
+                      >
+                        Abrir Canal de Soporte Técnico
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECCIÓN 5: CIERRE CON AUTORÍA DE ALVRYX Y GARANTÍAS DE ARQUITECTURA */}
         <section className="w-full bg-surface-stone text-ink-primary border-t border-border-stone">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border-stone space-y-20">
-            {/* E.1 Alvryx Editorial Profile Banner */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border-stone space-y-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center p-8 sm:p-12 rounded-2xl bg-surface-alabaster border border-border-stone shadow-editorial-light">
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.16em]">
@@ -302,110 +330,6 @@ export default function HomePage() {
                     <span className="text-domain-coldgas">Web Crypto FIPS 180-4</span>
                   </li>
                 </ul>
-              </div>
-            </div>
-
-            {/* E.2 Documentation & Immutable Changelog Grid on Light Stone */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Documentation (7 Cols) */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex items-center justify-between border-b border-border-stone pb-4">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold block">
-                      DOCUMENTACIÓN TÉCNICA
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary mt-1">
-                      Especificaciones y Manuales Técnicos
-                    </h3>
-                  </div>
-                  <Link
-                    href="/docs"
-                    className="font-mono text-xs font-bold text-ink-secondary hover:text-ink-primary"
-                  >
-                    Todos los Manuales →
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {DOCS_ARTICLES.map((doc) => (
-                    <Link
-                      key={doc.slug}
-                      href={`/docs/${doc.slug}`}
-                      className="group p-5 rounded-xl bg-surface-alabaster border border-border-stone hover:border-ink-primary transition-all flex flex-col justify-between gap-4 shadow-editorial-light"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between font-mono text-[11px] text-ink-tertiary">
-                          <span className="text-[#9B4E36] font-semibold">{doc.category}</span>
-                          <span>{doc.readingTime}</span>
-                        </div>
-                        <h4 className="font-display text-base font-bold text-ink-primary group-hover:text-[#9B4E36] transition-colors">
-                          {doc.title}
-                        </h4>
-                        <p className="text-xs text-ink-secondary line-clamp-2 leading-relaxed">
-                          {doc.summary}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-ink-primary">
-                        <BookOpen className="w-3.5 h-3.5 text-[#9B4E36]" />
-                        <span>Leer Especificación</span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-auto group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Changelog & Support (5 Cols) */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-center justify-between border-b border-border-stone pb-4">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold block">
-                      REGISTRO DE CAMBIOS
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary mt-1">
-                      Registro de Lanzamientos
-                    </h3>
-                  </div>
-                  <Link
-                    href="/changelog"
-                    className="font-mono text-xs font-bold text-ink-secondary hover:text-ink-primary"
-                  >
-                    Changelog →
-                  </Link>
-                </div>
-
-                <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-5 shadow-editorial-light">
-                  {CHANGELOG_FEED.map((entry, idx) => (
-                    <div
-                      key={entry.version}
-                      className={`pl-4 border-l-2 ${
-                        idx === 0 ? 'border-[#9B4E36]' : 'border-border-stone'
-                      } space-y-1`}
-                    >
-                      <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="font-bold text-ink-primary">{entry.version}</span>
-                        <span className="text-ink-tertiary">{entry.date}</span>
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-ink-primary">
-                        {entry.title}
-                      </h4>
-                      <p className="text-xs text-ink-secondary line-clamp-2">{entry.summary}</p>
-                    </div>
-                  ))}
-
-                  <div className="pt-3 border-t border-border-stone flex items-center justify-between gap-3">
-                    <Link href="/support" className="w-full">
-                      <Button
-                        variant="dark"
-                        className="w-full justify-between"
-                        leftIcon={<LifeBuoy className="w-4 h-4 text-accent" />}
-                        rightIcon={<ArrowRight className="w-4 h-4" />}
-                      >
-                        Abrir Canal de Soporte Técnico
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
