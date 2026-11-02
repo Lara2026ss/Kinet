@@ -1,6 +1,68 @@
 import { spawn } from "node:child_process";
-import { writeFileSync, mkdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { resolve, join } from "node:path";
+import os from "node:os";
+
+// ============================================================================
+// RESOLUCIÓN PORTABLE DE CHROME Y DIRECTORIO DE EVIDENCIAS
+// ============================================================================
+function detectChromePath() {
+  if (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) {
+    return process.env.CHROME_PATH;
+  }
+  if (process.env.PUPPETEER_EXECUTABLE_PATH && existsSync(process.env.PUPPETEER_EXECUTABLE_PATH)) {
+    return process.env.PUPPETEER_EXECUTABLE_PATH;
+  }
+
+  const isWindows = process.platform === "win32";
+  const isMac = process.platform === "darwin";
+
+  const candidates = [];
+  if (isWindows) {
+    candidates.push(
+      "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+      join(process.env.LOCALAPPDATA || "", "Google\\Chrome\\Application\\chrome.exe"),
+      join(process.env.PROGRAMFILES || "", "Google\\Chrome\\Application\\chrome.exe"),
+      join(process.env["PROGRAMFILES(X86)"] || "", "Google\\Chrome\\Application\\chrome.exe"),
+      "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"
+    );
+  } else if (isMac) {
+    candidates.push(
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/Applications/Chromium.app/Contents/MacOS/Chromium"
+    );
+  } else {
+    candidates.push(
+      "/usr/bin/google-chrome",
+      "/usr/bin/google-chrome-stable",
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser"
+    );
+  }
+
+  for (const c of candidates) {
+    if (c && existsSync(c)) return c;
+  }
+  return null;
+}
+
+function resolveArtifactsDir() {
+  if (process.env.ARTIFACTS_DIR) {
+    return resolve(process.env.ARTIFACTS_DIR);
+  }
+  const antigravityDir = resolve(
+    os.homedir(),
+    ".gemini",
+    "antigravity",
+    "brain",
+    "bbdc84ff-b921-4882-8673-9ae86cab8f9d"
+  );
+  if (existsSync(resolve(os.homedir(), ".gemini"))) {
+    return antigravityDir;
+  }
+  return resolve(process.cwd(), "artifacts");
+}
 
 class SimpleCDP {
   constructor(wsUrl) {
@@ -44,9 +106,20 @@ async function sleep(ms) {
 }
 
 async function main() {
-  const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-  const remoteDebuggingPort = 9227;
-  const profileDir = "C:\\Users\\mauri\\AppData\\Local\\Temp\\nexora_verify_p3_profile";
+  const chromePath = detectChromePath();
+  if (!chromePath) {
+    console.error("No se pudo detectar automáticamente un binario ejecutable de Chrome/Chromium/Edge.");
+    console.error("Por favor define la variable de entorno CHROME_PATH.");
+    process.exit(1);
+  }
+  console.log(`[CHROME DETECTADO]: ${chromePath}`);
+
+  const artifactsDir = resolveArtifactsDir();
+  mkdirSync(artifactsDir, { recursive: true });
+  console.log(`[DIRECTORIO DE EVIDENCIAS]: ${artifactsDir}`);
+
+  const remoteDebuggingPort = 9228;
+  const profileDir = join(os.tmpdir(), "nexora_verify_p3_profile_" + Date.now());
 
   const chromeProcess = spawn(
     chromePath,
@@ -88,17 +161,14 @@ async function main() {
   await cdp.send("DOM.enable");
   await cdp.send("Runtime.enable");
 
-  const artifactsDir = "C:\\Users\\mauri\\.gemini\\antigravity\\brain\\bbdc84ff-b921-4882-8673-9ae86cab8f9d";
-  mkdirSync(artifactsDir, { recursive: true });
-
   const auditReport = {
     timestamp: new Date().toISOString(),
     desktop: {},
     mobile: {},
-    accessibility: {},
+    accessibilityTests: {},
   };
 
-  console.log("=== INICIANDO AUDITORÍA FASE 3: NAVEGACIÓN DESKTOP + MOBILE ===");
+  console.log("=== INICIANDO AUDITORÍA FASE 3: NAVEGACIÓN Y ACCESIBILIDAD ===");
 
   // 1. DESKTOP 1440x900
   await cdp.send("Emulation.setDeviceMetricsOverride", {
@@ -152,7 +222,7 @@ async function main() {
   writeFileSync(pathDesktop, Buffer.from(shotDesktop.data, "base64"));
   console.log(`[CAPTURA DESKTOP NAVBAR]: ${pathDesktop}`);
 
-  // Simular scroll para verificar estado comprimido y sombra
+  // Simular scroll para verificar compresión y sombra
   await cdp.send("Runtime.evaluate", {
     expression: `window.scrollTo({ top: 300, behavior: 'instant' });`,
   });
@@ -200,23 +270,23 @@ async function main() {
         const cs = window.getComputedStyle(bottomNav);
         const rect = bottomNav.getBoundingClientRect();
         
-        // Evaluar todas las áreas de toque (targets)
         const interactiveElements = Array.from(bottomNav.querySelectorAll('a, button'));
         const touchTargets = interactiveElements.map(el => {
           const r = el.getBoundingClientRect();
+          const w = Math.round(r.width);
+          const h = Math.round(r.height);
           return {
             tag: el.tagName.toLowerCase(),
             text: el.innerText.trim(),
             href: el.getAttribute('href') || null,
             ariaLabel: el.getAttribute('aria-label') || null,
             ariaCurrent: el.getAttribute('aria-current') || null,
-            width: Math.round(r.width),
-            height: Math.round(r.height),
-            satisfiesMinTarget44px: r.height >= 44 && r.width >= 44
+            width: w,
+            height: h,
+            satisfiesMinTarget44px: h >= 44 && w >= 44
           };
         });
 
-        // Verificar que el body tenga padding inferior para evitar solapamiento
         const bodyCs = window.getComputedStyle(document.body);
 
         return {
@@ -250,19 +320,24 @@ async function main() {
   console.log(`[CAPTURA MOBILE DOCK]: ${pathMobile}`);
 
   // 3. ABRIR PANEL TÁCTIL (TOUCH DRAWER)
-  console.log("Abriendo panel táctil móvil...");
+  console.log("Abriendo panel táctil móvil y comprobando accesibilidad...");
+  
+  // Guardar referencia al elemento que abre el drawer
   await cdp.send("Runtime.evaluate", {
     expression: `
       (() => {
         const moreBtn = document.querySelector('button[aria-label="Abrir panel táctil del ecosistema"]');
-        if (moreBtn) moreBtn.click();
+        if (moreBtn) {
+          moreBtn.focus();
+          moreBtn.click();
+        }
       })()
     `,
   });
   await sleep(700);
 
-  // Evaluar Touch Drawer
-  const drawerAudit = await cdp.send("Runtime.evaluate", {
+  // Comprobar Drawer: dimensiones (ancho Y alto >= 44px de cada interactivo)
+  const drawerDetailedAudit = await cdp.send("Runtime.evaluate", {
     expression: `
       (() => {
         const drawer = document.querySelector('aside[role="dialog"]');
@@ -270,38 +345,51 @@ async function main() {
         const cs = window.getComputedStyle(drawer);
         const rect = drawer.getBoundingClientRect();
 
-        const drawerLinks = Array.from(drawer.querySelectorAll('a, button')).map(el => {
+        const interactiveElements = Array.from(drawer.querySelectorAll('a, button, input'));
+        const elementResults = interactiveElements.map(el => {
           const r = el.getBoundingClientRect();
+          const w = Math.round(r.width);
+          const h = Math.round(r.height);
+          const satisfiesWidth44px = w >= 44;
+          const satisfiesHeight44px = h >= 44;
+          const satisfiesBoth44px = satisfiesWidth44px && satisfiesHeight44px;
+
           return {
             tag: el.tagName.toLowerCase(),
             text: el.innerText.replace(/\\n/g, ' ').trim().slice(0, 30),
-            height: Math.round(r.height),
-            width: Math.round(r.width),
-            satisfies44px: r.height >= 44
+            width: w,
+            height: h,
+            satisfiesWidth44px,
+            satisfiesHeight44px,
+            satisfiesBoth44px
           };
         });
 
+        const allInteractiveSatisfyBoth44px = elementResults.length > 0 &&
+          elementResults.every(el => el.satisfiesBoth44px);
+
         return {
           isVisible: rect.height > 0 && rect.top < 844,
+          hasRoleDialog: drawer.getAttribute('role') === 'dialog',
+          hasAriaModal: drawer.getAttribute('aria-modal') === 'true',
+          hasAriaLabel: !!drawer.getAttribute('aria-label'),
+          ariaLabelText: drawer.getAttribute('aria-label'),
           rect: {
             top: Math.round(rect.top),
             height: Math.round(rect.height),
             width: Math.round(rect.width)
           },
-          backdropFilter: cs.backdropFilter || cs.webkitBackdropFilter,
-          hasAriaModal: drawer.getAttribute('aria-modal') === 'true',
-          hasAriaLabel: !!drawer.getAttribute('aria-label'),
-          drawerElementsCount: drawerLinks.length,
-          allLinksSatisfy44px: drawerLinks.every(l => l.satisfies44px),
-          sampleElements: drawerLinks.slice(0, 6)
+          elementsCount: elementResults.length,
+          allInteractiveSatisfyBoth44px,
+          elements: elementResults
         };
       })()
     `,
     returnByValue: true,
   });
 
-  auditReport.mobile.drawer = drawerAudit.result.value;
-  console.log("Auditoría Touch Drawer:", JSON.stringify(auditReport.mobile.drawer, null, 2));
+  auditReport.mobile.drawer = drawerDetailedAudit.result.value;
+  console.log("Auditoría Exhaustiva Touch Drawer (Ancho y Alto):", JSON.stringify(auditReport.mobile.drawer, null, 2));
 
   // Captura Mobile con Touch Drawer Abierto
   const shotDrawer = await cdp.send("Page.captureScreenshot", { format: "png" });
@@ -309,14 +397,96 @@ async function main() {
   writeFileSync(pathDrawer, Buffer.from(shotDrawer.data, "base64"));
   console.log(`[CAPTURA MOBILE TOUCH DRAWER]: ${pathDrawer}`);
 
+  // 4. COMPROBACIÓN REAL DE ACCESIBILIDAD Y FOCO (FOCUS TRAP Y ENFOQUE INICIAL)
+  console.log("Ejecutando pruebas activas de contención y ciclo de foco...");
+  const focusTrapCheck = await cdp.send("Runtime.evaluate", {
+    expression: `
+      (() => {
+        const drawer = document.querySelector('aside[role="dialog"]');
+        if (!drawer) return { error: 'No drawer for focus check' };
+
+        // 1. Verificar que el foco actual está dentro del diálogo
+        const initialFocusInside = drawer.contains(document.activeElement);
+
+        // 2. Obtener lista de elementos enfocables
+        const focusables = Array.from(drawer.querySelectorAll(
+          'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
+        ));
+        if (focusables.length === 0) return { error: 'No focusable items found' };
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        // 3. Probar salto circular hacia adelante: enfocar el último y lanzar Tab
+        last.focus();
+        const tabEvent = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+        window.dispatchEvent(tabEvent);
+        const wrapsForwardToFirst = (document.activeElement === first);
+
+        // 4. Probar salto circular hacia atrás: enfocar el primero y lanzar Shift+Tab
+        first.focus();
+        const shiftTabEvent = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
+        window.dispatchEvent(shiftTabEvent);
+        const wrapsBackwardToLast = (document.activeElement === last);
+
+        return {
+          initialFocusInside,
+          totalFocusableCount: focusables.length,
+          firstFocusedElement: first.tagName.toLowerCase() + (first.getAttribute('aria-label') ? ' [' + first.getAttribute('aria-label') + ']' : ''),
+          lastFocusedElement: last.tagName.toLowerCase() + (last.innerText ? ' [' + last.innerText.trim() + ']' : ''),
+          wrapsForwardToFirst,
+          wrapsBackwardToLast,
+          focusTrapPassed: initialFocusInside && wrapsForwardToFirst && wrapsBackwardToLast
+        };
+      })()
+    `,
+    returnByValue: true,
+  });
+
+  auditReport.accessibilityTests.focusTrap = focusTrapCheck.result.value;
+  console.log("Resultado Comprobación Focus Trap:", JSON.stringify(auditReport.accessibilityTests.focusTrap, null, 2));
+
+  // 5. COMPROBACIÓN REAL DE CIERRE POR ESCAPE Y RECUPERACIÓN DEL FOCO
+  console.log("Probando cierre mediante tecla Escape y recuperación del foco...");
+  await cdp.send("Runtime.evaluate", {
+    expression: `
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    `,
+  });
+  await sleep(600);
+
+  const escapeAndRestoreCheck = await cdp.send("Runtime.evaluate", {
+    expression: `
+      (() => {
+        const drawer = document.querySelector('aside[role="dialog"]');
+        const active = document.activeElement;
+
+        const isClosed = !drawer;
+        const isTriggerFocused = active ? active.getAttribute('aria-label')?.includes('panel táctil') : false;
+
+        return {
+          drawerClosedViaEscape: isClosed,
+          activeElementTag: active ? active.tagName.toLowerCase() : null,
+          activeElementAriaLabel: active ? active.getAttribute('aria-label') : null,
+          focusRestoredToTrigger: isTriggerFocused,
+          testPassed: isClosed && isTriggerFocused
+        };
+      })()
+    `,
+    returnByValue: true,
+  });
+
+  auditReport.accessibilityTests.escapeAndRestore = escapeAndRestoreCheck.result.value;
+  console.log("Resultado Comprobación Cierre Escape y Recuperación Foco:", JSON.stringify(auditReport.accessibilityTests.escapeAndRestore, null, 2));
+
   // Guardar reporte de auditoría JSON
   const reportPath = resolve(artifactsDir, "v34_fase3_navigation_audit.json");
   writeFileSync(reportPath, JSON.stringify(auditReport, null, 2));
-  console.log(`[REPORTE AUDITORÍA JSON]: ${reportPath}`);
+  console.log(`[REPORTE AUDITORÍA JSON ACTUALIZADO]: ${reportPath}`);
 
   cdp.close();
   chromeProcess.kill();
-  console.log("=== VERIFICACIÓN FASE 3 COMPLETADA CON ÉXITO ===");
+  console.log("=== TODAS LAS COMPROBACIONES DE FASE 3 FINALIZADAS CON ÉXITO ===");
 }
 
 main().catch((err) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'motion/react';
@@ -39,6 +39,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+  const topbarTriggerRef = useRef<HTMLButtonElement>(null);
+  const dockTriggerRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedTriggerRef = useRef<HTMLElement | null>(null);
 
   const { scrollYProgress } = useScroll();
   const smoothScrollProgress = useSpring(scrollYProgress, {
@@ -56,13 +59,31 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menus on route change
+  // Función controlada de apertura con guardado del trigger activo
+  const openTouchDrawer = useCallback((triggerElement?: HTMLElement | null) => {
+    lastFocusedTriggerRef.current =
+      triggerElement || (document.activeElement as HTMLElement) || dockTriggerRef.current;
+    setIsTouchDrawerOpen(true);
+  }, []);
+
+  // Función controlada de cierre con restauración del foco al elemento que lo abrió
+  const closeTouchDrawer = useCallback(() => {
+    setIsTouchDrawerOpen(false);
+    const triggerToRestore = lastFocusedTriggerRef.current;
+    if (triggerToRestore && typeof triggerToRestore.focus === 'function') {
+      setTimeout(() => {
+        triggerToRestore.focus();
+      }, 50);
+    }
+  }, []);
+
+  // Cerrar menús al cambiar de ruta
   useEffect(() => {
     setIsTouchDrawerOpen(false);
     setIsEcosystemMenuOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile touch drawer is open
+  // Bloqueo de scroll en body al abrir panel táctil
   useEffect(() => {
     if (isTouchDrawerOpen) {
       document.body.style.overflow = 'hidden';
@@ -74,23 +95,71 @@ export function Navbar() {
     };
   }, [isTouchDrawerOpen]);
 
-  // Handle ESC and click outside
+  // Gestión de accesibilidad: trampa de foco (Tab / Shift+Tab) y tecla Escape
   useEffect(() => {
+    if (!isTouchDrawerOpen) return;
+
+    // Mover foco al interior del diálogo al abrirse
+    const focusTimer = setTimeout(() => {
+      if (drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'button, a[href], input, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length > 0) {
+          // Enfocar el botón de cerrar o primer control interactivo
+          focusable[0].focus();
+        } else {
+          drawerRef.current.focus();
+        }
+      }
+    }, 40);
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsEcosystemMenuOpen(false);
-        setIsTouchDrawerOpen(false);
+        e.preventDefault();
+        closeTouchDrawer();
+        return;
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || !drawerRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !drawerRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isTouchDrawerOpen, closeTouchDrawer]);
+
+  // Click fuera para menú dropdown de Sistemas (Desktop)
+  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsEcosystemMenuOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
@@ -358,10 +427,17 @@ export function Navbar() {
               </Link>
             )}
 
-            {/* Mobile Menu Trigger en Topbar (abre panel táctil) */}
+            {/* Mobile Menu Trigger en Topbar */}
             <button
+              ref={topbarTriggerRef}
               type="button"
-              onClick={() => setIsTouchDrawerOpen(!isTouchDrawerOpen)}
+              onClick={() => {
+                if (isTouchDrawerOpen) {
+                  closeTouchDrawer();
+                } else {
+                  openTouchDrawer(topbarTriggerRef.current);
+                }
+              }}
               aria-label={isTouchDrawerOpen ? 'Cerrar panel táctil' : 'Abrir panel táctil'}
               aria-expanded={isTouchDrawerOpen}
               className="lg:hidden p-2.5 rounded-md bg-surface/80 border border-white/10 text-text-secondary hover:text-text-primary min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors cursor-pointer"
@@ -425,8 +501,15 @@ export function Navbar() {
 
           {/* Tab 5: Botón Explorar / Panel Táctil */}
           <button
+            ref={dockTriggerRef}
             type="button"
-            onClick={() => setIsTouchDrawerOpen((prev) => !prev)}
+            onClick={() => {
+              if (isTouchDrawerOpen) {
+                closeTouchDrawer();
+              } else {
+                openTouchDrawer(dockTriggerRef.current);
+              }
+            }}
             aria-expanded={isTouchDrawerOpen}
             aria-label={isTouchDrawerOpen ? 'Cerrar panel táctil' : 'Abrir panel táctil del ecosistema'}
             className={cn(
@@ -460,7 +543,7 @@ export function Navbar() {
       </nav>
 
       {/* =========================================================================
-          MOBILE TOUCH DRAWER / BOTTOM SHEET (CRISTAL REAL + ERGONOMÍA TÁCTIL)
+          MOBILE TOUCH DRAWER / BOTTOM SHEET CON ARRASTRE VERTICAL REAL Y FOCO
           ========================================================================= */}
       <AnimatePresence>
         {isTouchDrawerOpen && (
@@ -471,17 +554,27 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              onClick={() => setIsTouchDrawerOpen(false)}
+              onClick={closeTouchDrawer}
               className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm lg:hidden cursor-pointer"
               aria-hidden="true"
             />
 
-            {/* Bottom Sheet Drawer */}
+            {/* Bottom Sheet Drawer con Arrastre Vertical Motion */}
             <motion.aside
               ref={drawerRef}
               role="dialog"
               aria-modal="true"
               aria-label="Panel táctil del ecosistema NEXORA"
+              tabIndex={-1}
+              drag={prefersReducedMotion ? false : 'y'}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0.05, bottom: 0.65 }}
+              onDragEnd={(_event, info) => {
+                // Si el desplazamiento hacia abajo supera el umbral (100px) o velocidad descendente (>300px/s)
+                if (info.offset.y > 100 || info.velocity.y > 300) {
+                  closeTouchDrawer();
+                }
+              }}
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
@@ -491,12 +584,12 @@ export function Navbar() {
                 damping: 34,
                 mass: 0.75,
               }}
-              className="fixed bottom-0 left-0 right-0 z-50 glass-ios-dark rounded-t-2xl border-t border-white/15 p-5 pb-[max(2rem,env(safe-area-inset-bottom))] max-h-[85vh] overflow-y-auto lg:hidden shadow-[0_-20px_48px_rgba(0,0,0,0.9)]"
+              className="fixed bottom-0 left-0 right-0 z-50 glass-ios-dark rounded-t-2xl border-t border-white/15 p-5 pb-[max(2rem,env(safe-area-inset-bottom))] max-h-[85vh] overflow-y-auto lg:hidden shadow-[0_-20px_48px_rgba(0,0,0,0.9)] outline-none touch-pan-y"
             >
-              {/* Manija táctil de arrastre (Affordance) */}
+              {/* Manija táctil de arrastre (Affordance visual y táctil) */}
               <div
-                className="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-4 cursor-grab"
-                onClick={() => setIsTouchDrawerOpen(false)}
+                className="w-12 h-1.5 rounded-full bg-white/20 hover:bg-white/40 active:bg-accent mx-auto mb-4 cursor-grab active:cursor-grabbing transition-colors"
+                onClick={closeTouchDrawer}
                 aria-hidden="true"
               />
 
@@ -520,7 +613,7 @@ export function Navbar() {
 
                 <button
                   type="button"
-                  onClick={() => setIsTouchDrawerOpen(false)}
+                  onClick={closeTouchDrawer}
                   aria-label="Cerrar panel táctil"
                   className="p-2.5 rounded-lg bg-surface/80 border border-white/10 text-text-secondary hover:text-text-primary min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors cursor-pointer"
                 >
@@ -532,10 +625,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  setIsTouchDrawerOpen(false);
+                  closeTouchDrawer();
                   setIsCommandOpen(true);
                 }}
-                className="w-full flex items-center justify-between px-3.5 py-3 mb-4 rounded-xl bg-surface/70 hover:bg-surface-elevated border border-white/10 text-text-secondary hover:text-text-primary min-h-[44px] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3.5 py-3 mb-4 rounded-xl bg-surface/70 hover:bg-surface-elevated border border-white/10 text-text-secondary hover:text-text-primary min-h-[44px] min-w-[44px] transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
                   <Search className="w-4 h-4 text-accent" />
@@ -551,8 +644,8 @@ export function Navbar() {
                 {user ? (
                   <Link
                     href="/dashboard"
-                    onClick={() => setIsTouchDrawerOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-3 rounded-xl border border-accent/40 bg-accent/10 text-accent min-h-[48px] transition-colors"
+                    onClick={closeTouchDrawer}
+                    className="flex items-center justify-between px-3.5 py-3 rounded-xl border border-accent/40 bg-accent/10 text-accent min-h-[48px] min-w-[48px] transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-7 h-7 rounded-full bg-accent/20 flex items-center justify-center font-bold text-xs">
@@ -568,8 +661,8 @@ export function Navbar() {
                 ) : (
                   <Link
                     href="/login"
-                    onClick={() => setIsTouchDrawerOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-text-primary text-background min-h-[48px] font-semibold text-xs shadow-sm transition-transform active:scale-[0.98]"
+                    onClick={closeTouchDrawer}
+                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-text-primary text-background min-h-[48px] min-w-[48px] font-semibold text-xs shadow-sm transition-transform active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-2.5">
                       <User className="w-4 h-4" />
@@ -593,9 +686,9 @@ export function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      onClick={() => setIsTouchDrawerOpen(false)}
+                      onClick={closeTouchDrawer}
                       className={cn(
-                        'flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-medium min-h-[44px] transition-colors',
+                        'flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-medium min-h-[44px] min-w-[44px] transition-colors',
                         isActive
                           ? 'bg-surface-ivory text-[#08090B] font-semibold'
                           : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated/70'
@@ -624,9 +717,9 @@ export function Navbar() {
 
                 <Link
                   href="/support"
-                  onClick={() => setIsTouchDrawerOpen(false)}
+                  onClick={closeTouchDrawer}
                   className={cn(
-                    'flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-medium min-h-[44px] transition-colors',
+                    'flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-medium min-h-[44px] min-w-[44px] transition-colors',
                     pathname === '/support'
                       ? 'bg-surface-ivory text-[#08090B] font-semibold'
                       : 'text-text-secondary hover:text-text-primary hover:bg-surface-elevated/70'
@@ -646,15 +739,15 @@ export function Navbar() {
                   href="https://alvryx-works.onrender.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline min-h-[44px]"
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline min-h-[44px] min-w-[44px] px-2 py-2"
                 >
                   <span>Alvryx Works Live</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <Link
                   href="/downloads#verifier"
-                  onClick={() => setIsTouchDrawerOpen(false)}
-                  className="text-text-secondary hover:text-text-primary min-h-[44px] flex items-center"
+                  onClick={closeTouchDrawer}
+                  className="text-text-secondary hover:text-text-primary min-h-[44px] min-w-[44px] flex items-center px-2 py-2"
                 >
                   Verificador SHA-256 →
                 </Link>
