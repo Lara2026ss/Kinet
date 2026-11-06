@@ -253,7 +253,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 w-full glass-ios-dark transition-all duration-300',
+          'alvryx-nav-glass sticky top-3 z-40 w-[calc(100%-24px)] max-w-[1240px] mx-auto rounded-2xl glass-ios-dark transition-all duration-300',
           scrolled
             ? 'border-b border-white/10 shadow-[0_16px_36px_-12px_rgba(0,0,0,0.85)]'
             : 'border-b border-white/5'
@@ -818,7 +818,7 @@ export function Navbar() {
                         <Icon
                           className={cn(
                             'w-4 h-4 shrink-0',
-                            isActive ? 'text-[#9B4E36]' : 'text-text-tertiary'
+                            isActive ? 'text-[#1D4ED8]' : 'text-text-tertiary'
                           )}
                         />
                         <span>{link.label}</span>

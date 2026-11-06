@@ -1,40 +1,74 @@
-# backup directories
+# Backup directories and browser profiles
 /.backup*/
 /.chrome*/
 /.edge*/
+*.backup*
 
-# video binaries
-*.mp4
-*.webm
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.js
 
-# next.js
+# Next.js build and cache
 /.next/
 /out/
 /build
 
-# testing / raw video frames
-/tests/nexora-v3.4-audit/video/raw_frames/
-/tests/nexora-v3.4-audit/video/*.mp4
-/tests/nexora-v3.2-audit/
-/tests/nexora-v3.3-audit/
-/tests/nexora-v3-visual-audit/
-/tests/qa_captures_v3/
-/tests/qa_overhaul_v3/
+# Agent artifacts, configurations, and scratch
+/.agents/
+/AGENTS.md
+/.gemini/
+/.user_uploaded/
 
-# misc
-.DS_Store
+# Video and media binaries
+*.mp4
+*.webm
+
+# Testing captures, screenshots, raw frames, and visual audit dumps
+/tests/**/screenshots/
+/tests/**/video/
+/tests/qa_*/
+/tests/nexora-v3*/
+/tests/qa_captures*/
+/tests/qa_overhaul*/
+/tests/qa_after/
+/tests/qa_before_overhaul/
+/tests/qa_baseline_before/
+/tests/qa_captures/
+
+# Research image captures & prototypes
+/research/**/assets/*.png
+/research/**/assets/*.jpg
+/research/v3.4/design-directions/
+/research/alvryx-rebuild/
+
+# Temporary / Scratch scripts and secret helpers
+/scripts/scratch/
+/scripts/push_to_github.mjs
+/scripts/test_*.svg
+/scripts/test_*.mjs
+/scripts/probe_*.mjs
+/scripts/extract_*.mjs
+/scripts/refine_*.mjs
+/scripts/find_*.mjs
+/scripts/render_brand_preview.mjs
+/scripts/render_clean_proof.mjs
+/scripts/render_svg.mjs
+/scripts/verify_alvryx_full_site.mjs
+/scripts/verify_full_redesign.mjs
+
+# Environment files and credentials
+.env
+.env*.local
 *.pem
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
-
-# typescript
+# System and TypeScript
+.DS_Store
+Thumbs.db
 *.tsbuildinfo

@@ -359,7 +359,7 @@ export default function SupportPage() {
             </div>
 
             <div className="p-6 sm:p-8 rounded-xl bg-surface-ivory text-ink-primary border border-border-stone space-y-4 shadow-editorial-light">
-              <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold border-b border-border-stone pb-3">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold border-b border-border-stone pb-3">
                 PREGUNTAS FRECUENTES DE INGENIERÍA
               </div>
 
@@ -372,11 +372,11 @@ export default function SupportPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
                         aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between text-left gap-3 text-sm font-semibold text-ink-primary hover:text-[#9B4E36] transition-colors"
+                        className="w-full flex items-center justify-between text-left gap-3 text-sm font-semibold text-ink-primary hover:text-[#1D4ED8] transition-colors"
                       >
                         <span>{faq.question}</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#9B4E36] shrink-0 transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[#1D4ED8] shrink-0 transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />

@@ -156,7 +156,7 @@ export default function ProjectDetailPage() {
         <section className="w-full bg-surface-ivory text-ink-primary border-t border-border-stone">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-x border-border-stone space-y-12">
             <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-3 shadow-editorial-light">
-              <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+              <div className="font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold">
                 PROBLEMA DE INGENIERÍA ABORDADO
               </div>
               <p className="text-base sm:text-lg text-ink-primary font-medium leading-relaxed">
@@ -166,14 +166,14 @@ export default function ProjectDetailPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-4 shadow-editorial-light">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold">
                   <Cpu className="w-4 h-4" />
                   <span>PROCESO Y METODOLOGÍA TÉCNICA</span>
                 </div>
                 <ul className="space-y-3">
                   {project.methodology.map((step, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-ink-secondary">
-                      <span className="font-mono text-xs font-bold text-[#9B4E36] mt-0.5">
+                      <span className="font-mono text-xs font-bold text-[#1D4ED8] mt-0.5">
                         0{i + 1}
                       </span>
                       <span>{step}</span>

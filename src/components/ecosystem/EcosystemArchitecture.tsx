@@ -228,7 +228,7 @@ export function EcosystemArchitecture() {
                     width={boxW}
                     height={boxH}
                     fill={isSelected ? '#191D24' : '#0E1014'}
-                    stroke={isSelected ? '#C86D51' : '#2A303C'}
+                    stroke={isSelected ? '#2563EB' : '#2A303C'}
                     strokeWidth={isSelected ? '2' : '1.2'}
                   />
                   <rect
@@ -236,12 +236,12 @@ export function EcosystemArchitecture() {
                     y="0"
                     width="4"
                     height={boxH}
-                    fill={isSelected ? '#C86D51' : '#2A303C'}
+                    fill={isSelected ? '#2563EB' : '#2A303C'}
                   />
                   <text
                     x="14"
                     y="22"
-                    fill={isSelected ? '#C86D51' : '#8E9299'}
+                    fill={isSelected ? '#2563EB' : '#8E9299'}
                     fontSize="9"
                     fontFamily="monospace"
                   >

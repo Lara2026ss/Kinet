@@ -221,7 +221,7 @@ export default function AboutPage() {
         <section className="w-full bg-surface-ivory text-ink-primary border-y border-border-stone">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-x border-border-stone space-y-14">
             <div className="max-w-4xl space-y-4">
-              <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold">
+              <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#1D4ED8] font-bold">
                 VISIÓN Y FILOSOFÍA DE INGENIERÍA
               </div>
               <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-ink-primary">
@@ -238,7 +238,7 @@ export default function AboutPage() {
                   key={p.code}
                   className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-3 shadow-editorial-light"
                 >
-                  <span className="font-mono text-xs text-[#9B4E36] font-bold block">
+                  <span className="font-mono text-xs text-[#1D4ED8] font-bold block">
                     {p.code}
                   </span>
                   <h3 className="font-display text-xl font-bold text-ink-primary">

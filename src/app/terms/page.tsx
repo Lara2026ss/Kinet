@@ -27,6 +27,12 @@ export default function TermsPage() {
           isIvory ? 'bg-surface-ivory text-ink-primary' : 'bg-background text-text-primary'
         }`}
       >
+        <aside className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Estado de los términos">
+          <div className="rounded-lg border border-amber-300/30 bg-amber-300/[.06] p-4 text-sm leading-relaxed text-amber-100">
+            <strong className="block mb-1">Borrador informativo pendiente de validación</strong>
+            No se verificaron razón social, domicilio, jurisdicción, condiciones comerciales ni licencias de cada artefacto. Consulta el archivo LICENSE y los términos que acompañen cada producto antes de distribuirlo; esta página no sustituye asesoría legal.
+          </div>
+        </aside>
         <div
           className={`max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x ${
             isIvory ? 'border-border-stone' : 'border-border'
@@ -42,7 +48,7 @@ export default function TermsPage() {
               <div
                 className={`inline-flex items-center gap-2 px-3 py-1 rounded border font-mono text-xs uppercase mb-3 ${
                   isIvory
-                    ? 'border-border-stone bg-surface-stone text-[#9B4E36]'
+                    ? 'border-border-stone bg-surface-stone text-[#1D4ED8]'
                     : 'border-border bg-surface-base text-accent'
                 }`}
               >
@@ -160,15 +166,9 @@ export default function TermsPage() {
                   2. Licenciamiento de Artefactos de Software
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  Cada producto o proyecto distribuido dentro de ALVRYX se encuentra gobernado por su licencia específica:
+                  La licencia aplicable debe comprobarse en el archivo de licencia incluido con el artefacto o en su repositorio oficial. No se encontró una fuente de licencia por producto verificada durante esta auditoría; hasta confirmarla, no se deben presentar estas condiciones como autorización de redistribución.
                 </p>
                 <ul className={`list-disc pl-5 space-y-1.5 text-sm ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  <li>
-                    <strong>Cold-Gas Lab 3D:</strong> Distribuido con fines educativos y de investigación aeroespacial bajo términos de código abierto permisivo.
-                  </li>
-                  <li>
-                    <strong>ZenithPulse:</strong> Software propietario de Alvryx Systems sujeto a acuerdos de evaluación en fase beta. Queda prohibida la descompilación o alteración de binarios sin autorización explícita.
-                  </li>
                 </ul>
               </section>
 

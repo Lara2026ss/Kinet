@@ -103,9 +103,9 @@ export default function NotFound() {
               <svg viewBox="0 0 420 260" className="w-full h-auto">
                 <circle cx="210" cy="130" r="95" fill="none" stroke="#1D222D" strokeDasharray="4 4" />
                 <circle cx="210" cy="130" r="52" fill="none" stroke="#1D222D" />
-                <line x1="0" y1={pulseCoord.y} x2="420" y2={pulseCoord.y} stroke="#C86D51" strokeOpacity="0.45" />
-                <line x1={pulseCoord.x} y1="0" x2={pulseCoord.x} y2="260" stroke="#C86D51" strokeOpacity="0.45" />
-                <circle cx={pulseCoord.x} cy={pulseCoord.y} r="6" fill="#C86D51" />
+                <line x1="0" y1={pulseCoord.y} x2="420" y2={pulseCoord.y} stroke="#2563EB" strokeOpacity="0.45" />
+                <line x1={pulseCoord.x} y1="0" x2={pulseCoord.x} y2="260" stroke="#2563EB" strokeOpacity="0.45" />
+                <circle cx={pulseCoord.x} cy={pulseCoord.y} r="6" fill="#2563EB" />
                 <text
                   x="210"
                   y="142"

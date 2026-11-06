@@ -9,7 +9,6 @@ import { AlvryxLogo, AlvryxSymbolSvg } from '@/components/brand/AlvryxLogo';
 import {
   ArrowRight,
   ShieldCheck,
-  Terminal,
   AlertCircle,
   Eye,
   EyeOff,
@@ -44,17 +43,6 @@ export default function LoginPage() {
       setError('Error al conectar con la pasarela de autenticación');
       setLoading(false);
     }
-  };
-
-  const fillQuickAccess = (userType: 'admin' | 'dev') => {
-    if (userType === 'admin') {
-      setEmail('admin@alvryx.dev');
-      setPassword('AlvryxArchitect2026!');
-    } else {
-      setEmail('developer@alvryx.dev');
-      setPassword('DeveloperAccess2026!');
-    }
-    setError(null);
   };
 
   return (
@@ -114,29 +102,6 @@ export default function LoginPage() {
             </p>
           </motion.div>
 
-          {/* Accesos rápidos de desarrollo para evaluación */}
-          <div className="mt-8 p-4 rounded-xl border border-border bg-surface/60 backdrop-blur-sm">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-text-tertiary mb-2.5 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-accent" />
-              <span>Credenciales de Evaluación Local:</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => fillQuickAccess('admin')}
-                className="px-3 py-1.5 text-xs rounded-md border border-accent/40 bg-accent/10 text-accent font-medium hover:bg-accent/20 transition-colors cursor-pointer"
-              >
-                Cargar Rol Admin (Alvryx Architect)
-              </button>
-              <button
-                type="button"
-                onClick={() => fillQuickAccess('dev')}
-                className="px-3 py-1.5 text-xs rounded-md border border-border bg-surface-elevated text-text-secondary hover:text-text-primary hover:border-white/20 transition-colors cursor-pointer"
-              >
-                Cargar Rol Developer
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Pie de columna izquierda */}

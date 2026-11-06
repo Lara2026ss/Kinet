@@ -175,12 +175,12 @@ export default function ChangelogPage() {
 
         <div className="mt-6 p-6 rounded-xl bg-surface-ivory text-ink-primary border border-border-stone flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs font-mono text-ink-secondary">
-            <ShieldCheck className="w-4 h-4 text-[#9B4E36] shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" />
             <span>Todos los artefactos publicados mantienen su hash SHA-256 inmutable en el Centro de Descargas.</span>
           </div>
           <Link
             href="/downloads"
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#9B4E36] hover:underline"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#1D4ED8] hover:underline"
           >
             <span>Ir al Centro de Descargas</span>
             <ArrowRight className="w-3.5 h-3.5" />

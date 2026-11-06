@@ -18,10 +18,10 @@ const config: Config = {
           dark: '#D5CFC3',
         },
         copper: {
-          DEFAULT: '#C86D51',
-          hover: '#E07D5F',
-          dark: '#9B4E36',
-          muted: 'rgba(200, 109, 81, 0.12)',
+          DEFAULT: '#2563EB',
+          hover: '#3B82F6',
+          dark: '#1D4ED8',
+          muted: 'rgba(37, 99, 235, 0.12)',
         },
 
         // Mapeo retrocompatible para componentes del sistema
@@ -52,11 +52,11 @@ const config: Config = {
           tertiary: '#686F7D',
         },
         accent: {
-          DEFAULT: '#C86D51',
-          hover: '#E07D5F',
-          dark: '#9B4E36',
-          muted: 'rgba(200, 109, 81, 0.12)',
-          border: 'rgba(200, 109, 81, 0.35)',
+          DEFAULT: '#2563EB',
+          hover: '#3B82F6',
+          dark: '#1D4ED8',
+          muted: 'rgba(37, 99, 235, 0.12)',
+          border: 'rgba(37, 99, 235, 0.35)',
         },
         domain: {
           zenith: '#E58E3C',

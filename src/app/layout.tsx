@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AuthProvider } from '@/components/auth/AuthContext';
-import { DualCursor } from '@/components/interaction/DualCursor';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -62,7 +61,6 @@ export default function RootLayout({
         </a>
         <ToastProvider>
           <AuthProvider>
-            <DualCursor />
             {children}
           </AuthProvider>
         </ToastProvider>

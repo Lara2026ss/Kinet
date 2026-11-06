@@ -60,7 +60,7 @@ export default function BlogPostDetailPage() {
           {/* Article Content on Editorial Ivory Paper (8 Cols) */}
           <article className="lg:col-span-8 rounded-2xl bg-surface-ivory text-ink-primary border border-border-stone p-6 sm:p-12 space-y-8 shadow-editorial-light">
             <header className="space-y-4 pb-8 border-b border-border-stone">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#9B4E36] font-bold">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#1D4ED8] font-bold">
                 <span>{post.category.toUpperCase()}</span>
                 <span>·</span>
                 <span>{post.author}</span>

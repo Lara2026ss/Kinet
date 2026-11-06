@@ -227,7 +227,7 @@ export default function DocsIndexPage() {
         <section className="w-full bg-surface-ivory text-ink-primary border-t border-border-stone">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-x border-border-stone flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#9B4E36] uppercase font-bold">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#1D4ED8] uppercase font-bold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>SOPORTE Y RESOLUCIÓN DE DUDAS</span>
               </div>

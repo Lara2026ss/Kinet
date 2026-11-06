@@ -301,7 +301,7 @@ export default function ProductDetailPage() {
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-x border-border-stone space-y-8">
               <div className="space-y-2 max-w-3xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#9B4E36] font-bold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#1D4ED8] font-bold">
                   EJECUCIÓN EN TIEMPO REAL
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink-primary">
@@ -322,14 +322,14 @@ export default function ProductDetailPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-6 shadow-editorial-light">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold">
                     <Cpu className="w-4 h-4" />
                     <span>CARACTERÍSTICAS VERIFICADAS</span>
                   </div>
                   <ul className="space-y-3">
                     {product.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-sm text-ink-secondary">
-                        <CheckCircle2 className="w-4 h-4 text-[#9B4E36] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -337,13 +337,13 @@ export default function ProductDetailPage() {
                 </div>
 
                 <div className="pt-6 border-t border-border-stone space-y-3">
-                  <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold">
                     REQUISITOS DEL SISTEMA
                   </div>
                   <ul className="space-y-2">
                     {product.requirements.map((req, idx) => (
                       <li key={idx} className="flex items-start gap-2.5 text-xs text-ink-secondary">
-                        <span className="font-mono font-bold text-[#9B4E36]">0{idx + 1}</span>
+                        <span className="font-mono font-bold text-[#1D4ED8]">0{idx + 1}</span>
                         <span>{req}</span>
                       </li>
                     ))}
@@ -353,7 +353,7 @@ export default function ProductDetailPage() {
 
               <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone flex flex-col justify-between space-y-6 shadow-editorial-light">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#1D4ED8] font-bold">
                     <Terminal className="w-4 h-4" />
                     <span>STACK TÉCNICO &amp; ARQUITECTURA</span>
                   </div>

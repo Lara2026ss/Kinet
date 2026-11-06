@@ -27,6 +27,12 @@ export default function PrivacyPage() {
           isIvory ? 'bg-surface-ivory text-ink-primary' : 'bg-background text-text-primary'
         }`}
       >
+        <aside className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Estado del aviso de privacidad">
+          <div className="rounded-lg border border-amber-300/30 bg-amber-300/[.06] p-4 text-sm leading-relaxed text-amber-100">
+            <strong className="block mb-1">Aviso informativo pendiente de validación</strong>
+            El operador legal, domicilio, jurisdicciones, proveedores y retención de registros deben confirmarse. La autenticación actual mantiene cuentas y sesiones en memoria del proceso; el formulario de soporte valida y genera un folio, pero no almacena ni envía el mensaje. Alinear este aviso a los flujos reales y obtener revisión profesional antes de usarlo como documento legal definitivo.
+          </div>
+        </aside>
         <div
           className={`max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x ${
             isIvory ? 'border-border-stone' : 'border-border'
@@ -42,7 +48,7 @@ export default function PrivacyPage() {
               <div
                 className={`inline-flex items-center gap-2 px-3 py-1 rounded border font-mono text-xs uppercase mb-3 ${
                   isIvory
-                    ? 'border-border-stone bg-surface-stone text-[#9B4E36]'
+                    ? 'border-border-stone bg-surface-stone text-[#1D4ED8]'
                     : 'border-border bg-surface-base text-accent'
                 }`}
               >
@@ -146,8 +152,7 @@ export default function PrivacyPage() {
                   1. Principio Rector: Cero Comercialización de Información
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  Alvryx Systems no vende, arrienda ni comercializa bajo ninguna circunstancia información personal, correos
-                  electrónicos, identificadores de máquina ni telemetría técnica a terceros o redes de publicidad.
+                  En el código revisado no se encontró un mecanismo de publicidad o venta de datos personales. Esta revisión no incluye los registros operativos que puedan generar Render u otros proveedores; sus datos y plazos de retención deben verificarse antes de publicar una promesa definitiva.
                 </p>
               </section>
 
@@ -161,13 +166,13 @@ export default function PrivacyPage() {
                   2. Cookies y Persistencia de Sesión
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  ALVRYX emplea exclusivamente una cookie técnica esencial de sesión denominada{' '}
+                  El sitio utiliza una cookie de sesión denominada{' '}
                   <code className="font-mono font-bold">alvryx_session</code> (con soporte transparente para tokens legados).
                 </p>
                 <ul className={`list-disc pl-5 space-y-1.5 font-mono text-xs ${isIvory ? 'text-ink-secondary' : 'text-text-tertiary'}`}>
                   <li>Configurada con atributos HttpOnly, SameSite=&quot;Lax&quot; y Secure en producción.</li>
-                  <li>Finalidad exclusiva: Identificar tu cuenta autenticada para descargas y claves API.</li>
-                  <li>No utilizamos Google Analytics, píxeles de Meta ni scripts de rastreo invasivos.</li>
+                  <li>La sesión se mantiene actualmente en memoria del proceso y puede perderse al reiniciarlo.</li>
+                  <li>No se encontró integración de Google Analytics ni de píxeles de Meta en el código revisado; el proveedor de hosting puede procesar registros operativos.</li>
                 </ul>
               </section>
 
@@ -207,8 +212,7 @@ export default function PrivacyPage() {
                   <Link href="/account" className="text-accent hover:underline font-semibold">
                     Ajustes de Cuenta (/account)
                   </Link>
-                  . Para solicitar la eliminación definitiva de tu usuario de la base de datos de autenticación, puedes comunicarte a{' '}
-                  <code className="font-mono font-bold">contact@alvryx.dev</code>.
+                  . La versión actual no ofrece eliminación permanente de cuenta: los registros de usuario son temporales y residen en memoria. Debe definirse un canal de privacidad confirmado antes de recibir solicitudes de derechos.
                 </p>
               </section>
             </div>

@@ -47,7 +47,7 @@ function renderInlineTokens(text: string, isPaperMode: boolean): React.ReactNode
           key={idx}
           className={
             isPaperMode
-              ? 'px-1.5 py-0.5 rounded bg-surface-stone border border-border-stone font-mono text-xs text-[#9B4E36]'
+              ? 'px-1.5 py-0.5 rounded bg-surface-stone border border-border-stone font-mono text-xs text-[#1D4ED8]'
               : 'px-1.5 py-0.5 rounded bg-surface-elevated border border-border font-mono text-xs text-domain-coldgas'
           }
         >
@@ -191,7 +191,7 @@ export default function DocArticlePage() {
                     >
                       <div
                         className={`font-mono text-[10px] mb-0.5 ${
-                          isActive ? 'text-[#9B4E36] font-bold' : 'text-text-tertiary'
+                          isActive ? 'text-[#1D4ED8] font-bold' : 'text-text-tertiary'
                         }`}
                       >
                         {doc.product} · {doc.category}
@@ -239,7 +239,7 @@ export default function DocArticlePage() {
               >
                 <div
                   className={`flex flex-wrap items-center gap-3 font-mono text-xs ${
-                    paperMode ? 'text-[#9B4E36] font-bold' : 'text-domain-coldgas'
+                    paperMode ? 'text-[#1D4ED8] font-bold' : 'text-domain-coldgas'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export default function DocArticlePage() {
                     return (
                       <div
                         key={index}
-                        className={`my-6 p-6 rounded-xl border-l-4 border-[#9B4E36] border flex flex-col items-center justify-center text-center ${
+                        className={`my-6 p-6 rounded-xl border-l-4 border-[#1D4ED8] border flex flex-col items-center justify-center text-center ${
                           paperMode
                             ? 'bg-surface-alabaster border-border-stone text-ink-primary'
                             : 'bg-background border-border text-text-primary'
@@ -393,7 +393,7 @@ export default function DocArticlePage() {
                               >
                                 <span
                                   className={`font-mono text-xs font-bold mt-0.5 ${
-                                    paperMode ? 'text-[#9B4E36]' : 'text-domain-coldgas'
+                                    paperMode ? 'text-[#1D4ED8]' : 'text-domain-coldgas'
                                   }`}
                                 >
                                   {line.trim().startsWith('-') ? '▪' : `0${lIdx + 1}`}

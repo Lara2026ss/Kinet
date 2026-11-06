@@ -45,52 +45,28 @@ function hashPassword(password: string, salt: string): string {
   return crypto.pbkdf2Sync(password, salt, 100000, 64, 'sha512').toString('hex');
 }
 
-// Usuario administrador inicial oficial para Alvryx Systems
-const ADMIN_SALT = 'e07a5f8b9c1d4e2a3f6b8c9d0e1f2a3b';
-const INITIAL_USERS: UserAccount[] = [
-  {
-    id: 'usr_admin_alvryx',
-    email: 'admin@alvryx.dev',
-    name: 'Alvryx Systems Architect',
+// Bootstrap an administrator only from server-side environment configuration.
+// There are deliberately no built-in account passwords or sample API keys.
+const initialAdminEmail = process.env.ALVRYX_ADMIN_EMAIL?.trim().toLowerCase();
+const initialAdminPassword = process.env.ALVRYX_ADMIN_PASSWORD;
+const INITIAL_USERS: UserAccount[] = [];
+
+if (initialAdminEmail && initialAdminPassword && initialAdminPassword.length >= 16) {
+  const passwordSalt = crypto.randomBytes(16).toString('hex');
+  INITIAL_USERS.push({
+    id: `usr_admin_${crypto.randomBytes(8).toString('hex')}`,
+    email: initialAdminEmail,
+    name: 'ALVRYX Administrator',
     role: 'admin',
-    passwordSalt: ADMIN_SALT,
-    passwordHash: hashPassword('AlvryxArchitect2026!', ADMIN_SALT),
-    avatarSeed: 'AlvryxAdmin',
-    createdAt: '2026-10-01T00:00:00.000Z',
+    passwordSalt,
+    passwordHash: hashPassword(initialAdminPassword, passwordSalt),
+    avatarSeed: initialAdminEmail,
+    createdAt: new Date().toISOString(),
     isEmailVerified: true,
-    preferences: {
-      telemetryOptIn: true,
-      notifyOnRelease: true,
-      developerMode: true,
-    },
-    apiKeys: [
-      {
-        id: 'key_master_01',
-        keyPrefix: 'alv_live_9a8b',
-        keyHash: crypto.createHash('sha256').update('alv_live_9a8b_master_alvryx_2026').digest('hex'),
-        name: 'Producción Cluster Render',
-        createdAt: '2026-10-15T12:00:00.000Z',
-      },
-    ],
-  },
-  {
-    id: 'usr_dev_tester',
-    email: 'developer@alvryx.dev',
-    name: 'Engineered Developer',
-    role: 'developer',
-    passwordSalt: ADMIN_SALT,
-    passwordHash: hashPassword('DeveloperAccess2026!', ADMIN_SALT),
-    avatarSeed: 'DevTester',
-    createdAt: '2026-10-20T10:30:00.000Z',
-    isEmailVerified: true,
-    preferences: {
-      telemetryOptIn: false,
-      notifyOnRelease: true,
-      developerMode: true,
-    },
+    preferences: { telemetryOptIn: false, notifyOnRelease: true, developerMode: true },
     apiKeys: [],
-  },
-];
+  });
+}
 
 // Estructuras en memoria para sesiones y rate-limiting
 const USERS_MAP = new Map<string, UserAccount>(INITIAL_USERS.map((u) => [u.id, u]));

@@ -544,7 +544,7 @@ export default function ProductsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-x border-border-stone space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#1D4ED8] font-bold">
                   MATRIZ DE DISTRIBUCIÓN Y VERIFICACIÓN
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink-primary tracking-tight">
@@ -570,7 +570,7 @@ export default function ProductsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
               <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
-                <div className="flex items-center justify-between font-mono text-xs text-[#9B4E36] font-bold">
+                <div className="flex items-center justify-between font-mono text-xs text-[#1D4ED8] font-bold">
                   <span>01 · DESKTOP</span>
                   <Radio className="w-4 h-4" />
                 </div>
@@ -603,7 +603,7 @@ export default function ProductsPage() {
               </div>
 
               <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
-                <div className="flex items-center justify-between font-mono text-xs text-[#9B4E36] font-bold">
+                <div className="flex items-center justify-between font-mono text-xs text-[#1D4ED8] font-bold">
                   <span>04 · RUNTIME ENGINE</span>
                   <Code2 className="w-4 h-4" />
                 </div>
