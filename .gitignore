@@ -14,10 +14,9 @@
 /out/
 /build
 
-# Agent artifacts, configurations, and scratch
-/.agents/
-/AGENTS.md
-/.gemini/
+# Personal agent configuration and scratch files
+/.gemini/antigravity/
+/.gemini/settings.json
 /.user_uploaded/
 
 # Video and media binaries

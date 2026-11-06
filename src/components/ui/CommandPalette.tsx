@@ -211,7 +211,7 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
         id: 'act-download-cold-gas',
         category: 'Acciones',
         title: 'Descargar Cold-Gas Lab 3D (ZIP Verificado)',
-        subtitle: 'Paquete Web Portable v1.2.0 · 209.9 KB',
+        subtitle: 'ZIP del repositorio · Three.js · empuje hipotético',
         shortcut: 'DIRECT',
         icon: <Download className="w-4 h-4 text-emerald-400" />,
         onSelect: () => {

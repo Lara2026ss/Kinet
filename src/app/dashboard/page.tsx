@@ -490,12 +490,12 @@ export default function DashboardPage() {
                     <EcosystemIcon name="labs" size={24} accentColor="#06B6D4" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base font-bold text-text-primary">Cold-Gas Lab 3D v1.2.0</h3>
+                    <h3 className="font-display text-base font-bold text-text-primary">Cold-Gas Lab · package 1.0.0</h3>
                     <p className="text-xs text-text-secondary mt-0.5">
-                      Simulador aerotermodinámico y orbital WebGL con integrador Runge-Kutta 4to orden.
+                      Simulador conceptual Three.js; el código marca sus parámetros de empuje como hipotéticos.
                     </p>
                     <div className="mt-2 text-[11px] font-mono text-text-tertiary">
-                      SHA-256: <span className="text-text-secondary">4DCF87E1B1D1D2C9794ACF1C67936E7B0EB2DF01DF5322FBF3B59D0EDF8EA5AE</span>
+                      SHA-256: <span className="text-text-secondary">4DCF87E172956C8C7E001C585B8F8326F81509057413E3EA84FD26D59B3CD5AE</span>
                     </div>
                   </div>
                 </div>

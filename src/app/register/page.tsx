@@ -87,32 +87,32 @@ export default function RegisterPage() {
             </div>
 
             <h1 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-text-primary leading-tight">
-              Únete al ecosistema.{' '}
+              Cuenta temporal de demostración.{' '}
               <span className="text-text-tertiary font-normal">
-                Acceso a compilaciones tempranas, claves de API y simuladores de física.
+                El registro usa almacenamiento en memoria y no conserva la cuenta después de reiniciar el servidor.
               </span>
             </h1>
 
             <div className="mt-8 space-y-4 text-xs font-mono text-text-secondary">
               <div className="flex items-center gap-2.5">
                 <EcosystemIcon name="check" size={14} color="#10B981" />
-                <span>Descargas de paquetes zip firmados con SHA-256</span>
+                <span>Validación del formulario de registro</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <EcosystemIcon name="check" size={14} color="#10B981" />
-                <span>Generación de API Keys para telemetría distribuida</span>
+                <span>Sesión temporal durante la vida del proceso</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <EcosystemIcon name="check" size={14} color="#10B981" />
-                <span>Canal directo de soporte con tickets criptográficamente indexados</span>
+                <span>No conectado a Firebase Authentication</span>
               </div>
             </div>
           </motion.div>
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-text-tertiary font-mono pt-4 border-t border-border/40">
-          <span>ALVRYX DEVELOPER PROTOCOL</span>
-          <span>v3.4 PLATFORM</span>
+          <span>ALVRYX / ACCOUNT PREVIEW</span>
+          <span>NO PERSISTENTE</span>
         </div>
       </div>
 

@@ -1,680 +1,75 @@
-'use client';
-
-import React from 'react';
 import Link from 'next/link';
+import { ArrowDown, MoveUpRight } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { BrandIntro } from '@/components/brand/BrandIntro';
-import { HeroEditorial } from '@/components/home/HeroEditorial';
-import { InteractiveProductShowcase } from '@/components/ecosystem/InteractiveProductShowcase';
-import { PretextEditorialEngine } from '@/components/interaction/PretextEditorialEngine';
-import { AlvryxSymbolSvg } from '@/components/brand/AlvryxLogo';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import {
-  PRODUCTS_CATALOG,
-  PROJECTS_CATALOG,
-  CHANGELOG_FEED,
-  DOCS_ARTICLES,
-  BLOG_POSTS,
-} from '@/data/ecosystemData';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  LifeBuoy,
-  Compass,
-  Layers,
-  Download,
-  Sparkles,
-  FileText,
-  ShieldCheck,
-  Terminal,
-} from 'lucide-react';
+import { FlowField } from '@/components/home/FlowField';
+import { PRODUCTS_CATALOG, PROJECTS_CATALOG } from '@/data/ecosystemData';
+
+const routes = [
+  { href: '/products', label: 'Productos' }, { href: '/projects', label: 'Laboratorio' },
+  { href: '/showcase', label: 'Showcase' }, { href: '/docs', label: 'Documentación' },
+];
 
 export default function HomePage() {
+  const products = PRODUCTS_CATALOG.slice(0, 4);
+  const projects = PROJECTS_CATALOG.slice(0, 3);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#050811] text-text-primary selection:bg-blue-600 selection:text-white">
-      <BrandIntro />
+    <div className="site-shell">
       <Navbar />
-
-      <main id="main-content" className="flex-1">
-        {/* 1. HERO MONUMENTAL: ÓRBITA EDITORIAL + AMBIENT FIELD */}
-        <HeroEditorial />
-
-        {/* 2. ARQUITECTURA DE SISTEMAS SOBERANOS: IDENTIDAD Y FUNDAMENTOS */}
-        <section id="ecosystem-intro" className="w-full bg-[#050811] border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5 space-y-5">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-blue-400 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3B82F6]" />
-                  <span>ARQUITECTURA DE SISTEMAS SOBERANOS</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.06]">
-                  Ingeniería nativa, computación determinista y control absoluto.
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Las dependencias opacas y la telemetría invasiva comprometen la soberanía técnica.{' '}
-                  <strong className="text-white font-semibold">ALVRYX</strong> desarrolla software con rendimiento bare-metal, modelos físicos rigurosos y distribución verificada criptográficamente con cero intermediarios.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-2 font-mono text-xs text-blue-400 hover:text-white transition-colors"
-                  >
-                    <span>Conocer la filosofía y estructura corporativa en /about</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-6 lg:pl-10 lg:border-l border-white/10">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                  <div className="glass-surface p-6 rounded-2xl border border-white/10 space-y-2.5">
-                    <div className="font-mono text-xs text-blue-400 uppercase tracking-wider font-bold">
-                      01 · PRODUCTOS
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white">Sistemas Terminados</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Soluciones definitivas con especificación, versión, estado verificable y ficha técnica en{' '}
-                      <Link href="/products" className="text-white underline underline-offset-4 hover:text-blue-400">
-                        /products
-                      </Link>.
-                    </p>
-                  </div>
-
-                  <div className="glass-surface p-6 rounded-2xl border border-white/10 space-y-2.5">
-                    <div className="font-mono text-xs text-sky-400 uppercase tracking-wider font-bold">
-                      02 · PROYECTOS
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white">Laboratorio Físico</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Investigaciones experimentales de dinámica de gases, FFT acústica e interacción en{' '}
-                      <Link href="/projects" className="text-white underline underline-offset-4 hover:text-sky-400">
-                        /projects
-                      </Link>.
-                    </p>
-                  </div>
-
-                  <div className="glass-surface p-6 rounded-2xl border border-white/10 space-y-2.5">
-                    <div className="font-mono text-xs text-emerald-400 uppercase tracking-wider font-bold">
-                      03 · DISTRIBUCIÓN
-                    </div>
-                    <h3 className="font-display text-base font-bold text-white">Integridad SHA-256</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">
-                      Binarios y artefactos firmados con auditoría de integridad en el navegador mediante{' '}
-                      <Link href="/downloads" className="text-white underline underline-offset-4 hover:text-emerald-400">
-                        /downloads
-                      </Link>.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-[#090F20] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
-                    <div className="text-xs text-slate-300">
-                      <span className="text-white font-semibold">Integridad Determinista:</span> Todos los binarios se auditan con Web Crypto API en tiempo real.
-                    </div>
-                  </div>
-                  <Link
-                    href="/downloads#verifier"
-                    className="font-mono text-xs font-semibold text-blue-400 hover:text-white shrink-0"
-                  >
-                    Abrir Verificador →
-                  </Link>
-                </div>
-              </div>
+      <main id="main-content">
+        <section className="hero-field" aria-labelledby="hero-title">
+          <FlowField />
+          <div className="hero-topline"><span>ESTUDIO DE INGENIERÍA INDEPENDIENTE</span><span>MX · DISPONIBLE EN LÍNEA</span></div>
+          <div className="hero-copy">
+            <p className="eyebrow"><i /> Tecnología construida con intención</p>
+            <h1 id="hero-title">Hacemos que<br /><em>lo complejo</em> funcione.</h1>
+            <div className="hero-bottom">
+              <p>ALVRYX diseña y desarrolla software, herramientas y experimentos digitales. Cada proyecto parte de una pregunta concreta y se convierte en algo que puedes explorar.</p>
+              <a className="round-link" href="#sistemas" aria-label="Explorar sistemas"><ArrowDown size={18} /></a>
             </div>
           </div>
+          <div className="hero-caption"><span>01 / SISTEMAS EN MOVIMIENTO</span><span>DESPLÁZATE PARA EXPLORAR&nbsp; ↓</span></div>
         </section>
 
-        {/* 3. CATÁLOGO DE PRODUCTOS: COMPOSICIÓN EDITORIAL ASIMÉTRICA */}
-        <section className="w-full bg-[#070B16] border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10 space-y-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
-              <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
-                  <Layers className="w-3.5 h-3.5 text-blue-400" />
-                  <span>CATÁLOGO DE PRODUCTOS</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                  Sistemas y Soluciones de ALVRYX
-                </h2>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Cada solución opera bajo su propia arquitectura técnica con especificaciones verificables, documentación auditable y acceso sin intermediarios.
-                </p>
-              </div>
-              <Link href="/products" className="shrink-0">
-                <Button variant="secondary" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Ver Catálogo de Productos ({PRODUCTS_CATALOG.length})
-                </Button>
-              </Link>
-            </div>
-
-            {/* Fichas Arquitectónicas con Superficie Liquid Glass */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PRODUCTS_CATALOG.map((product, index) => {
-                const accentColor =
-                  product.slug === 'zenithpulse'
-                    ? 'text-sky-400'
-                    : product.slug === 'alvryx-works'
-                    ? 'text-emerald-400'
-                    : product.slug === 'cold-gas-lab'
-                    ? 'text-cyan-400'
-                    : product.slug === 'mcp'
-                    ? 'text-blue-400'
-                    : 'text-indigo-400';
-
-                return (
-                  <article
-                    key={product.id}
-                    className="glass-surface p-7 sm:p-8 rounded-2xl border border-white/10 flex flex-col justify-between gap-6 group hover:border-blue-500/50 transition-all duration-300"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between font-mono text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="text-slate-500">0{index + 1}</span>
-                          <span className="text-slate-600">·</span>
-                          <span className={`font-semibold uppercase tracking-wider ${accentColor}`}>
-                            {product.category}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Badge
-                            variant={
-                              product.status === 'Available'
-                                ? 'emerald'
-                                : product.status === 'Beta'
-                                ? 'amber'
-                                : 'neutral'
-                            }
-                          >
-                            {product.status}
-                          </Badge>
-                          <span className="font-mono text-xs text-slate-400">v{product.version}</span>
-                        </div>
-                      </div>
-
-                      <h3 className="font-display text-2xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                        <Link href={`/products/${product.slug}`} className="hover:underline">
-                          {product.title}
-                        </Link>
-                      </h3>
-
-                      <p className={`font-mono text-xs ${accentColor}`}>{product.tagline}</p>
-
-                      <p className="text-sm text-slate-300 leading-relaxed">
-                        {product.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {product.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded bg-[#0A1224] border border-white/10 font-mono text-[11px] text-slate-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-                      <div className="font-mono text-xs text-slate-400">
-                        <div>{product.architecture}</div>
-                        <div className="text-slate-300 font-semibold">{product.sizeFormatted}</div>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-semibold transition-colors shadow-[0_0_20px_rgba(37,99,235,0.3)]"
-                        >
-                          <span>Ficha Técnica</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                        {product.downloadAvailable && (
-                          <Link
-                            href="/downloads"
-                            aria-label={`Descargar ${product.title}`}
-                            className="p-2 rounded-lg bg-[#0A1224] border border-white/10 hover:border-blue-400 text-blue-400 transition-colors"
-                          >
-                            <Download className="w-4 h-4" />
-                          </Link>
-                        )}
-                        {product.externalUrl && (
-                          <a
-                            href={product.externalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Abrir ${product.title} externo`}
-                            className="p-2 rounded-lg bg-[#0A1224] border border-white/10 hover:border-emerald-400 text-emerald-400 transition-colors"
-                          >
-                            <ArrowUpRight className="w-4 h-4" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+        <section className="intro-section section-pad" id="sistemas">
+          <div className="section-index">A—01 <span>EL ESTUDIO</span></div>
+          <div className="intro-layout">
+            <h2>Del primer<br />principio al<br /><span>producto real.</span></h2>
+            <div className="intro-note"><span className="note-rule" /><p>Un estudio independiente que reúne ingeniería de software, diseño de producto e investigación aplicada. Construimos herramientas que se entienden al usarlas.</p><Link href="/about" className="text-link">Conoce ALVRYX <MoveUpRight size={15} /></Link></div>
           </div>
+          <div className="index-line"><span>SOFTWARE</span><span>PRODUCTO</span><span>INVESTIGACIÓN</span><span>DISEÑO</span></div>
         </section>
 
-        {/* 4. DEMOSTRACIÓN INTERACTIVA EN VIVO DE TECNOLOGÍA DISPONIBLE */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10">
-          <InteractiveProductShowcase />
-        </section>
-
-        {/* 5. SELECCIÓN DE PROYECTOS DESTACADOS + MOTOR PRETEXT */}
-        <section className="w-full bg-[#050811] text-text-primary border-y border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10 space-y-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
-              <div className="space-y-3 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-950/80 border border-blue-500/30 text-blue-300 font-mono text-xs uppercase tracking-[0.16em]">
-                  <Compass className="w-3.5 h-3.5 text-blue-400" />
-                  <span>PROJECTS &amp; RESEARCH LAB</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.06]">
-                  Proyectos de Investigación y Desarrollo Experimental
-                </h2>
-                <p className="text-base text-slate-300 leading-relaxed">
-                  A diferencia de los productos terminados, la sección de <strong>Proyectos</strong> documenta investigaciones científicas, motores matemáticos y modelos de renderizado explorables de forma independiente.
-                </p>
-              </div>
-              <Link href="/projects" className="shrink-0">
-                <Button variant="secondary" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Explorar Catálogo de Proyectos
-                </Button>
-              </Link>
-            </div>
-
-            {/* Listado de Proyectos */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {PROJECTS_CATALOG.map((project, idx) => (
-                <article
-                  key={project.id}
-                  className="glass-surface p-7 sm:p-8 rounded-2xl border border-white/10 flex flex-col justify-between gap-6 hover:border-blue-500/40 transition-colors"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="text-blue-400 font-bold">
-                        0{idx + 1} · {project.category.toUpperCase()}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded bg-[#0A1224] border border-white/10 text-slate-300 text-[10px] uppercase font-semibold">
-                        {project.status}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-2xl font-bold text-white tracking-tight">
-                      <Link href={`/projects/${project.slug}`} className="hover:underline hover:text-blue-300 transition-colors">
-                        {project.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-sm text-slate-300 leading-relaxed">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4 pt-4 border-t border-white/10">
-                    <div className="grid grid-cols-3 gap-2">
-                      {project.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="p-3 rounded-xl bg-[#091022] border border-white/10 font-mono"
-                        >
-                          <div className="text-[9px] text-slate-400 uppercase">{m.label}</div>
-                          <div className="text-xs font-bold text-white mt-0.5">
-                            {m.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.techStack.slice(0, 3).map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#0A1224] border border-white/10 text-slate-300 font-medium"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-blue-400 hover:text-white transition-colors"
-                      >
-                        <span>Ver Proyecto</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Demostración en vivo del motor tipográfico Pretext */}
-            <div className="pt-8 border-t border-white/10 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-blue-400 font-bold block">
-                    DEMOSTRACIÓN EN VIVO · PRETEXT ENGINE
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                    Cálculo de saltos de línea en espacio de usuario (0 DOM Reflows)
-                  </h3>
-                </div>
-                <Link
-                  href="/products/pretext"
-                  className="font-mono text-xs font-bold text-blue-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                >
-                  <span>Ficha técnica de Pretext</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <PretextEditorialEngine />
-            </div>
+        <section className="products-section section-pad" aria-labelledby="products-title">
+          <div className="section-heading"><div><div className="section-index">A—02 <span>EL ECOSISTEMA</span></div><h2 id="products-title">Sistemas que<br /><span>resuelven.</span></h2></div><Link href="/products" className="text-link">Ver todos los productos <MoveUpRight size={15} /></Link></div>
+          <div className="product-ledger">
+            {products.map((product, index) => <Link className="product-row" href={`/products/${product.slug}`} key={product.id}>
+              <span className="product-number">0{index + 1}</span><span className="product-name">{product.title}</span><span className="product-description">{product.tagline}</span><span className="product-status">{product.status}</span><MoveUpRight className="product-arrow" size={17} />
+            </Link>)}
           </div>
+          <div className="product-footnote"><span>UNA SELECCIÓN DEL CATÁLOGO ACTUAL</span><span>EXPLORA LAS FICHAS PARA CONOCER EL ESTADO DE CADA PROYECTO</span></div>
         </section>
 
-        {/* 6. INFRAESTRUCTURA MCP DISPONIBLE */}
-        <section className="w-full bg-[#070B16] border-y border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-x border-white/10">
-            {PRODUCTS_CATALOG.filter((product) => product.slug === 'mcp').map((product) => (
-              <div key={product.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-blue-400 font-semibold">
-                    <Terminal className="w-3.5 h-3.5 text-blue-400" />
-                    <span>PUENTES E INTEGRACIONES MCP</span>
-                  </div>
-                  <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.05]">
-                    Capa de herramientas para agentes inteligentes.
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    {product.description}
-                  </p>
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-white transition-colors"
-                  >
-                    Explorar Especificación ALVRYX MCP <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
-                <div className="lg:col-span-7 lg:pl-10 lg:border-l border-white/10 space-y-6">
-                  <div className="flex flex-wrap gap-2">
-                    {product.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1 font-mono text-[11px] text-blue-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="divide-y divide-white/10 border-y border-white/10">
-                    {product.features.map((feature, index) => (
-                      <div key={feature} className="flex gap-4 py-4 text-sm text-slate-200">
-                        <span className="font-mono text-xs text-blue-400 font-bold">0{index + 1}</span>
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="text-xs leading-relaxed text-slate-400">
-                    Arquitectura JSON-RPC 2.0 determinista sobre stdio y SSE. Compatible con Google Antigravity, Claude Desktop, Cursor y entornos de agentes autónomos.
-                  </p>
-
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <Link
-                      href={`/docs/${product.docSlug}`}
-                      className="rounded-lg border border-white/15 px-4 py-2.5 text-xs text-white hover:bg-white/10 transition-colors"
-                    >
-                      Guía de Integración
-                    </Link>
-                    <Link
-                      href="/downloads"
-                      className="rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition-colors shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                    >
-                      Centro de Descargas
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section className="lab-section section-pad">
+          <div className="lab-visual" aria-hidden="true"><div className="lab-aperture"><div /><div /><div /></div><span className="lab-coordinate">19° 25′ N<br />99° 08′ W</span><span className="lab-visual-label">FIG. 01 — CAMPO DE PRUEBAS</span></div>
+          <div className="lab-copy"><div className="section-index">A—03 <span>EL LABORATORIO</span></div><h2>Las ideas<br />también se<br /><em>ponen a prueba.</em></h2><p>Prototipos, sistemas visuales y experimentos de ingeniería documentados como trabajo en curso. Explora el método y el resultado de cada proyecto.</p><Link href="/projects" className="text-link">Entrar al laboratorio <MoveUpRight size={15} /></Link><div className="project-list">{projects.map((project) => <Link key={project.id} href={`/projects/${project.slug}`}><span>{project.title}</span><span>{project.status}</span><MoveUpRight size={14} /></Link>)}</div></div>
         </section>
 
-        {/* 7. DOCUMENTACIÓN, BLOG Y CHANGELOG */}
-        <section className="w-full bg-[#050811] text-text-primary">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10 space-y-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              {/* Documentación (5 Cols) */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-blue-400 font-bold block">
-                      DOCUMENTATION
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-white mt-1">
-                      Manuales y Referencias
-                    </h3>
-                  </div>
-                  <Link
-                    href="/docs"
-                    className="font-mono text-xs font-bold text-slate-400 hover:text-white transition-colors"
-                  >
-                    Ir a /docs →
-                  </Link>
-                </div>
-
-                <div className="divide-y divide-white/10 border-y border-white/10">
-                  {DOCS_ARTICLES.slice(0, 4).map((doc) => (
-                    <Link
-                      key={doc.slug}
-                      href={`/docs/${doc.slug}`}
-                      className="group py-4 flex items-start justify-between gap-4 hover:bg-white/[0.03] px-3 rounded-lg transition-colors"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 font-mono text-[10px] text-slate-400">
-                          <span className="text-blue-400 font-semibold">{doc.product}</span>
-                          <span>·</span>
-                          <span>{doc.readingTime}</span>
-                        </div>
-                        <h4 className="font-display text-sm font-bold text-slate-200 group-hover:text-blue-300 transition-colors">
-                          {doc.title}
-                        </h4>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-blue-400 shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Blog Editorial (4 Cols) */}
-              <div className="lg:col-span-4 space-y-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-sky-400 font-bold block">
-                      EDITORIAL BLOG
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-white mt-1">
-                      Artículos de Ingeniería
-                    </h3>
-                  </div>
-                  <Link
-                    href="/blog"
-                    className="font-mono text-xs font-bold text-slate-400 hover:text-white transition-colors"
-                  >
-                    Ir a /blog →
-                  </Link>
-                </div>
-
-                <div className="space-y-4">
-                  {BLOG_POSTS.map((post) => (
-                    <Link
-                      key={post.slug}
-                      href={`/blog/${post.slug}`}
-                      className="group block p-4 rounded-xl glass-surface border border-white/10 hover:border-blue-500/40 transition-colors space-y-2"
-                    >
-                      <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
-                        <span className="text-sky-400 font-semibold">{post.category}</span>
-                        <span>{post.date}</span>
-                      </div>
-                      <h4 className="font-display text-sm font-bold text-white group-hover:text-blue-300 leading-snug transition-colors">
-                        {post.title}
-                      </h4>
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400 group-hover:text-white">
-                        <FileText className="w-3 h-3 text-blue-400" />
-                        <span>Leer artículo ({post.readingTime})</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Changelog (3 Cols) */}
-              <div className="lg:col-span-3 space-y-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-400 font-bold block">
-                      CHANGELOG
-                    </span>
-                    <h3 className="font-display text-2xl font-bold text-white mt-1">
-                      Versiones
-                    </h3>
-                  </div>
-                  <Link
-                    href="/changelog"
-                    className="font-mono text-xs font-bold text-slate-400 hover:text-white transition-colors"
-                  >
-                    /changelog →
-                  </Link>
-                </div>
-
-                <div className="space-y-4">
-                  {CHANGELOG_FEED.slice(0, 3).map((entry, idx) => (
-                    <div
-                      key={entry.version}
-                      className={`pl-3.5 border-l-2 ${
-                        idx === 0 ? 'border-blue-500' : 'border-white/15'
-                      } space-y-1`}
-                    >
-                      <div className="flex items-center justify-between font-mono text-[11px]">
-                        <span className="font-bold text-white">{entry.version}</span>
-                        <span className="text-slate-400">{entry.product}</span>
-                      </div>
-                      <h4 className="font-display text-xs font-bold text-slate-300 leading-snug">
-                        {entry.title}
-                      </h4>
-                      <p className="text-[11px] text-slate-500">{entry.date}</p>
-                    </div>
-                  ))}
-
-                  <div className="pt-2">
-                    <Link href="/support" className="block">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        className="w-full justify-between"
-                        leftIcon={<LifeBuoy className="w-3.5 h-3.5 text-blue-400" />}
-                        rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-                      >
-                        Centro de Soporte
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="mcp-section section-pad">
+          <div className="section-index">A—04 <span>PROTOCOLO · AGENTES · HERRAMIENTAS</span></div>
+          <div className="mcp-grid"><h2>Una interfaz<br />para que el<br /><span>software converse.</span></h2><div><p>El catálogo incluye ALVRYX MCP Suite, pero su implementación no está en este repositorio. La ficha documental identifica qué falta verificar antes de describir capacidades o instalación.</p><Link href="/products/mcp" className="text-link">Revisar estado de MCP Suite <MoveUpRight size={15} /></Link></div></div>
+          <div className="protocol-line"><span>MODEL CONTEXT PROTOCOL</span><span>ALVRYX / INTERFACES</span><span>DOCUMENTACIÓN ABIERTA</span></div>
         </section>
 
-        {/* 8. CIERRE ARQUITECTÓNICO: CREDENCIALES Y SOBERANÍA TÉCNICA */}
-        <section className="w-full bg-[#04060E] text-text-primary border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-white/10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center p-8 sm:p-12 rounded-3xl glass-surface border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 font-mono text-xs uppercase tracking-[0.16em]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_#3B82F6]" />
-                  <span>ALVRYX TECHNOLOGIES · SISTEMAS SOBERANOS</span>
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-white">
-                  Precisión arquitectónica, código determinista e independencia tecnológica.
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  <strong className="text-white font-semibold">ALVRYX</strong> desarrolla herramientas que eliminan dependencias opacas. Cada solución, simulador y conector MCP publicado responde a estándares auditables de rendimiento nativo y soberanía técnica.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Link href="/about">
-                    <Button variant="primary" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                      Conocer ALVRYX
-                    </Button>
-                  </Link>
-                  <Link href="/brand">
-                    <Button
-                      variant="secondary"
-                      leftIcon={<Sparkles className="w-4 h-4 text-blue-400" />}
-                    >
-                      Dossier de Marca
-                    </Button>
-                  </Link>
-                  <Link href="/contact">
-                    <Button variant="outline">
-                      Contactar Ingeniería
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 rounded-2xl bg-[#070C1A] text-[#F8FAFC] p-7 sm:p-8 border border-white/10 space-y-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div className="flex items-center gap-3">
-                    <AlvryxSymbolSvg size={36} />
-                    <div>
-                      <div className="font-display text-sm font-bold text-white">
-                        ALVRYX
-                      </div>
-                      <div className="font-mono text-[10px] text-slate-400">
-                        SOVEREIGN SYSTEMS
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-blue-500/10 border border-blue-400/30 text-blue-300 font-semibold">
-                    EMPRESA MATRIZ
-                  </span>
-                </div>
-
-                <ul className="space-y-3.5 text-xs font-mono text-slate-300">
-                  <li className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="text-slate-400">Organización:</span>
-                    <span className="text-white font-bold">ALVRYX Technologies</span>
-                  </li>
-                  <li className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="text-slate-400">Enfoque Central:</span>
-                    <span className="text-white font-bold">Sistemas Soberanos</span>
-                  </li>
-                  <li className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="text-slate-400">Identidad Oficial:</span>
-                    <span className="text-blue-400 font-semibold">A Geométrica Dinámica</span>
-                  </li>
-                  <li className="flex items-center justify-between pb-1">
-                    <span className="text-slate-400">Integridad de Software:</span>
-                    <span className="text-emerald-400 font-semibold">SHA-256 (Web Crypto)</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <section className="docs-section section-pad">
+          <div className="docs-orbit" aria-hidden="true"><span>NOTAS DE CAMPO</span><span>ESPECIFICACIONES</span><span>GUÍAS</span><i /></div>
+          <div className="docs-copy"><div className="section-index">A—05 <span>CONOCIMIENTO COMPARTIDO</span></div><h2>Hecho para<br />ser <em>entendido.</em></h2><p>Guías, especificaciones y referencias de los sistemas ALVRYX en un único lugar.</p><Link href="/docs" className="text-link">Abrir documentación <MoveUpRight size={15} /></Link></div>
         </section>
+
+        <section className="contact-band section-pad"><div className="section-index">A—06 <span>EL SIGUIENTE PASO</span></div><div><h2>¿Qué podemos<br /><span>resolver juntos?</span></h2><Link href="/contact" className="contact-link">Cuéntanos sobre tu proyecto <MoveUpRight size={18} /></Link></div></section>
+        <nav className="route-index" aria-label="Explorar ALVRYX">{routes.map((route, i) => <Link href={route.href} key={route.href}><span>0{i + 1}</span>{route.label}<MoveUpRight size={14} /></Link>)}</nav>
       </main>
-
       <Footer />
     </div>
   );

@@ -32,9 +32,9 @@ export async function GET(
       return new NextResponse(webStream, {
         headers: {
           'Content-Type': 'application/zip',
-          'Content-Disposition': 'attachment; filename="cold-gas-lab-v1.2.0.zip"',
+          'Content-Disposition': 'attachment; filename="cold-gas-lab-v1.0.0.zip"',
           'Content-Length': stat.size.toString(),
-          'X-SHA256-Checksum': '4DCF87E1B1D1D2C9794ACF1C67936E7B0EB2DF01DF5322FBF3B59D0EDF8EA5AE',
+          'X-SHA256-Checksum': '4DCF87E172956C8C7E001C585B8F8326F81509057413E3EA84FD26D59B3CD5AE',
           'Cache-Control': 'no-store',
         },
       });

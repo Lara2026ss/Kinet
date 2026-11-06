@@ -60,17 +60,6 @@ export default function DownloadsPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const handleSimulateOfficialCheck = () => {
-    if (!referenceProduct?.sha256) return;
-    setComputedFileName(`${referenceProduct.slug}-v${referenceProduct.version} (Simulación Oficial)`);
-    setInputHash(referenceProduct.sha256);
-    addToast({
-      type: 'info',
-      title: 'Checksum cargado en el verificador',
-      description: `Comparando firma FIPS 180-4 de ${referenceProduct.title}.`,
-    });
-  };
-
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -116,10 +105,10 @@ export default function DownloadsPage() {
               <span>DOWNLOADS · CENTRO DE DISTRIBUCIÓN Y VERIFICACIÓN</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
-              Descargas con Integridad Criptográfica Certificada
+              Archivo disponible y comparación SHA-256
             </h1>
             <p className="text-base text-text-secondary leading-relaxed">
-              Centro oficial de distribución y verificación de binarios de <strong className="text-text-primary">ALVRYX</strong>. Cada paquete publica su versión, arquitectura, requisitos, fecha, notas de versión y suma SHA-256 oficial.
+              Este repositorio incluye el paquete ZIP de Cold-Gas Lab. Su suma SHA-256 se calcula desde el archivo disponible aquí; otros productos no tienen un paquete público verificado en este repositorio.
             </p>
           </div>
 
@@ -127,8 +116,8 @@ export default function DownloadsPage() {
             <Tabs
               tabs={[
                 { id: 'all', label: 'Todos los Artefactos Binarios', badge: binaryArtifacts.length },
-                { id: 'win', label: 'Windows x64 (PE / WinUI 3)', badge: 1 },
-                { id: 'web', label: 'Paquetes Web Portables (ZIP)', badge: 1 },
+                { id: 'win', label: 'Windows x64', badge: binaryArtifacts.filter((item) => item.category === 'Desktop').length },
+                { id: 'web', label: 'Paquetes Web (ZIP)', badge: binaryArtifacts.filter((item) => item.category === 'Web & Simulation').length },
               ]}
               activeId={selectedPlatform}
               onChange={setSelectedPlatform}
@@ -201,7 +190,7 @@ export default function DownloadsPage() {
                             style={{ color: domainColor }}
                           >
                             <ShieldCheck className="w-3.5 h-3.5" />
-                            <span>SHA-256 CHECKSUM OFICIAL</span>
+                            <span>SHA-256 DEL ARCHIVO EN ESTE REPOSITORIO</span>
                           </span>
                           <button
                             type="button"
@@ -307,24 +296,16 @@ export default function DownloadsPage() {
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.15em]">
                   <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>ESTACIÓN DE AUDITORÍA LOCAL · WEB CRYPTO API (FIPS 180-4)</span>
+                  <span>CÁLCULO LOCAL · WEB CRYPTO API</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink-primary tracking-tight">
-                  Verificador Criptográfico SHA-256 en Navegador
+                  Calcular y comparar SHA-256
                 </h2>
                 <p className="text-sm text-ink-secondary">
-                  Selecciona un archivo descargado en tu equipo (el cálculo ocurre 100% en tu navegador sin subir bytes a ningún servidor) o pega un hash para compararlo contra el manifiesto oficial.
+                  Selecciona un archivo para calcular su hash en este navegador, o pega un valor para compararlo con el archivo del repositorio. El cálculo local no envía los bytes del archivo a este sitio.
                 </p>
               </div>
 
-              <Button
-                variant="dark"
-                size="sm"
-                onClick={handleSimulateOfficialCheck}
-                leftIcon={<ShieldCheck className="w-3.5 h-3.5 text-accent" />}
-              >
-                Probar con Checksum Oficial
-              </Button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -336,7 +317,7 @@ export default function DownloadsPage() {
                       htmlFor="ref-artifact-select"
                       className="block font-mono text-xs text-ink-secondary uppercase font-semibold"
                     >
-                      1. Artefacto Oficial de Referencia
+                      1. Archivo de Referencia
                     </label>
                     <select
                       id="ref-artifact-select"
@@ -396,7 +377,7 @@ export default function DownloadsPage() {
 
                 <div className="p-4 rounded-lg bg-surface-ivory border border-border-stone font-mono text-xs space-y-1.5">
                   <div className="text-ink-tertiary">
-                    HASH OFICIAL ESPERADO ({referenceProduct?.title}):
+                    HASH DEL ZIP DEL REPOSITORIO ({referenceProduct?.title}):
                   </div>
                   <div className="text-ink-primary break-all font-semibold">
                     {referenceProduct?.sha256}
@@ -420,13 +401,13 @@ export default function DownloadsPage() {
                     <div>
                       <strong className="block uppercase">
                         {isHashMatch
-                          ? 'VERIFICACIÓN EXITOSA: FIRMA SHA-256 IDÉNTICA AL MANIFIESTO OFICIAL'
-                          : 'DISCREPANCIA DETECTADA: EL HASH NO COINCIDE CON EL ARTEFACTO SELECCIONADO'}
+                          ? computedFileName ? 'EL ARCHIVO LOCAL COINCIDE CON EL HASH DEL REPOSITORIO' : 'EL HASH INTRODUCIDO COINCIDE CON EL VALOR DE REFERENCIA'
+                          : computedFileName ? 'EL ARCHIVO LOCAL NO COINCIDE CON EL HASH DE REFERENCIA' : 'EL HASH INTRODUCIDO NO COINCIDE CON EL VALOR DE REFERENCIA'}
                       </strong>
                       <span className="opacity-90 mt-1 block">
                         {isHashMatch
-                          ? 'El paquete binario conserva su integridad criptográfica bit a bit.'
-                          : 'Comprueba que has seleccionado el producto correcto o vuelve a descargar el paquete.'}
+                          ? computedFileName ? 'El archivo seleccionado tiene los mismos bytes que el artefacto usado para calcular esta referencia.' : 'Solo se comparó el texto introducido; aún no se ha verificado un archivo.'
+                          : 'Comprueba que seleccionaste el archivo correcto y vuelve a calcular su hash.'}
                       </span>
                     </div>
                   </div>
@@ -449,7 +430,7 @@ export default function DownloadsPage() {
                       WINDOWS POWERSHELL
                     </div>
                     <pre className="p-3 rounded bg-background border border-border font-mono text-[11px] text-emerald-400 overflow-x-auto">
-                      <code>Get-FileHash .\cold-gas-lab-v1.2.0.zip -Algorithm SHA256</code>
+                      <code>Get-FileHash .\cold-gas-lab-v1.0.0.zip -Algorithm SHA256</code>
                     </pre>
                   </div>
 
@@ -458,7 +439,7 @@ export default function DownloadsPage() {
                       LINUX / MACOS
                     </div>
                     <pre className="p-3 rounded bg-background border border-border font-mono text-[11px] text-domain-coldgas overflow-x-auto">
-                      <code>shasum -a 256 cold-gas-lab-v1.2.0.zip</code>
+                      <code>shasum -a 256 cold-gas-lab-v1.0.0.zip</code>
                     </pre>
                   </div>
                 </div>
@@ -467,7 +448,7 @@ export default function DownloadsPage() {
                   href="/docs/verificacion-sha256"
                   className="inline-flex items-center justify-between pt-4 border-t border-border font-mono text-xs text-text-secondary hover:text-text-primary"
                 >
-                  <span>Leer Protocolo Completo FIPS 180-4</span>
+                  <span>Leer instrucciones de verificación</span>
                   <span>→</span>
                 </Link>
               </div>

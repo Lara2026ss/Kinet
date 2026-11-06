@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const ticketId = `NX-${randomUUID().slice(0, 8).toUpperCase()}`;
+    const ticketId = `ALV-${randomUUID().slice(0, 8).toUpperCase()}`;
     const createdAt = new Date().toISOString();
 
     return NextResponse.json(
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
           createdAt,
           category: parsed.data.category,
           subject: parsed.data.subject,
-          status: 'RECEIVED_LOCAL_GATEWAY',
+          status: 'VALIDATED_NOT_STORED_OR_SENT',
         },
       },
       {

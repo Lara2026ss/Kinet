@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     // Por seguridad (mitigación de user-enumeration), respondemos éxito incluso si no existe
     return NextResponse.json({
       ok: true,
-      message: 'Si la cuenta existe, se ha enviado un enlace seguro de recuperación.',
+      message: 'Solicitud procesada. La aplicación no tiene configurado el envío de correos de recuperación.',
       // En entorno local de desarrollo proporcionamos el token para testeo guiado
       devToken: process.env.NODE_ENV !== 'production' ? token : undefined,
     });

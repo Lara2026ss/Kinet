@@ -1,93 +1,47 @@
-# ALVRYX — Sovereign Systems & Advanced Engineering
+# ALVRYX
 
-Plataforma corporativa oficial de **ALVRYX Technologies**, empresa tecnológica matriz especializada en ingeniería de software soberano, computación avanzada, herramientas de alto rendimiento y arquitectura de servicios Model Context Protocol (MCP).
+Sitio web de ALVRYX construido con Next.js App Router. El repositorio incluye páginas públicas, un catálogo de productos y proyectos, documentación, una demostración tipográfica y el archivo ZIP de Cold-Gas Lab.
 
----
+## Desarrollo
 
-## 1. Identidad Corporativa Oficial
-
-ALVRYX es la **única marca corporativa principal** del ecosistema. Todos los productos, proyectos, herramientas y servicios operan bajo su jerarquía institucional.
-
-### Elementos Canónicos de Marca
-
-1. **Logotipo Maestro (Master Lockup):**
-   - Isotipo `A` arquitectónico y angular con pliegues en claroscuro azul eléctrico (`#0066FF` / `#0033AA`).
-   - Trazo curvo dinámico (*swoosh*) aerodinámico que cruza la pierna derecha de la `A`, simbolizando la aceleración y la continuidad de ingeniería.
-   - Wordmark institucional `Λlvryx` con caret estilizado (`Λ`) y espaciado métrico calibrado.
-   - Subtítulo tipográfico secundario: `TECHNOLOGIES`.
-
-2. **Emblema Circular Marino:**
-   - Círculo en tono obsidiana marina (`#050811`) con el isotipo `A` y el trazo dinámico en blanco puro de alto contraste.
-   - Aplicado en el Favicon del navegador, PWA App Icon (`512x512`), sellos de seguridad y accesos directos de sistema.
-
-3. **Variante Técnica Angular:**
-   - Isotipo geométrico puro sin perturbación cinemática para esquemas vectoriales, documentación de hardware e infografías técnicas.
-
----
-
-## 2. Jerarquía de Arquitectura de Plataforma
-
-```
-ALVRYX (Marca Matriz / Holding Tecnológico)
-│
-├── PRODUCTOS
-│   ├── ZenitOS (Microkernel de tiempo real verificado formalmente)
-│   ├── Kroma Engine (Pipeline gráfico procedural 2D/3D & shaders AGSL/WGSL)
-│   ├── Veloce DB (Base de datos local embebida columnar con cifrado por hardware)
-│   └── ALVRYX MCP Suite (Servicios soberanos JSON-RPC 2.0 / stdio & SSE)
-│
-├── PROYECTOS
-│   ├── Cold-Gas Reaction Control Lab (Simulador físico orbital interactivo Three.js)
-│   ├── ZenithPulse Telemetry (Analizador espectral FFT en tiempo real con Web Audio)
-│   └── Hyperion Security Framework (Cifrado post-cuántico Kyber-768 / Dilithium)
-│
-├── HERRAMIENTAS Y SERVICIOS
-│   ├── Suite MCP (Model Context Protocol para agentes autónomos)
-│   ├── DualCursor Kinetic Physics (Microinteracciones hápticas y ópticas)
-│   └── Pretext Editorial Engine (Tipografía paramétrica adaptable)
-│
-├── DOCUMENTACIÓN
-│   ├── Manuales de Arquitectura de Software
-│   ├── Guía de Integración MCP JSON-RPC 2.0
-│   └── Especificaciones de Seguridad Criptográfica
-│
-└── DESCARGAS
-    └── Distribución verificada de binarios SHA-256 para Linux, Windows y macOS
-```
-
----
-
-## 3. Stack Tecnológico
-
-- **Framework Web:** Next.js 16.4.3 (Turbopack, App Router, React Server Components)
-- **Biblioteca UI:** React 19.3.1
-- **Estilos:** Tailwind CSS 3.4.17 con paleta corporativa Obsidian Navy (`#050811`, `#090E1A`, `#0B132B`) y Electric Blue (`#0066FF`, `#3B82F6`)
-- **Animaciones y Física:** Motion (Framer Motion v12) con curvas de aceleración `cubic-bezier(0.16, 1, 0.3, 1)`
-- **Renderizado Gráfico:** Three.js / Web Audio API nativo
-- **Tipografía:** Space Grotesk (Titulares), Plus Jakarta Sans (Lectura) y JetBrains Mono (Datos/Código)
-- **Seguridad:** Cifrado PBKDF2 (100,000 iteraciones SHA-512), sesiones criptográficas con cookies HTTP-Only y SameSite Strict
-
----
-
-## 4. Comandos de Desarrollo y Verificación
+Requisitos: Node.js `>=24 <25` y npm.
 
 ```bash
-# Instalación de dependencias
-npm install
-
-# Servidor de desarrollo con Turbopack
+npm ci
 npm run dev
-
-# Verificación estricta de tipos de TypeScript
-npm run typecheck
-
-# Compilación de producción
-npm run build
-
-# Ejecución en servidor de producción local
-npm run start -- -p 3000
 ```
 
----
+Comandos disponibles:
 
-© 2026 ALVRYX Technologies. Todos los derechos reservados.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+npm run test:pipeline
+```
+
+## Estructura
+
+- `src/app/`: rutas públicas, APIs y páginas de cuenta.
+- `src/components/`: navegación, marca, interfaces y experiencias interactivas.
+- `src/data/ecosystemData.ts`: contenido del catálogo y artículos.
+- `public/brand/`: recursos de marca aprobados.
+- `public/downloads/cold-gas-lab.zip`: único archivo de producto localizado en este repositorio.
+- `docs/`: notas de proyecto y revisión legal pendiente.
+- `research/`: fuentes y resultados de investigación; los hallazgos no verificados están identificados como tales.
+
+## Servicios y límites conocidos
+
+- El sitio usa fuentes Next.js locales con `next/font/google` durante el build.
+- El ZIP de Cold-Gas Lab se sirve desde `/api/download/cold-gas-lab`. Su SHA-256 debe calcularse de nuevo si cambia el archivo.
+- La autenticación actual usa mapas en memoria en el servidor. Las cuentas, sesiones y tokens de recuperación no son persistentes; el sitio no está integrado con Firebase Authentication.
+- El endpoint de soporte valida el formulario y devuelve un folio temporal, pero no almacena ni envía el reporte.
+- ALVRYX MCP Suite aparece en el catálogo y la documentación, pero su código de servidor y su paquete no están incluidos aquí. Sus capacidades publicadas requieren verificación.
+- Las páginas de privacidad y términos son borradores informativos. Requieren datos del operador y revisión legal antes de considerarse documentos finales.
+
+## Configuración
+
+La configuración de despliegue se encuentra en `render.yaml` y `next.config.ts`. Las variables de autenticación administrativa se leen en el servidor desde `ALVRYX_ADMIN_EMAIL` y `ALVRYX_ADMIN_PASSWORD`. No guardes credenciales en el repositorio.
+
+Consulta `docs/project/ALVRYX_REBUILD_STATE.md` para el estado auditado, y `docs/legal/LEGAL_REVIEW_REQUIRED.md` para los pendientes legales y de privacidad.

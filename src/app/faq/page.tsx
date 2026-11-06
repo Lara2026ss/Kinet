@@ -16,32 +16,32 @@ const FAQS: FAQItem[] = [
   {
     category: 'Arquitectura',
     q: '¿Qué es ALVRYX y cómo se estructura su plataforma?',
-    a: 'ALVRYX Technologies es la empresa tecnológica matriz responsable de la investigación, compilación de sistemas nativos, infraestructura soberana y servicios MCP. La plataforma corporativa centraliza el catálogo de productos (ZenithPulse, Alvryx Works, Cold-Gas Lab, Pretext), servicios y herramientas con verificación criptográfica SHA-256.',
+    a: 'ALVRYX es la marca de este sitio y del software que aparece en el catálogo. La existencia de una ficha no acredita por sí sola que un producto esté publicado ni que sus capacidades hayan sido verificadas.',
   },
   {
     category: 'Seguridad & Cripto',
     q: '¿Cómo verifico la integridad de los paquetes descargados?',
-    a: 'Cada artefacto distribuido por Alvryx cuenta con una suma criptográfica SHA-256 inmutable generada al momento de la compilación. Puedes comprobarla en PowerShell ejecutando `Get-FileHash -Algorithm SHA256 <archivo.zip>` o utilizando el verificador en vivo incluido en la sección /downloads.',
+    a: 'El repositorio incluye un ZIP de Cold-Gas Lab. En Windows puedes calcular su hash con `Get-FileHash -Algorithm SHA256 <archivo.zip>` o usar el calculador local en /downloads. Un hash permite comparar archivos, pero no es una firma ni certifica el editor.',
   },
   {
     category: 'Productos',
-    q: '¿Por qué la descarga de ZenithPulse está restringida?',
-    a: 'ZenithPulse se encuentra en compilación interna de depuración (Debug) optimizada para pruebas de latencia WASAPI en laboratorio. Para garantizar una experiencia robusta y evitar dependencias ausentes del Windows App SDK, la descarga pública se habilitará una vez generado el instalador release self-contained vía CI/CD.',
+    q: '¿Está disponible ZenithPulse?',
+    a: 'No se encontró código fuente ni un paquete de ZenithPulse en este repositorio. Las especificaciones y la disponibilidad no se han verificado.',
   },
   {
     category: 'Productos',
-    q: '¿Cold-Gas Lab 3D requiere conexión constante a internet?',
-    a: 'No. El paquete de Cold-Gas Lab 3D es 100% autosuficiente y portátil. Tanto el código fuente como los bundles WebGL Three.js funcionan completamente offline sin enviar telemetría a servidores externos.',
+    q: '¿Qué contiene el ZIP de Cold-Gas Lab?',
+    a: 'El archivo incluye una aplicación compilada y fuentes. No se ha comprobado aquí que todas sus funciones operen sin conexión ni la compatibilidad con cada navegador.',
   },
   {
     category: 'Cuentas & API',
-    q: '¿Cómo genero una clave de API para telemetría?',
-    a: 'Inicia sesión con tu cuenta de desarrollador en ALVRYX y dirígete a la pestaña "Claves API" dentro de tu Dashboard (/dashboard). Las claves son tokens criptográficos seguros de 256 bits generados con crypto nativo de Node.js.',
+    q: '¿Puedo crear una cuenta persistente?',
+    a: 'El sitio tiene un flujo de cuenta que almacena usuarios y sesiones en memoria del proceso. No está conectado a Firebase Authentication y no conserva datos al reiniciar.',
   },
   {
     category: 'Seguridad & Cripto',
     q: '¿Qué política de privacidad y cookies aplica en ALVRYX?',
-    a: 'ALVRYX utiliza exclusivamente cookies HTTP-Only con directiva SameSite="Lax" para la persistencia segura de la sesión. No utilizamos rastreadores publicitarios de terceros ni comercializamos telemetría de usuario.',
+    a: 'El aviso de privacidad está pendiente. Los datos del operador, las prácticas completas de datos, la retención y las jurisdicciones deben confirmarse antes de publicar una política final.',
   },
 ];
 
@@ -72,7 +72,7 @@ export default function FAQPage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-accent/30 bg-accent/10 font-mono text-xs uppercase text-accent mb-3">
               <EcosystemIcon name="docs" size={14} accentColor="#E07A5F" />
-              <span>BASE DE CONOCIMIENTO TÉCNICO // ALVRYX v4.0</span>
+              <span>PREGUNTAS FRECUENTES // ALVRYX</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
               Preguntas Frecuentes de Ingeniería

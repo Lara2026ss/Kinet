@@ -42,39 +42,39 @@ export default function SupportPage() {
 
   const knownIssues = [
     {
-      product: 'ZenithPulse v1.1.0-beta',
-      status: 'Beta Resguardada (HTTP 403)',
+      product: 'ZenithPulse',
+      status: 'No verificado',
       resolution:
-        'El ejecutable actual corresponde a una compilación Debug (510.5 KB). Su descarga pública directa permanece resguardada hasta la firma del instalador autónomo de producción. Puedes evaluar el motor FFT en vivo desde la ficha del producto.',
+        'Este repositorio no contiene código fuente ni paquete de distribución de ZenithPulse. No podemos confirmar sus requisitos, versión ni modo de instalación.',
     },
     {
-      product: 'Cold-Gas Lab 3D v1.2.0',
-      status: 'Contexto WebGL 2.0 en GPU integrada',
+      product: 'Cold-Gas Lab · ZIP 1.0.0',
+      status: 'Paquete presente en el repositorio',
       resolution:
-        'Si el navegador tiene deshabilitada la aceleración por hardware, el lienzo 3D mostrará aviso de contexto. Activa WebGL 2.0 en la configuración del navegador o utiliza el simulador paramétrico 2D.',
+        'El ZIP disponible contiene el build web y fuentes. Confirma compatibilidad con tu navegador antes de usarlo; este sitio no certifica el resultado de la simulación.',
     },
   ];
 
   const faqs = [
     {
-      question: '¿Cómo garantizan que los binarios no contengan modificaciones maliciosas?',
+      question: '¿Qué comprueba la herramienta SHA-256?',
       answer:
-        'Cada paquete publicado pasa por nuestro validador server-side que inspecciona las cabeceras ejecutables MZ/PE o estructuras ZIP y registra su suma SHA-256 oficial. Además, en la página de Descargas dispones de un calculador Web Crypto local para verificar tu archivo sin subirlo a ningún servidor.',
+        'Calcula el hash del archivo que selecciones en tu navegador y lo compara con el valor calculado para el ZIP de este repositorio. No es una firma digital ni certifica quién publicó el archivo.',
     },
     {
-      question: '¿Por qué la descarga de ZenithPulse indica "Beta Resguardada"?',
+      question: '¿Hay paquetes públicos de todos los productos?',
       answer:
-        'Por honestidad técnica y seguridad: el binario actual en el entorno de trabajo corresponde a una compilación de depuración (Debug build de 510.5 KB). ALVRYX bloquea su descarga directa (HTTP 403) hasta que se emita el instalador autónomo de producción firmado.',
+        'No. El único archivo de producto que encontramos en este repositorio es cold-gas-lab.zip. Los datos de ZenithPulse y MCP Suite requieren confirmación de sus fuentes de distribución.',
     },
     {
-      question: '¿Por qué expiran las URLs firmadas de descarga a los 15 minutos?',
+      question: '¿El formulario de soporte envía mi reporte?',
       answer:
-        'Para proteger los artefactos en bóveda privada contra el hotlinking y el abuso de ancho de banda, el generador server-side emite firmas Google Cloud Storage V4 con vigencia estricta de 900 segundos.',
+        'No. Actualmente solo valida los campos y genera un folio temporal; no almacena ni envía el mensaje. No incluyas información confidencial en el formulario.',
     },
     {
-      question: '¿Cómo puedo ejecutar Cold-Gas Lab 3D tras descargar el paquete ZIP?',
+      question: '¿El inicio de sesión usa Firebase?',
       answer:
-        'Descomprime cold-gas-lab-v1.2.0.zip tras verificar su hash SHA-256 (4DCF87E1...). Puedes abrir directamente dist/index.html en cualquier navegador con WebGL o ejecutar npm install y npm run dev sobre el código fuente incluido.',
+        'No. Aunque el proyecto Firebase tiene Authentication habilitada, los handlers del sitio usan actualmente almacenamiento temporal en memoria. Las cuentas y sesiones no son persistentes y no se verificó el flujo en producción.',
     },
   ];
 
@@ -111,8 +111,8 @@ export default function SupportPage() {
       setReceipt(data.ticket);
       addToast({
         type: 'success',
-        title: `Ticket ${data.ticket.id} registrado`,
-        description: 'Tu reporte técnico fue validado correctamente.',
+        title: `Folio temporal ${data.ticket.id}`,
+        description: 'Se validaron los campos. El reporte no se guardó ni se envió.',
       });
       setName('');
       setEmail('');
@@ -139,7 +139,7 @@ export default function SupportPage() {
             Asistencia por Producto, Diagnóstico y Reportes
           </h1>
           <p className="text-base text-text-secondary leading-relaxed">
-            Ayuda técnica organizada por producto, guías de resolución de problemas conocidos, verificación de sumas SHA-256 y canal directo con la ingeniería de <strong className="text-text-primary">ALVRYX</strong>.
+            Estado de recursos, guía de verificación SHA-256 y límites actuales del formulario de contacto.
           </p>
         </div>
 
@@ -200,9 +200,9 @@ export default function SupportPage() {
             <div className="p-6 sm:p-10 rounded-xl surface-depth-dark border border-border">
               <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
                 <h2 className="font-display text-2xl font-bold text-text-primary">
-                  Registrar Ticket Técnico
+                  Validar datos de un reporte
                 </h2>
-                <span className="font-mono text-xs text-text-tertiary">CANAL VERIFICADO</span>
+                <span className="font-mono text-xs text-amber-300">NO SE ENVÍA</span>
               </div>
 
               {receipt ? (
@@ -211,7 +211,7 @@ export default function SupportPage() {
                     <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
                     <div>
                       <div className="font-mono text-xs text-emerald-400 uppercase">
-                        TICKET VALIDADO Y REGISTRADO EN GATEWAY LOCAL
+                        DATOS VALIDADOS · REPORTE NO ALMACENADO NI ENVIADO
                       </div>
                       <h3 className="font-display text-xl font-bold text-text-primary">
                         Identificador: {receipt.id}
@@ -408,11 +408,11 @@ export default function SupportPage() {
                 <span>DIVULGACIÓN RESPONSABLE DE SEGURIDAD</span>
               </div>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Los reportes clasificados bajo &ldquo;Reporte de Error o Vulnerabilidad&rdquo; reciben prioridad de auditoría directa sobre nuestras reglas Firestore, Storage y validadores PE/ZIP.
+                El formulario solo valida los datos y devuelve un folio temporal. No hay almacenamiento ni envío a un equipo de soporte conectado. No incluyas datos sensibles.
               </p>
               <div className="pt-2 flex items-center gap-2 font-mono text-[11px] text-text-tertiary">
                 <Terminal className="w-3.5 h-3.5 text-accent" />
-                <span>ENDPOINT: POST /api/support (HTTP 201 / 400)</span>
+                <span>POST /api/support · VALIDACIÓN TEMPORAL</span>
               </div>
             </div>
           </div>

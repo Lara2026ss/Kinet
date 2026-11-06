@@ -72,21 +72,21 @@ export default function ForgotPasswordPage() {
             </div>
 
             <h1 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-text-primary leading-tight">
-              Restauración soberana de credenciales.{' '}
+              Recuperación de cuenta no configurada.{' '}
               <span className="text-text-tertiary font-normal">
-                Tokens efímeros firmados con expiración de 15 minutos.
+                No se envían correos desde esta instancia.
               </span>
             </h1>
 
             <p className="mt-4 text-sm text-text-secondary leading-relaxed font-sans">
-              El subsistema de identidad de <strong className="text-text-primary">ALVRYX</strong> verifica tu correo registrado y emite un desafío criptográfico temporal sin exponer hashes almacenados con PBKDF2-SHA512.
+              El código actual genera tokens temporales en memoria, pero no tiene un servicio de entrega de correo. La recuperación de cuentas no está disponible de forma funcional.
             </p>
           </motion.div>
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-text-tertiary font-mono pt-4 border-t border-border/40">
-          <span>ZERO-KNOWLEDGE CHALLENGE // TTL 900s</span>
-          <span>© 2026 ALVRYX Technologies</span>
+          <span>RECUPERACIÓN / PENDIENTE DE IMPLEMENTACIÓN</span>
+          <span>© 2026 ALVRYX</span>
         </div>
       </div>
 
@@ -111,11 +111,10 @@ export default function ForgotPasswordPage() {
                 <EcosystemIcon name="check" size={24} color="#10B981" />
               </div>
               <h2 className="font-display text-xl font-bold text-text-primary">
-                Instrucciones enviadas
+                Solicitud procesada
               </h2>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Si existe una cuenta asociada a <strong className="text-text-primary font-mono">{email}</strong>,
-                hemos emitido un token de recuperación criptográfico.
+                No se envió ningún correo a <strong className="text-text-primary font-mono">{email}</strong>. El sistema actual no puede entregar enlaces de recuperación.
               </p>
               <div className="pt-2">
                 <Link

@@ -70,7 +70,7 @@ export default function LoginPage() {
         <div className="relative z-10 flex items-center justify-between">
           <AlvryxLogo size={32} showSubtitle />
           <span className="px-2.5 py-1 rounded border border-border text-[11px] font-mono text-accent bg-surface/80">
-            ALVRYX GATEWAY v4.0
+            ACCESO / PREVIEW
           </span>
         </div>
 
@@ -87,18 +87,14 @@ export default function LoginPage() {
             </div>
 
             <h1 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-text-primary leading-tight">
-              Ingeniería de sistemas soberanos.{' '}
+              Acceso de cuenta en prueba.{' '}
               <span className="text-text-tertiary font-normal">
-                Accede a la plataforma corporativa, telemetría y servicios MCP de ALVRYX.
+                La autenticación actual usa almacenamiento temporal del proceso.
               </span>
             </h1>
 
             <p className="mt-4 text-sm text-text-secondary leading-relaxed font-sans">
-              Autenticación con claves criptográficas y aislamiento de sesiones. Gestiona tus despliegues de{' '}
-              <strong className="text-text-primary font-medium">Alvryx Works</strong>, telemetría FFT de{' '}
-              <strong className="text-text-primary font-medium">ZenithPulse</strong>, infraestructura{' '}
-              <strong className="text-text-primary font-medium">ALVRYX MCP Suite</strong> y simulaciones de{' '}
-              <strong className="text-text-primary font-medium">Cold-Gas Lab 3D</strong>.
+              Este flujo no está conectado a Firebase y las cuentas y sesiones no son persistentes. No uses una contraseña que utilices en otros servicios.
             </p>
           </motion.div>
 
@@ -108,9 +104,9 @@ export default function LoginPage() {
         <div className="relative z-10 flex items-center justify-between text-xs text-text-tertiary font-mono pt-4 border-t border-border">
           <span className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>SHA-512 PBKDF2 · HTTP-Only Lax</span>
+            <span>SESIÓN EN MEMORIA · NO PERSISTENTE</span>
           </span>
-          <span>© 2026 ALVRYX Technologies</span>
+          <span>© 2026 ALVRYX</span>
         </div>
       </div>
 
@@ -129,7 +125,7 @@ export default function LoginPage() {
               Iniciar Sesión
             </h2>
             <p className="mt-1 text-xs text-text-secondary">
-              Ingresa tus credenciales para acceder a la plataforma ALVRYX.
+              Flujo temporal de demostración; los datos se pierden al reiniciar el proceso.
             </p>
           </div>
 

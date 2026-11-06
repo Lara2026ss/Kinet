@@ -14,7 +14,7 @@ export default function ContactPage() {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [ticketId, setTicketId] = useState<string>('NX-REQ-330');
+  const [ticketId, setTicketId] = useState<string>('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -79,11 +79,11 @@ export default function ContactPage() {
               <EcosystemIcon name="check" size={24} color="#10B981" />
             </div>
             <div className="inline-block px-3 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs text-emerald-400">
-              REGISTRO DE DESPACHO #{ticketId}
+              FORMULARIO VALIDADO · FOLIO TEMPORAL {ticketId}
             </div>
             <h2 className="font-display text-2xl font-bold text-text-primary">Mensaje Recibido por Ingeniería</h2>
             <p className="text-xs sm:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
-              Tu consulta ha sido indexada en la pasarela de soporte de Alvryx Systems ({department.toUpperCase()}). Te responderemos al correo <strong>{email}</strong> en un plazo máximo de 24 horas hábiles.
+              Los datos fueron validados, pero no se almacenaron ni se enviaron. No se enviará respuesta a <strong>{email}</strong>. No incluyas información sensible.
             </p>
             <div className="pt-4 flex flex-wrap justify-center gap-3">
               <Link
@@ -214,7 +214,7 @@ export default function ContactPage() {
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                   <span className="font-mono text-[11px] text-text-tertiary">
-                    Protegido bajo política de 0% telemetría comercial de Alvryx Systems.
+                    El formulario solo valida los campos y genera un folio temporal; no transmite ni guarda el mensaje.
                   </span>
                   <button
                     type="submit"
