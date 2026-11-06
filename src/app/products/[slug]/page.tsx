@@ -6,11 +6,13 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { PRODUCTS_CATALOG } from '@/data/ecosystemData';
+import { PretextEditorialEngine } from '@/components/interaction/PretextEditorialEngine';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
 import {
   ArrowLeft,
+  ArrowRight,
   Download,
   ExternalLink,
   ShieldCheck,
@@ -39,11 +41,11 @@ export default function ProductDetailPage() {
         <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-24 text-center space-y-6">
           <h1 className="font-display text-3xl font-bold">Producto no encontrado</h1>
           <p className="text-text-secondary text-sm">
-            El identificador solicitado no existe en el catálogo oficial de NEXORA.
+            El identificador solicitado no existe en el catálogo oficial de ALVRYX.
           </p>
           <Link href="/products">
             <Button variant="primary" leftIcon={<ArrowLeft className="w-4 h-4" />}>
-              Volver al Catálogo
+              Volver al Catálogo de Productos
             </Button>
           </Link>
         </main>
@@ -57,6 +59,10 @@ export default function ProductDetailPage() {
       ? '#E58E3C'
       : product.slug === 'alvryx-works'
       ? '#10B981'
+      : product.slug === 'mcp'
+      ? '#3B82F6'
+      : product.slug === 'pretext'
+      ? '#2563EB'
       : '#38BDF8';
 
   const handleCopyHash = () => {
@@ -79,16 +85,20 @@ export default function ProductDetailPage() {
         {/* TOP DARK ARCHITECTURAL DOSSIER */}
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x border-border">
           {/* Breadcrumb */}
-          <div className="pb-8 border-b border-border flex items-center justify-between">
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-text-secondary hover:text-text-primary transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Catálogo de Productos</span>
-            </Link>
+          <div className="pb-8 border-b border-border flex flex-wrap items-center justify-between gap-4">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono">
+              <Link href="/" className="text-text-tertiary hover:text-text-primary">
+                Home
+              </Link>
+              <span className="text-text-tertiary">/</span>
+              <Link href="/products" className="text-text-secondary hover:text-text-primary">
+                Products
+              </Link>
+              <span className="text-text-tertiary">/</span>
+              <span className="text-text-primary font-semibold">{product.title}</span>
+            </nav>
             <span className="font-mono text-xs text-text-tertiary">
-              DOSSIER TÉCNICO // {product.slug.toUpperCase()}
+              PRODUCT DOSSIER · {product.slug.toUpperCase()}
             </span>
           </div>
 
@@ -104,8 +114,20 @@ export default function ProductDetailPage() {
                 </span>
                 <span className="text-text-tertiary">·</span>
                 <span className="font-mono text-xs text-text-secondary">v{product.version}</span>
-                <Badge variant={product.status === 'Available' ? 'emerald' : 'amber'}>
-                  {product.status === 'Available' ? 'Disponible' : 'Beta Controlada'}
+                <Badge
+                  variant={
+                    product.status === 'Available'
+                      ? 'emerald'
+                      : product.status === 'Beta'
+                      ? 'amber'
+                      : 'neutral'
+                  }
+                >
+                  {product.status === 'Available'
+                    ? 'Disponible'
+                    : product.status === 'Beta'
+                    ? 'Beta Controlada'
+                    : product.status}
                 </Badge>
               </div>
 
@@ -144,6 +166,16 @@ export default function ProductDetailPage() {
                       Abrir Plataforma en Render Cloud
                     </Button>
                   </a>
+                ) : product.slug === 'pretext' ? (
+                  <a href="#pretext-live-demo">
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      rightIcon={<ArrowRight className="w-4 h-4" />}
+                    >
+                      Ejecutar Demostración Interactiva
+                    </Button>
+                  </a>
                 ) : (
                   <Button
                     variant="secondary"
@@ -155,9 +187,21 @@ export default function ProductDetailPage() {
                   </Button>
                 )}
 
+                {product.docSlug && (
+                  <Link href={`/docs/${product.docSlug}`}>
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      leftIcon={<BookOpen className="w-4 h-4 text-accent" />}
+                    >
+                      Leer Documentación
+                    </Button>
+                  </Link>
+                )}
+
                 <Link href="/support">
                   <Button variant="outline" size="lg">
-                    Soporte o Consulta Técnica
+                    Soporte Técnico
                   </Button>
                 </Link>
               </div>
@@ -167,7 +211,7 @@ export default function ProductDetailPage() {
                   <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div className="text-xs text-amber-200/90 leading-relaxed">
                     <strong className="font-semibold block text-amber-300 mb-0.5">
-                      Aviso de Distribución Controlada:
+                      Estado Real de Distribución:
                     </strong>
                     {product.downloadStateNotice}
                   </div>
@@ -180,7 +224,7 @@ export default function ProductDetailPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider border-b border-border pb-3">
                   <span style={{ color: domainColor }} className="font-bold">
-                    TELEMETRÍA &amp; ESPECIFICACIÓN
+                    ESPECIFICACIÓN OPERATIVA
                   </span>
                   <span className="text-text-tertiary">{product.releaseDate}</span>
                 </div>
@@ -190,7 +234,7 @@ export default function ProductDetailPage() {
                   <div className="flex items-center justify-between font-mono text-[11px]">
                     <span className="inline-flex items-center gap-1.5 text-text-secondary">
                       <Sliders className="w-3.5 h-3.5" style={{ color: domainColor }} />
-                      <span>INSPECCIÓN DE PARÁMETRO</span>
+                      <span>RESPUESTA PARAMÉTRICA</span>
                     </span>
                     <span style={{ color: domainColor }} className="font-bold">
                       NIVEL {simParam}
@@ -241,44 +285,77 @@ export default function ProductDetailPage() {
                 </div>
               </div>
 
-              <Link
-                href="/docs"
-                className="inline-flex items-center justify-between px-4 py-2.5 rounded-lg bg-background border border-border hover:border-border-bright text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <BookOpen className="w-3.5 h-3.5" style={{ color: domainColor }} />
-                  <span>Consultar Manuales Técnicos</span>
-                </span>
-                <span>→</span>
-              </Link>
+              <div className="p-3.5 rounded-lg bg-background border border-border font-mono text-xs flex items-center justify-between">
+                <span className="text-text-tertiary">COMPATIBILIDAD:</span>
+                <span className="text-text-primary">{product.compatibility}</span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* EDITORIAL IVORY SECTION (#F4F1EA): CAPABILITIES, STACK & CRYPTOGRAPHIC MANIFEST */}
+        {/* LIVE EMBEDDED DEMO FOR PRETEXT WHEN ON /products/pretext */}
+        {product.slug === 'pretext' && (
+          <section
+            id="pretext-live-demo"
+            className="w-full bg-surface-stone text-ink-primary border-b border-border-stone"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-x border-border-stone space-y-8">
+              <div className="space-y-2 max-w-3xl">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#9B4E36] font-bold">
+                  EJECUCIÓN EN TIEMPO REAL
+                </span>
+                <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink-primary">
+                  Banco de Pruebas del Motor Tipográfico Pretext
+                </h2>
+                <p className="text-sm text-ink-secondary">
+                  Mueve el cursor o arrastra sobre el lienzo editorial para recalcular los saltos de línea alrededor del núcleo de exclusión sin provocar reflujos del DOM.
+                </p>
+              </div>
+              <PretextEditorialEngine />
+            </div>
+          </section>
+        )}
+
+        {/* EDITORIAL IVORY SECTION (#F4F1EA): CAPABILITIES, REQUIREMENTS, STACK & CRYPTOGRAPHIC MANIFEST */}
         <section className="w-full bg-surface-ivory text-ink-primary border-t border-border-stone">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-x border-border-stone">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-x border-border-stone space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-5 shadow-editorial-light">
-                <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
-                  <Cpu className="w-4 h-4" />
-                  <span>CAPACIDADES DE INGENIERÍA</span>
+              <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone space-y-6 shadow-editorial-light">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                    <Cpu className="w-4 h-4" />
+                    <span>CARACTERÍSTICAS VERIFICADAS</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {product.features.map((feat, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-sm text-ink-secondary">
+                        <CheckCircle2 className="w-4 h-4 text-[#9B4E36] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-3.5">
-                  {product.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm text-ink-secondary">
-                      <CheckCircle2 className="w-4 h-4 text-[#9B4E36] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <div className="pt-6 border-t border-border-stone space-y-3">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
+                    REQUISITOS DEL SISTEMA
+                  </div>
+                  <ul className="space-y-2">
+                    {product.requirements.map((req, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs text-ink-secondary">
+                        <span className="font-mono font-bold text-[#9B4E36]">0{idx + 1}</span>
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <div className="p-6 sm:p-8 rounded-xl bg-surface-alabaster border border-border-stone flex flex-col justify-between space-y-6 shadow-editorial-light">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold">
                     <Terminal className="w-4 h-4" />
-                    <span>STACK TÉCNICO &amp; ENTORNO DE EJECUCIÓN</span>
+                    <span>STACK TÉCNICO &amp; ARQUITECTURA</span>
                   </div>
                   <p className="text-xs text-ink-secondary">
                     Arquitectura objetivo:{' '}
@@ -306,7 +383,7 @@ export default function ProductDetailPage() {
                       <button
                         type="button"
                         onClick={handleCopyHash}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ink-primary text-surface-ivory text-xs font-mono hover:bg-ink-secondary transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ink-primary text-surface-ivory text-xs font-mono hover:bg-ink-secondary transition-colors cursor-pointer"
                       >
                         {copiedHash ? (
                           <>

@@ -76,15 +76,15 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
     svgY: 315,
   },
   {
-    id: 'alvryx',
-    code: 'AUTORÍA',
-    title: 'Alvryx (Creador)',
-    role: 'Dirección Técnica & Arquitectura',
+    id: 'mcp',
+    code: 'SERVICIOS',
+    title: 'ALVRYX MCP Suite',
+    role: 'Protocolo de Contexto para Agentes',
     summary:
-      'Identidad de ingeniería detrás de NEXORA. Desarrollo independiente enfocado en rendimiento nativo, honestidad técnica y cero telemetría invasiva.',
-    specs: ['Ingeniería Full-Stack & Sistemas', 'Cero Telemetría Comercial', 'Soporte Técnico Directo'],
-    route: '/about',
-    ctaLabel: 'Conocer a Alvryx',
+      'Infraestructura de servidores Model Context Protocol para desarrollo soberano, integración con herramientas locales y nubes privadas sin telemetría externa.',
+    specs: ['JSON-RPC 2.0 / stdio & SSE', 'Herramientas de Sistema Soberanas', 'Interoperabilidad Multi-Agente'],
+    route: '/products/mcp',
+    ctaLabel: 'Explorar Suite MCP',
     svgX: 380,
     svgY: 355,
   },
@@ -116,7 +116,7 @@ export function EcosystemArchitecture() {
             viewBox="0 0 760 420"
             className="w-full h-auto select-none"
             role="img"
-            aria-label="Mapa arquitectónico que conecta NEXORA con Productos, Proyectos, Descargas, Documentación y Alvryx"
+            aria-label="Mapa arquitectónico que conecta ALVRYX con Productos, Proyectos, Descargas, Documentación y Servicios MCP"
           >
             {/* Background Orthogonal Grid */}
             <g stroke="#181C24" strokeWidth="1">
@@ -125,7 +125,7 @@ export function EcosystemArchitecture() {
               <rect x="30" y="20" width="700" height="380" fill="none" stroke="#22262E" />
             </g>
 
-            {/* Orthogonal Structural Bus Paths from Central NEXORA Kernel (380, 195) to all 5 Nodes */}
+            {/* Orthogonal Structural Bus Paths from Central ALVRYX Kernel (380, 195) to all 5 Nodes */}
             {ECOSYSTEM_NODES.map((node) => {
               const isSelected = node.id === selectedId;
               const pathD = `M 380 195 L ${node.svgX} 195 L ${node.svgX} ${node.svgY}`;
@@ -134,37 +134,40 @@ export function EcosystemArchitecture() {
                   <path
                     d={pathD}
                     fill="none"
-                    stroke={isSelected ? '#C86D51' : '#2D333F'}
+                    stroke={isSelected ? '#0066FF' : '#2D333F'}
                     strokeWidth={isSelected ? '2.2' : '1.2'}
                   />
                   {isSelected && (
-                    <circle cx={node.svgX} cy={195} r="3.5" fill="#C86D51" />
+                    <circle cx={node.svgX} cy={195} r="3.5" fill="#0066FF" />
                   )}
                 </g>
               );
             })}
 
-            {/* CENTRAL NEXORA HUB (380, 195) */}
-            <g transform="translate(300, 152)">
+            {/* CENTRAL ALVRYX HUB (380, 195) */}
+            <g transform="translate(290, 152)">
               <rect
                 x="0"
                 y="0"
-                width="160"
+                width="180"
                 height="86"
-                fill="#14171D"
-                stroke="#C86D51"
+                rx="6"
+                fill="#090E1A"
+                stroke="#0066FF"
                 strokeWidth="2"
               />
               <g transform="translate(16, 21) scale(0.68)">
                 <path
-                  fill="#F4F3EF"
-                  d="M 8 56 L 8 14 L 16 6 L 44 6 L 44 16 L 20 16 L 20 56 L 8 56 Z"
+                  fill="#0066FF"
+                  d="M 12 52 L 28 14 L 38 14 L 54 52 L 42 52 L 39 42 L 27 42 L 24 52 Z M 30 32 L 36 32 L 33 21 Z"
                 />
                 <path
-                  fill="#F4F3EF"
-                  d="M 56 8 L 56 50 L 48 58 L 25 58 L 29.5 48 L 44 48 L 44 8 L 56 8 Z"
+                  d="M 18 36 Q 33 24 54 18"
+                  fill="none"
+                  stroke="#60A5FA"
+                  strokeWidth="4"
+                  strokeLinecap="round"
                 />
-                <polygon fill="#C86D51" points="24,20 35,20 40,44 29,44" />
               </g>
               <text
                 x="68"
@@ -175,12 +178,12 @@ export function EcosystemArchitecture() {
                 fontFamily="sans-serif"
                 letterSpacing="1"
               >
-                NEXORA
+                ALVRYX
               </text>
               <text
                 x="68"
                 y="54"
-                fill="#C86D51"
+                fill="#60A5FA"
                 fontSize="8.5"
                 fontFamily="monospace"
               >
@@ -189,11 +192,11 @@ export function EcosystemArchitecture() {
               <text
                 x="68"
                 y="67"
-                fill="#9EA3AE"
+                fill="#94A3B8"
                 fontSize="8"
                 fontFamily="monospace"
               >
-                BY ALVRYX
+                TECHNOLOGIES
               </text>
             </g>
 

@@ -27,16 +27,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NEXORA — Arquitectura de Software por Alvryx',
+  title: 'ALVRYX — Sovereign Systems & Advanced Engineering',
   description:
-    'Ecosistema digital de ingeniería por Alvryx Systems: aplicaciones de escritorio nativas, simuladores físicos, microservicios en nube y distribución con verificación SHA-256.',
+    'ALVRYX es una empresa tecnológica especializada en ingeniería de software soberano, simuladores físicos de alta fidelidad, herramientas de computación y sistemas MCP.',
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/brand/nexora-favicon-16.svg', sizes: '16x16', type: 'image/svg+xml' },
-      { url: '/brand/nexora-favicon-32.svg', sizes: '32x32', type: 'image/svg+xml' },
+      { url: '/brand/alvryx-favicon-16.svg', sizes: '16x16', type: 'image/svg+xml' },
+      { url: '/brand/alvryx-favicon-24.svg', sizes: '24x24', type: 'image/svg+xml' },
+      { url: '/brand/alvryx-favicon-32.svg', sizes: '32x32', type: 'image/svg+xml' },
     ],
-    apple: '/brand/nexora-app-icon-512.svg',
+    shortcut: '/brand/alvryx-favicon-32.svg',
+    apple: '/brand/alvryx-app-icon-512.svg',
   },
 };
 

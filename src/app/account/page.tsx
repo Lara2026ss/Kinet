@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/auth/AuthContext';
-import { NexoraLogo } from '@/components/brand/NexoraLogo';
+import { AlvryxLogo } from '@/components/brand/AlvryxLogo';
 import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
 
 export default function AccountPage() {
@@ -47,8 +47,8 @@ export default function AccountPage() {
       <header className="border-b border-border bg-surface-base px-6 py-3.5">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <NexoraLogo size={24} showWordmark={false} />
-            <span className="font-display font-bold text-sm tracking-wider">NEXORA</span>
+            <AlvryxLogo size={24} showWordmark={false} />
+            <span className="font-display font-bold text-sm tracking-wider">ALVRYX</span>
             <span className="text-[10px] font-mono text-text-tertiary">/ MI CUENTA</span>
           </Link>
 

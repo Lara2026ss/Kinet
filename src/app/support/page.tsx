@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
+import { PRODUCTS_CATALOG } from '@/data/ecosystemData';
 import {
   Send,
   CheckCircle2,
@@ -14,6 +16,9 @@ import {
   ChevronDown,
   AlertCircle,
   Terminal,
+  BookOpen,
+  ArrowRight,
+  Wrench,
 } from 'lucide-react';
 
 interface TicketReceipt {
@@ -35,6 +40,21 @@ export default function SupportPage() {
   const [receipt, setReceipt] = useState<TicketReceipt | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const knownIssues = [
+    {
+      product: 'ZenithPulse v1.1.0-beta',
+      status: 'Beta Resguardada (HTTP 403)',
+      resolution:
+        'El ejecutable actual corresponde a una compilación Debug (510.5 KB). Su descarga pública directa permanece resguardada hasta la firma del instalador autónomo de producción. Puedes evaluar el motor FFT en vivo desde la ficha del producto.',
+    },
+    {
+      product: 'Cold-Gas Lab 3D v1.2.0',
+      status: 'Contexto WebGL 2.0 en GPU integrada',
+      resolution:
+        'Si el navegador tiene deshabilitada la aceleración por hardware, el lienzo 3D mostrará aviso de contexto. Activa WebGL 2.0 en la configuración del navegador o utiliza el simulador paramétrico 2D.',
+    },
+  ];
+
   const faqs = [
     {
       question: '¿Cómo garantizan que los binarios no contengan modificaciones maliciosas?',
@@ -44,7 +64,7 @@ export default function SupportPage() {
     {
       question: '¿Por qué la descarga de ZenithPulse indica "Beta Resguardada"?',
       answer:
-        'Por honestidad técnica y seguridad: el binario actual en el entorno de trabajo corresponde a una compilación de depuración (Debug build de 510.5 KB). NEXORA bloquea su descarga directa (HTTP 403) hasta que se emita el instalador autónomo de producción firmado.',
+        'Por honestidad técnica y seguridad: el binario actual en el entorno de trabajo corresponde a una compilación de depuración (Debug build de 510.5 KB). ALVRYX bloquea su descarga directa (HTTP 403) hasta que se emita el instalador autónomo de producción firmado.',
     },
     {
       question: '¿Por qué expiran las URLs firmadas de descarga a los 15 minutos?',
@@ -54,7 +74,7 @@ export default function SupportPage() {
     {
       question: '¿Cómo puedo ejecutar Cold-Gas Lab 3D tras descargar el paquete ZIP?',
       answer:
-        'Descomprime cold-gas-lab-v1.2.0.zip tras verificar su hash SHA-256 (4DCF87E1...). Puedes abrir directamente dist/index.html en cualquier navegador con WebGL o ejecutar npm install && npm run dev sobre el código fuente incluido.',
+        'Descomprime cold-gas-lab-v1.2.0.zip tras verificar su hash SHA-256 (4DCF87E1...). Puedes abrir directamente dist/index.html en cualquier navegador con WebGL o ejecutar npm install y npm run dev sobre el código fuente incluido.',
     },
   ];
 
@@ -113,19 +133,70 @@ export default function SupportPage() {
         <div className="max-w-3xl space-y-4 pb-12 border-b border-border">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
             <span className="w-2 h-2 rounded-full bg-accent" />
-            <span>CANAL DIRECTO DE INGENIERÍA Y SOPORTE</span>
+            <span>CENTRO DE SOPORTE TÉCNICO Y RESOLUCIÓN DE PROBLEMAS</span>
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
-            Asistencia de Ingeniería y Canal de Reportes
+            Asistencia por Producto, Diagnóstico y Reportes
           </h1>
           <p className="text-base text-text-secondary leading-relaxed">
-            Canal directo para reportar anomalías, verificar firmas criptográficas SHA-256 o realizar consultas sobre la arquitectura de los sistemas de <strong className="text-text-primary">Alvryx</strong>.
+            Ayuda técnica organizada por producto, guías de resolución de problemas conocidos, verificación de sumas SHA-256 y canal directo con la ingeniería de <strong className="text-text-primary">ALVRYX</strong>.
           </p>
         </div>
 
+        {/* Help by Product Grid */}
+        <section className="py-10 border-b border-border space-y-5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-xl font-bold text-text-primary">
+              Soporte y Documentación por Producto
+            </h2>
+            <Link href="/docs" className="font-mono text-xs text-accent hover:underline inline-flex items-center gap-1">
+              <span>Ver todos los manuales</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PRODUCTS_CATALOG.map((prod) => (
+              <div
+                key={prod.id}
+                className="p-5 rounded-xl surface-depth-dark border border-border flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-accent font-bold">v{prod.version}</span>
+                    <span className="text-text-tertiary">{prod.status}</span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-text-primary">
+                    {prod.title}
+                  </h3>
+                  <p className="text-xs text-text-secondary leading-relaxed line-clamp-2">
+                    {prod.tagline}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-border flex items-center justify-between font-mono text-xs">
+                  <Link
+                    href={`/docs/${prod.docSlug}`}
+                    className="inline-flex items-center gap-1 text-text-primary hover:text-accent transition-colors"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-accent" />
+                    <span>Guía Técnica</span>
+                  </Link>
+                  <Link
+                    href={`/products/${prod.slug}`}
+                    className="text-text-tertiary hover:text-text-primary transition-colors"
+                  >
+                    Ficha →
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-12">
           {/* Left 7 Cols: Validated Support Ticket Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 space-y-8">
             <div className="p-6 sm:p-10 rounded-xl surface-depth-dark border border-border">
               <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
                 <h2 className="font-display text-2xl font-bold text-text-primary">
@@ -212,10 +283,10 @@ export default function SupportPage() {
                         Verificación Criptográfica SHA-256 / Descargas
                       </option>
                       <option value="product_architecture">
-                        Arquitectura de Producto (ZenithPulse / Cold-Gas / Works)
+                        Arquitectura de Producto (ZenithPulse / Cold-Gas / Works / Pretext)
                       </option>
                       <option value="general_inquiry">
-                        Consulta General al Autor (Alvryx)
+                        Consulta General al Creador (ALVRYX)
                       </option>
                     </select>
                   </div>
@@ -261,8 +332,32 @@ export default function SupportPage() {
             </div>
           </div>
 
-          {/* Right 5 Cols: Editorial Ivory FAQ Accordion & Security SLA */}
+          {/* Right 5 Cols: Known Issues, Editorial Ivory FAQ Accordion & Security SLA */}
           <div className="lg:col-span-5 space-y-6">
+            {/* Known Issues & Status */}
+            <div className="p-6 rounded-xl surface-depth-dark border border-border space-y-4">
+              <div className="flex items-center gap-2 font-mono text-xs text-accent font-bold uppercase tracking-wider border-b border-border pb-3">
+                <Wrench className="w-4 h-4" />
+                <span>PROBLEMAS CONOCIDOS Y ESTADO DE PAQUETES</span>
+              </div>
+              <div className="space-y-3">
+                {knownIssues.map((item) => (
+                  <div
+                    key={item.product}
+                    className="p-3.5 rounded-lg bg-background border border-border space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between font-mono text-xs">
+                      <span className="text-text-primary font-bold">{item.product}</span>
+                      <span className="text-amber-400 text-[11px]">{item.status}</span>
+                    </div>
+                    <p className="text-xs text-text-secondary leading-relaxed">
+                      {item.resolution}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="p-6 sm:p-8 rounded-xl bg-surface-ivory text-ink-primary border border-border-stone space-y-4 shadow-editorial-light">
               <div className="font-mono text-xs uppercase tracking-wider text-[#9B4E36] font-bold border-b border-border-stone pb-3">
                 PREGUNTAS FRECUENTES DE INGENIERÍA
@@ -317,7 +412,7 @@ export default function SupportPage() {
               </p>
               <div className="pt-2 flex items-center gap-2 font-mono text-[11px] text-text-tertiary">
                 <Terminal className="w-3.5 h-3.5 text-accent" />
-                <span>ENDPOINT: POST /api/support (HTTP 200 / 422)</span>
+                <span>ENDPOINT: POST /api/support (HTTP 201 / 400)</span>
               </div>
             </div>
           </div>

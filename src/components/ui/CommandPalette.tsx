@@ -22,6 +22,7 @@ import {
   PRODUCTS_CATALOG,
   PROJECTS_CATALOG,
   DOCS_ARTICLES,
+  BLOG_POSTS,
 } from '@/data/ecosystemData';
 import { cn } from '@/lib/utils/cn';
 
@@ -53,7 +54,7 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
       {
         id: 'nav-home',
         category: 'Navegación',
-        title: 'Inicio — Monolito Arquitectónico NEXORA',
+        title: 'Inicio — Plataforma Corporativa ALVRYX',
         subtitle: 'Apertura de marca, productos seleccionados y topología del ecosistema',
         shortcut: 'G H',
         icon: <Compass className="w-4 h-4 text-accent" />,
@@ -118,9 +119,36 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
         category: 'Navegación',
         title: 'Soporte Técnico & Reportes',
         subtitle: 'Apertura de tickets validada y preguntas frecuentes',
-        shortcut: '07',
+        shortcut: '08',
         icon: <LifeBuoy className="w-4 h-4 text-text-secondary" />,
         onSelect: () => router.push('/support'),
+      },
+      {
+        id: 'nav-blog',
+        category: 'Navegación',
+        title: 'Blog Editorial ALVRYX',
+        subtitle: 'Artículos técnicos, identidad y notas de ingeniería de ALVRYX',
+        shortcut: '09',
+        icon: <BookOpen className="w-4 h-4 text-text-secondary" />,
+        onSelect: () => router.push('/blog'),
+      },
+      {
+        id: 'nav-contact',
+        category: 'Navegación',
+        title: 'Contacto de Ingeniería',
+        subtitle: 'Canal directo con ALVRYX para arquitectura y soporte',
+        shortcut: '10',
+        icon: <User className="w-4 h-4 text-text-secondary" />,
+        onSelect: () => router.push('/contact'),
+      },
+      {
+        id: 'nav-brand',
+        category: 'Navegación',
+        title: 'Dossier de Marca — Apertura Estenopeica Evolucionada',
+        subtitle: 'Especificación geométrica oficial N×A, colores y variantes ópticas',
+        shortcut: 'BRAND',
+        icon: <Compass className="w-4 h-4 text-accent" />,
+        onSelect: () => router.push('/brand'),
       },
     ];
 
@@ -145,18 +173,29 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
       subtitle: prj.summary,
       shortcut: prj.status,
       icon: <Cpu className="w-4 h-4 text-amber-400" />,
-      onSelect: () => router.push(`/projects#${prj.slug}`),
+      onSelect: () => router.push(`/projects/${prj.slug}`),
     }));
 
-    const docItems: CommandItem[] = DOCS_ARTICLES.map((doc) => ({
-      id: `doc-${doc.slug}`,
-      category: 'Documentación',
-      title: doc.title,
-      subtitle: `${doc.category} · ${doc.summary}`,
-      shortcut: doc.readingTime,
-      icon: <FileCode2 className="w-4 h-4 text-text-secondary" />,
-      onSelect: () => router.push(`/docs/${doc.slug}`),
-    }));
+    const docItems: CommandItem[] = [
+      ...DOCS_ARTICLES.map((doc) => ({
+        id: `doc-${doc.slug}`,
+        category: 'Documentación' as const,
+        title: doc.title,
+        subtitle: `${doc.category} · ${doc.summary}`,
+        shortcut: doc.readingTime,
+        icon: <FileCode2 className="w-4 h-4 text-text-secondary" />,
+        onSelect: () => router.push(`/docs/${doc.slug}`),
+      })),
+      ...BLOG_POSTS.map((post) => ({
+        id: `blog-${post.slug}`,
+        category: 'Documentación' as const,
+        title: post.title,
+        subtitle: `Blog · ${post.category}`,
+        shortcut: post.readingTime,
+        icon: <BookOpen className="w-4 h-4 text-accent" />,
+        onSelect: () => router.push(`/blog/${post.slug}`),
+      })),
+    ];
 
     const actionItems: CommandItem[] = [
       {
@@ -272,7 +311,7 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-modal="true"
-            aria-label="Paleta de Comandos NEXORA"
+            aria-label="Paleta de Comandos ALVRYX"
             className="relative w-full max-w-2xl bg-surface border border-border rounded-sm shadow-2xl overflow-hidden z-10 flex flex-col max-h-[74vh]"
             onKeyDown={handleKeyDown}
           >
@@ -366,7 +405,7 @@ export function CommandPalette({ isOpen, onClose, onToggle }: CommandPaletteProp
                 <span>↵ EJECUTAR</span>
                 <span>ESC CERRAR</span>
               </div>
-              <span className="text-accent">NEXORA INDEX · {commandItems.length} ENTRADAS</span>
+              <span className="text-accent">ALVRYX INDEX · {commandItems.length} ENTRADAS</span>
             </div>
           </motion.div>
         </div>

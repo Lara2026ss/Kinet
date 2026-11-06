@@ -106,23 +106,23 @@ export function DualCursor() {
       height: 28,
       borderRadius: '9999px',
       borderColor: 'rgba(244, 243, 239, 0.28)',
-      bg: 'rgba(200, 109, 81, 0)',
+      bg: 'rgba(37, 99, 235, 0)',
       scaleDot: 1,
     },
     interactive: {
       width: 44,
       height: 44,
       borderRadius: '9999px',
-      borderColor: 'rgba(200, 109, 81, 0.75)',
-      bg: 'rgba(200, 109, 81, 0.08)',
+      borderColor: 'rgba(37, 99, 235, 0.75)',
+      bg: 'rgba(37, 99, 235, 0.08)',
       scaleDot: 1.25,
     },
     navigation: {
       width: 36,
       height: 36,
       borderRadius: '6px',
-      borderColor: 'rgba(200, 109, 81, 0.65)',
-      bg: 'rgba(200, 109, 81, 0.06)',
+      borderColor: 'rgba(37, 99, 235, 0.65)',
+      bg: 'rgba(37, 99, 235, 0.06)',
       scaleDot: 0.85,
     },
     text: {
@@ -137,7 +137,7 @@ export function DualCursor() {
       width: 54,
       height: 54,
       borderRadius: '9999px',
-      borderColor: 'rgba(200, 109, 81, 0.85)',
+      borderColor: 'rgba(37, 99, 235, 0.85)',
       bg: 'rgba(14, 16, 20, 0.72)',
       scaleDot: 0.7,
     },
@@ -171,9 +171,9 @@ export function DualCursor() {
 
   return (
     <div
-      data-testid="nexora-dual-cursor"
+      data-testid="alvryx-dual-cursor"
       data-context={context}
-      className="nexora-custom-cursor pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
+      className="alvryx-custom-cursor pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
       aria-hidden="true"
       style={{ opacity: visible ? 1 : 0, transition: 'opacity 150ms ease' }}
     >

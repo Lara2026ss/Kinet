@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/components/auth/AuthContext';
-import { NexoraLogo } from '@/components/brand/NexoraLogo';
+import { AlvryxLogo } from '@/components/brand/AlvryxLogo';
 import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
 import { PRODUCTS_CATALOG } from '@/data/ecosystemData';
 
@@ -104,11 +104,11 @@ export default function AdminPage() {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <NexoraLogo size={24} showWordmark={false} />
+              <AlvryxLogo size={24} showWordmark={false} />
               <span className="font-display font-bold text-sm tracking-wider">ALVRYX</span>
             </Link>
             <span className="text-[11px] font-mono text-accent px-2 py-0.5 rounded border border-accent/40 bg-accent/10">
-              OPERATIONS GATEWAY v3.4
+              OPERATIONS GATEWAY v4.0
             </span>
           </div>
 

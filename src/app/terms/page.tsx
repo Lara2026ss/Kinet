@@ -57,7 +57,7 @@ export default function TermsPage() {
                   isIvory ? 'text-ink-secondary' : 'text-text-secondary'
                 }`}
               >
-                Condiciones técnicas aplicables al acceso a la plataforma NEXORA, descarga de paquetes de código y consumo de APIs.
+                Condiciones técnicas aplicables al acceso a la plataforma ALVRYX, descarga de paquetes de código y consumo de APIs.
               </p>
             </div>
 
@@ -144,8 +144,8 @@ export default function TermsPage() {
                   1. Naturaleza del Ecosistema
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  NEXORA proporciona acceso a software de escritorio nativo, herramientas de desarrollo, simuladores WebGL y
-                  servicios de telemetría creados por Alvryx Systems. El acceso a determinadas compilaciones (como canales beta o
+                  ALVRYX Technologies proporciona acceso a software de escritorio nativo, herramientas de desarrollo, servicios MCP, simuladores WebGL y
+                  servicios de telemetría. El acceso a determinadas compilaciones (como canales beta o
                   código de laboratorio) puede estar condicionado al rol de usuario asignado.
                 </p>
               </section>
@@ -160,7 +160,7 @@ export default function TermsPage() {
                   2. Licenciamiento de Artefactos de Software
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  Cada producto o proyecto distribuido dentro de NEXORA se encuentra gobernado por su licencia específica:
+                  Cada producto o proyecto distribuido dentro de ALVRYX se encuentra gobernado por su licencia específica:
                 </p>
                 <ul className={`list-disc pl-5 space-y-1.5 text-sm ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
                   <li>

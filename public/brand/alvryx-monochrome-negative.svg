@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <defs>
+    <!-- Fuste Izquierdo Inferior (Azul marino profundo a cobalto) -->
+    <linearGradient id="alvLeftBase" x1="10%" y1="90%" x2="50%" y2="20%">
+      <stop offset="0%" stop-color="#051433" />
+      <stop offset="40%" stop-color="#082A6B" />
+      <stop offset="100%" stop-color="#0055D4" />
+    </linearGradient>
+
+    <!-- Fuste Izquierdo Superior (Azul eléctrico a cyan) -->
+    <linearGradient id="alvLeftTop" x1="20%" y1="60%" x2="60%" y2="10%">
+      <stop offset="0%" stop-color="#005FD8" />
+      <stop offset="60%" stop-color="#0084FF" />
+      <stop offset="100%" stop-color="#00A8FF" />
+    </linearGradient>
+
+    <!-- Pliegue Superior (Ribbon fold en azul eléctrico) -->
+    <linearGradient id="alvApex" x1="25%" y1="15%" x2="75%" y2="35%">
+      <stop offset="0%" stop-color="#0066FF" />
+      <stop offset="50%" stop-color="#00A3FF" />
+      <stop offset="100%" stop-color="#0052CC" />
+    </linearGradient>
+
+    <!-- Fuste Derecho Superior e Inferior -->
+    <linearGradient id="alvRightGrad" x1="55%" y1="30%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#005FD8" />
+      <stop offset="45%" stop-color="#083075" />
+      <stop offset="100%" stop-color="#04122C" />
+    </linearGradient>
+
+    <!-- Trazo Curvo Dinámico (Swoosh aerodinámico) -->
+    <linearGradient id="alvSwooshGrad" x1="15%" y1="80%" x2="98%" y2="25%">
+      <stop offset="0%" stop-color="#072B6B" />
+      <stop offset="25%" stop-color="#005FD8" />
+      <stop offset="65%" stop-color="#00A8FF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  
+
+  <g transform="translate(0, 0) scale(1)">
+    
+      <!-- Versión Monocromática Blanca (Referencia del círculo) -->
+      <path d="M 12 84 L 28 84 L 52 24 L 38 24 Z" fill="#FFFFFF" />
+      <path d="M 38 24 L 52 24 L 56 14 L 43 14 Z" fill="#FFFFFF" />
+      <path d="M 52 24 L 64 24 L 73 43 C 67 46 61 49 56 53 Z" fill="#FFFFFF" />
+      <path d="M 64 61 L 73 84 L 88 84 L 77 56 C 72 58 68 60 64 61 Z" fill="#FFFFFF" />
+      <path d="M 23 78 C 34 67 49 51 66 43 C 77 38 88 36 99 36 C 84 40 70 47 57 57 C 45 67 33 76 23 78 Z" fill="#FFFFFF" />
+    
+  </g>
+</svg>

@@ -15,8 +15,8 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
   {
     category: 'Arquitectura',
-    q: '¿Cuál es la relación entre Alvryx Systems y NEXORA?',
-    a: 'Alvryx Systems es la firma matriz de ingeniería de software e infraestructura encargada de la investigación, compilación de binarios nativos y servicios de nube. NEXORA es la plataforma central y ecosistema digital a través del cual se distribuyen los productos, se gestiona la autenticación de usuarios, la telemetría y la documentación unificada.',
+    q: '¿Qué es ALVRYX y cómo se estructura su plataforma?',
+    a: 'ALVRYX Technologies es la empresa tecnológica matriz responsable de la investigación, compilación de sistemas nativos, infraestructura soberana y servicios MCP. La plataforma corporativa centraliza el catálogo de productos (ZenithPulse, Alvryx Works, Cold-Gas Lab, Pretext), servicios y herramientas con verificación criptográfica SHA-256.',
   },
   {
     category: 'Seguridad & Cripto',
@@ -36,12 +36,12 @@ const FAQS: FAQItem[] = [
   {
     category: 'Cuentas & API',
     q: '¿Cómo genero una clave de API para telemetría?',
-    a: 'Inicia sesión con tu cuenta de desarrollador en NEXORA y dirígete a la pestaña "Claves API" dentro de tu Dashboard (/dashboard). Las claves son tokens criptográficos seguros de 256 bits generados con crypto nativo de Node.js.',
+    a: 'Inicia sesión con tu cuenta de desarrollador en ALVRYX y dirígete a la pestaña "Claves API" dentro de tu Dashboard (/dashboard). Las claves son tokens criptográficos seguros de 256 bits generados con crypto nativo de Node.js.',
   },
   {
     category: 'Seguridad & Cripto',
-    q: '¿Qué política de privacidad y cookies aplica en NEXORA?',
-    a: 'NEXORA utiliza exclusivamente cookies HTTP-Only con directiva SameSite="Lax" para la persistencia segura de la sesión. No utilizamos rastreadores publicitarios de terceros ni comercializamos telemetría de usuario.',
+    q: '¿Qué política de privacidad y cookies aplica en ALVRYX?',
+    a: 'ALVRYX utiliza exclusivamente cookies HTTP-Only con directiva SameSite="Lax" para la persistencia segura de la sesión. No utilizamos rastreadores publicitarios de terceros ni comercializamos telemetría de usuario.',
   },
 ];
 
@@ -72,13 +72,13 @@ export default function FAQPage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-accent/30 bg-accent/10 font-mono text-xs uppercase text-accent mb-3">
               <EcosystemIcon name="docs" size={14} accentColor="#E07A5F" />
-              <span>BASE DE CONOCIMIENTO TÉCNICO // NEXORA v3.4</span>
+              <span>BASE DE CONOCIMIENTO TÉCNICO // ALVRYX v4.0</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
               Preguntas Frecuentes de Ingeniería
             </h1>
             <p className="mt-2 text-xs sm:text-base text-text-secondary leading-relaxed">
-              Respuestas verificadas sobre la arquitectura de NEXORA, validación de binarios SHA-256 y estándares de seguridad.
+              Respuestas verificadas sobre la plataforma corporativa de ALVRYX, validación de binarios SHA-256 y estándares de seguridad.
             </p>
           </div>
 

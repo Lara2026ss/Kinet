@@ -1,5 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <title>NEXORA Monochrome Positive</title>
-  <path fill="#08090B" fill-rule="evenodd" clip-rule="evenodd" d="M 7 55 L 7 15.5 L 15.5 7 L 44.5 7 L 39 16.5 L 18.5 16.5 L 18.5 49.5 L 7 55 Z M 57 9 L 57 48.5 L 48.5 57 L 19.5 57 L 25 47.5 L 45.5 47.5 L 45.5 14.5 L 57 9 Z" />
-  <polygon fill="#08090B" points="24.5,22.5 36.2,19.5 39.5,41.5 27.8,44.5" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  
+  <!-- 1. Fuste Izquierdo con Chaflán 45° -->
+  <path fill="#08090B" d="M 18 14 L 32 14 L 32 86 L 18 86 L 14 82 L 14 18 Z" />
+  <polygon points="14,18 18,14 18,86 14,82" fill="#08090B" />
+
+  <!-- 2. Diagonal Superior Izquierda -->
+  <path fill="#08090B" d="M 32 14 L 46 14 L 47 28 L 35 48 L 32 42 Z" />
+  <polygon points="32,14 34,16 32,42" fill="#08090B" />
+
+  <!-- 3. Diagonal Inferior Derecha -->
+  <path fill="#08090B" d="M 48 64 L 61 77 L 68 86 L 54 86 L 41 73 Z" />
+  <polygon points="61,77 68,86 64,86 48,64" fill="#08090B" />
+
+  <!-- 4. Fuste Derecho con Chaflán 45° -->
+  <path fill="#08090B" d="M 68 14 L 82 14 L 86 18 L 86 82 L 82 86 L 68 86 Z" />
+  <polygon points="82,14 86,18 86,82 82,86" fill="#08090B" />
+
+  <!-- 5. A Prismática Cobre 3D -->
+  <polygon points="50,26 31,59 36,59 51,33" fill="#08090B" />
+  <polygon points="51,33 36,59 41,53 50,40" fill="#08090B" />
+  <polygon points="36,59 64,59 59,53 41,53" fill="#08090B" />
+  <polygon points="31,59 36,59 64,59 69,59 65,62 35,62" fill="#08090B" />
+  <polygon points="50,26 51,33 64,59 69,59" fill="#08090B" />
+  <polygon points="51,33 50,40 59,53 64,59" fill="#08090B" />
 </svg>

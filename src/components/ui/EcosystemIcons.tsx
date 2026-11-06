@@ -30,7 +30,7 @@ interface EcosystemIconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 /**
- * Sistema Canónico de Iconografía Vectorial Unificada NEXORA v3.2
+ * Sistema Canónico de Iconografía Vectorial Unificada ALVRYX v4.0
  * Retícula: 24×24dp · Trazo de ingeniería: 1.5px / 1.75px · Sin deformación óptica
  */
 export function EcosystemIcon({

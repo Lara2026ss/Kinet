@@ -23,6 +23,8 @@ import {
   ChevronDown,
   Radio,
   Gauge,
+  BookOpen,
+  Code2,
 } from 'lucide-react';
 
 function ProductSchematicPreview({ slug }: { slug: string }) {
@@ -67,7 +69,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
           RENDER CLOUD · SERVICIO REST
         </text>
         <rect x="24" y="54" width="92" height="72" rx="6" fill="#11151E" stroke="#2E3646" />
-        <text x="70" y="88" fill="#F4F2ED" fontSize="9" fontFamily="monospace" textAnchor="middle">
+        <text x="70" y="88" fill="#F4F1EA" fontSize="9" fontFamily="monospace" textAnchor="middle">
           WEBHOOKS
         </text>
         <text x="70" y="104" fill="#9BA2B0" fontSize="8" fontFamily="monospace" textAnchor="middle">
@@ -89,7 +91,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
         <text
           x="200"
           y="84"
-          fill="#F4F2ED"
+          fill="#F4F1EA"
           fontSize="10"
           fontWeight="bold"
           fontFamily="monospace"
@@ -110,6 +112,81 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
     );
   }
 
+  if (slug === 'mcp') {
+    return (
+      <svg
+        viewBox="0 0 360 180"
+        className="w-full h-auto rounded-lg bg-[#050608] border border-blue-500/30 p-3"
+        role="img"
+        aria-label="Esquema de arquitectura Model Context Protocol de ALVRYX"
+      >
+        <text x="12" y="20" fill="#3B82F6" fontSize="9" fontFamily="monospace" fontWeight="bold">
+          MODEL CONTEXT PROTOCOL (JSON-RPC 2.0 / STDIO &amp; SSE)
+        </text>
+        <rect x="20" y="50" width="85" height="75" rx="6" fill="#111827" stroke="#1E293B" />
+        <text x="62" y="85" fill="#F8FAFC" fontSize="9.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          AGENTE IA
+        </text>
+        <text x="62" y="102" fill="#60A5FA" fontSize="8" fontFamily="monospace" textAnchor="middle">
+          Cliente MCP
+        </text>
+
+        <line x1="105" y1="88" x2="145" y2="88" stroke="#3B82F6" strokeWidth="2" />
+        <polygon points="145,84 153,88 145,92" fill="#3B82F6" />
+
+        <rect x="155" y="44" width="115" height="88" rx="6" fill="#0F172A" stroke="#3B82F6" strokeWidth="1.5" />
+        <text x="212" y="82" fill="#F8FAFC" fontSize="10" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
+          ALVRYX MCP SUITE
+        </text>
+        <text x="212" y="98" fill="#10B981" fontSize="8" fontFamily="monospace" textAnchor="middle">
+          Zalvryx · Files · Cloud
+        </text>
+
+        <line x1="270" y1="88" x2="295" y2="88" stroke="#3B82F6" strokeWidth="2" />
+        <polygon points="295,84 303,88 295,92" fill="#3B82F6" />
+
+        <circle cx="325" cy="88" r="22" fill="#111827" stroke="#10B981" />
+        <text x="325" y="91" fill="#10B981" fontSize="8.5" fontFamily="monospace" textAnchor="middle">
+          HOST
+        </text>
+      </svg>
+    );
+  }
+
+  if (slug === 'pretext') {
+    return (
+      <svg
+        viewBox="0 0 360 180"
+        className="w-full h-auto rounded-lg bg-[#050608] border border-[#2563EB]/40 p-3"
+        role="img"
+        aria-label="Esquema de composición tipográfica Pretext en espacio de usuario"
+      >
+        <text x="12" y="20" fill="#2563EB" fontSize="9" fontFamily="monospace" fontWeight="bold">
+          PRETEXT · USERLAND GLYPH LAYOUT (0 REFLOW)
+        </text>
+        {[40, 56, 72, 88, 104, 120, 136, 152].map((y, idx) => {
+          const hasExclusion = idx >= 2 && idx <= 5;
+          return (
+            <g key={y}>
+              {hasExclusion ? (
+                <>
+                  <rect x="16" y={y} width="118" height="7" rx="2" fill="#2B3342" />
+                  <rect x="234" y={y} width="110" height="7" rx="2" fill="#2B3342" />
+                </>
+              ) : (
+                <rect x="16" y={y} width="328" height="7" rx="2" fill="#2B3342" />
+              )}
+            </g>
+          );
+        })}
+        <circle cx="184" cy="98" r="34" fill="#11151E" stroke="#2563EB" strokeWidth="1.5" />
+        <text x="184" y="101" fill="#F4F1EA" fontSize="8.5" fontFamily="monospace" textAnchor="middle">
+          OBSTÁCULO
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 360 180"
@@ -124,7 +201,7 @@ function ProductSchematicPreview({ slug }: { slug: string }) {
       <path
         d="M 28 46 L 136 74 L 324 34 M 28 142 L 136 114 L 324 154"
         fill="none"
-        stroke="#F4F2ED"
+        stroke="#F4F1EA"
         strokeWidth="2"
       />
       <line x1="136" y1="34" x2="136" y2="154" stroke="#38BDF8" strokeDasharray="4 4" />
@@ -141,12 +218,18 @@ export default function ProductsPage() {
   const [expandedSlug, setExpandedSlug] = useState<string | null>('zenithpulse');
 
   const categories = [
-    { id: 'all', label: 'Todos los Sistemas', badge: PRODUCTS_CATALOG.length },
+    { id: 'all', label: 'Todos los Productos', badge: PRODUCTS_CATALOG.length },
     {
       id: 'Desktop',
       label: 'Escritorio Nativo',
       icon: <Layers className="w-3.5 h-3.5" />,
       badge: PRODUCTS_CATALOG.filter((p) => p.category === 'Desktop').length,
+    },
+    {
+      id: 'Web & Simulation',
+      label: 'Simulación & WebGL',
+      icon: <Cpu className="w-3.5 h-3.5" />,
+      badge: PRODUCTS_CATALOG.filter((p) => p.category === 'Web & Simulation').length,
     },
     {
       id: 'Cloud',
@@ -155,10 +238,10 @@ export default function ProductsPage() {
       badge: PRODUCTS_CATALOG.filter((p) => p.category === 'Cloud').length,
     },
     {
-      id: 'Web & Simulation',
-      label: 'Simulación & WebGL',
-      icon: <Cpu className="w-3.5 h-3.5" />,
-      badge: PRODUCTS_CATALOG.filter((p) => p.category === 'Web & Simulation').length,
+      id: 'Developer Tools',
+      label: 'Motores & DevTools',
+      icon: <Code2 className="w-3.5 h-3.5" />,
+      badge: PRODUCTS_CATALOG.filter((p) => p.category === 'Developer Tools').length,
     },
   ];
 
@@ -181,6 +264,8 @@ export default function ProductsPage() {
   const getDomainColor = (slug: string) => {
     if (slug === 'zenithpulse') return 'text-domain-zenith border-amber-500/40';
     if (slug === 'alvryx-works') return 'text-domain-works border-emerald-500/40';
+    if (slug === 'mcp') return 'text-blue-400 border-blue-500/40';
+    if (slug === 'pretext') return 'text-accent border-accent/40';
     return 'text-domain-coldgas border-sky-500/40';
   };
 
@@ -193,14 +278,14 @@ export default function ProductsPage() {
         <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-x border-border">
           <div className="max-w-3xl space-y-4 pb-10 border-b border-border">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
-              <span className="w-2 h-2 rounded-full bg-surface-ivory" />
-              <span>01 // CATÁLOGO OFICIAL DE SOFTWARE</span>
+              <span className="w-2 h-2 rounded-full bg-accent" />
+              <span>PRODUCTS &amp; SERVICES · CATÁLOGO CORPORATIVO ALVRYX</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
-              Objetos Digitales y Sistemas del Ecosistema
+              Productos, Servicios y Soluciones de ALVRYX
             </h1>
             <p className="text-base text-text-secondary leading-relaxed">
-              Cada sistema desarrollado por <strong className="text-text-primary">Alvryx</strong> posee su propia arquitectura de ejecución, firma visual de dominio, requisitos verificables y suma criptográfica SHA-256.
+              Catálogo oficial de software e infraestructura desarrollado por <strong className="text-text-primary">ALVRYX</strong>. Cada solución cuenta con especificaciones de ingeniería rigurosas, requisitos de ejecución, estado operativo y acceso directo a su documentación o descarga.
             </p>
           </div>
 
@@ -212,13 +297,13 @@ export default function ProductsPage() {
               onChange={setSelectedCategory}
             />
             <span className="font-mono text-xs text-text-tertiary">
-              MOSTRANDO {filteredProducts.length} DE {PRODUCTS_CATALOG.length} SISTEMAS
+              MOSTRANDO {filteredProducts.length} DE {PRODUCTS_CATALOG.length} PRODUCTOS
             </span>
           </div>
 
-          {/* Product Dossiers with Expandable Technical Specs & Physical Tilt */}
+          {/* Product Dossiers */}
           <div className="space-y-8 py-10">
-            {filteredProducts.map((product, index) => {
+            {filteredProducts.map((product) => {
               const isExpanded = expandedSlug === product.slug;
               const domainClass = getDomainColor(product.slug);
 
@@ -244,12 +329,12 @@ export default function ProductsPage() {
                         <span className="text-text-tertiary">VERSIÓN:</span>
                         <span className="text-text-primary font-semibold">{product.version}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-text-tertiary">ARQUITECTURA:</span>
-                        <span className="text-text-secondary text-right">{product.architecture}</span>
+                      <div className="flex justify-between gap-2">
+                        <span className="text-text-tertiary">COMPATIBILIDAD:</span>
+                        <span className="text-text-secondary text-right">{product.compatibility}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-text-tertiary">FORMATO / PESO:</span>
+                        <span className="text-text-tertiary">FORMATO:</span>
                         <span className="text-text-primary">{product.sizeFormatted}</span>
                       </div>
                     </div>
@@ -261,7 +346,9 @@ export default function ProductsPage() {
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <h2 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">
-                            {product.title}
+                            <Link href={`/products/${product.slug}`} className="hover:underline">
+                              {product.title}
+                            </Link>
                           </h2>
                           <p className={`font-mono text-xs mt-1 ${domainClass.split(' ')[0]}`}>
                             {product.tagline}
@@ -273,9 +360,9 @@ export default function ProductsPage() {
                           onClick={() =>
                             setExpandedSlug(isExpanded ? null : product.slug)
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-elevated border border-border hover:border-border-bright font-mono text-xs text-text-secondary hover:text-text-primary transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surface-elevated border border-border hover:border-border-bright font-mono text-xs text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                         >
-                          <span>{isExpanded ? 'Contraer Especificación' : 'Expandir Especificación'}</span>
+                          <span>{isExpanded ? 'Ocultar Requisitos' : 'Ver Características y Requisitos'}</span>
                           <ChevronDown
                             className={`w-3.5 h-3.5 transition-transform duration-200 ${
                               isExpanded ? 'rotate-180' : ''
@@ -305,7 +392,7 @@ export default function ProductsPage() {
                         ))}
                       </div>
 
-                      {/* Animated Expandable Capabilities & SHA-256 Drawer */}
+                      {/* Animated Expandable Capabilities, Requirements & SHA-256 Drawer */}
                       <AnimatePresence initial={false}>
                         {isExpanded && (
                           <motion.div
@@ -316,25 +403,44 @@ export default function ProductsPage() {
                             className="overflow-hidden"
                           >
                             <div className="pt-4 space-y-4">
-                              <div className="p-4 rounded-lg bg-background/90 border border-border space-y-2.5">
-                                <div className="font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
-                                  CAPACIDADES DE INGENIERÍA VERIFICADAS
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="p-4 rounded-lg bg-background/90 border border-border space-y-2.5">
+                                  <div className="font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
+                                    CARACTERÍSTICAS VERIFICABLES
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {product.features.map((feat, i) => (
+                                      <li
+                                        key={i}
+                                        className="flex items-start gap-2 text-xs text-text-secondary"
+                                      >
+                                        <CheckCircle2
+                                          className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                                            domainClass.split(' ')[0]
+                                          }`}
+                                        />
+                                        <span>{feat}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
                                 </div>
-                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                  {product.features.map((feat, i) => (
-                                    <li
-                                      key={i}
-                                      className="flex items-start gap-2 text-xs text-text-secondary"
-                                    >
-                                      <CheckCircle2
-                                        className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                          domainClass.split(' ')[0]
-                                        }`}
-                                      />
-                                      <span>{feat}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+
+                                <div className="p-4 rounded-lg bg-background/90 border border-border space-y-2.5">
+                                  <div className="font-mono text-[11px] uppercase tracking-wider text-text-tertiary">
+                                    REQUISITOS Y COMPATIBILIDAD
+                                  </div>
+                                  <ul className="space-y-2">
+                                    {product.requirements.map((req, i) => (
+                                      <li
+                                        key={i}
+                                        className="flex items-start gap-2 text-xs text-text-secondary"
+                                      >
+                                        <span className="font-mono text-accent">·</span>
+                                        <span>{req}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
                               </div>
 
                               {product.sha256 && (
@@ -362,7 +468,7 @@ export default function ProductsPage() {
                             variant="primary"
                             rightIcon={<ArrowRight className="w-4 h-4" />}
                           >
-                            Abrir Ficha de Producto
+                            Abrir Página del Producto
                           </Button>
                         </Link>
 
@@ -388,6 +494,12 @@ export default function ProductsPage() {
                               Abrir en Render Cloud
                             </Button>
                           </a>
+                        ) : product.slug === 'pretext' ? (
+                          <Link href="/projects/pretext-userland-layout">
+                            <Button variant="secondary">
+                              Probar en Laboratorio
+                            </Button>
+                          </Link>
                         ) : (
                           <Button
                             variant="outline"
@@ -396,6 +508,16 @@ export default function ProductsPage() {
                           >
                             Build Debug Resguardada
                           </Button>
+                        )}
+
+                        {product.docSlug && (
+                          <Link
+                            href={`/docs/${product.docSlug}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
+                          >
+                            <BookOpen className="w-3.5 h-3.5 text-accent" />
+                            <span>Documentación</span>
+                          </Link>
                         )}
                       </div>
 
@@ -423,50 +545,71 @@ export default function ProductsPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9B4E36] font-bold">
-                  02 // MATRIZ DE DISTRIBUCIÓN Y VERIFICACIÓN
+                  MATRIZ DE DISTRIBUCIÓN Y VERIFICACIÓN
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-ink-primary tracking-tight">
-                  Comparativa Técnica de Entornos de Ejecución
+                  Diferencia entre Productos, Proyectos y Servicios en ALVRYX
                 </h2>
+                <p className="text-sm text-ink-secondary leading-relaxed">
+                  En <strong>Products</strong> se agrupan las herramientas y sistemas con propósito operativo definido, mientras que en <strong>Projects</strong> puedes explorar los experimentos e investigaciones técnicas por separado.
+                </p>
               </div>
-              <Link href="/downloads#verifier">
-                <Button variant="dark" rightIcon={<ArrowRight className="w-4 h-4" />}>
-                  Ir al Verificador SHA-256
-                </Button>
-              </Link>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/projects">
+                  <Button variant="outline" className="border-border-stone text-ink-primary">
+                    Explorar Proyectos (/projects)
+                  </Button>
+                </Link>
+                <Link href="/downloads#verifier">
+                  <Button variant="dark" rightIcon={<ArrowRight className="w-4 h-4" />}>
+                    Centro de Descargas
+                  </Button>
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-3 shadow-editorial-light">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
                 <div className="flex items-center justify-between font-mono text-xs text-[#9B4E36] font-bold">
-                  <span>01 · DESKTOP NATIVE</span>
+                  <span>01 · DESKTOP</span>
                   <Radio className="w-4 h-4" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-ink-primary">ZenithPulse</h3>
+                <h3 className="font-display text-lg font-bold text-ink-primary">ZenithPulse</h3>
                 <p className="text-xs text-ink-secondary leading-relaxed">
-                  Ejecución en Windows x64 con WASAPI Loopback exclusivo y DirectX Composition. Binario actual en fase Pre-Release protegida.
+                  Windows x64 (.NET 8 / WinUI 3) con captura WASAPI y espectrograma FFT. Beta controlada con hash SHA-256 registrado.
                 </p>
               </div>
 
-              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-3 shadow-editorial-light">
-                <div className="flex items-center justify-between font-mono text-xs text-emerald-700 font-bold">
-                  <span>02 · CLOUD LIVE</span>
-                  <Cloud className="w-4 h-4" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-ink-primary">Alvryx Works</h3>
-                <p className="text-xs text-ink-secondary leading-relaxed">
-                  Desplegado de forma continua en Render Cloud con respuesta promedio de 24ms y webhooks firmados mediante HMAC-SHA256.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-3 shadow-editorial-light">
+              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
                 <div className="flex items-center justify-between font-mono text-xs text-sky-700 font-bold">
-                  <span>03 · WEBGL PORTABLE</span>
+                  <span>02 · WEBGL ZIP</span>
                   <Gauge className="w-4 h-4" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-ink-primary">Cold-Gas Lab 3D</h3>
+                <h3 className="font-display text-lg font-bold text-ink-primary">Cold-Gas Lab 3D</h3>
                 <p className="text-xs text-ink-secondary leading-relaxed">
-                  Paquete ZIP verificable de 209.9 KB con simulador De Laval e integrador orbital Runge-Kutta de 4to orden listo para uso offline.
+                  Simulador De Laval y dinámica orbital RK4 en paquete ZIP descargable de 209.9 KB listo para uso offline.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
+                <div className="flex items-center justify-between font-mono text-xs text-emerald-700 font-bold">
+                  <span>03 · CLOUD LIVE</span>
+                  <Cloud className="w-4 h-4" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-ink-primary">Alvryx Works</h3>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  Microservicio en línea sobre Render Cloud con supervisión de salud y webhooks firmados HMAC-SHA256.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-xl bg-surface-alabaster border border-border-stone space-y-2.5 shadow-editorial-light">
+                <div className="flex items-center justify-between font-mono text-xs text-[#9B4E36] font-bold">
+                  <span>04 · RUNTIME ENGINE</span>
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <h3 className="font-display text-lg font-bold text-ink-primary">Pretext Engine</h3>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  Módulo experimental de medición tipográfica en Canvas 2D con flujo alrededor de obstáculos sin reflujo DOM.
                 </p>
               </div>
             </div>

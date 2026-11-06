@@ -213,7 +213,7 @@ export function InteractiveProductShowcase() {
                   >
                     <div className="flex items-center justify-between border-b border-border pb-3 mb-5">
                       <span className={`font-mono text-xs font-bold uppercase ${themeAccentText}`}>
-                        0{idx + 1} // {prod.category}
+                        0{idx + 1} · {prod.category}
                       </span>
                       <Badge
                         variant={
@@ -702,7 +702,7 @@ export function InteractiveProductShowcase() {
                     {/* Right 6 Cols: Live Parametric De Laval Nozzle SVG + Real-Time Physics Readout */}
                     <div className="md:col-span-6 bg-[#06080D] rounded-lg border border-border p-4 space-y-3">
                       <div className="flex items-center justify-between font-mono text-[10px] text-text-tertiary">
-                        <span>TOBERA DE LAVAL // RK4</span>
+                        <span>TOBERA DE LAVAL · RK4</span>
                         <span className="text-domain-coldgas">{gasSpecs.name}</span>
                       </div>
 

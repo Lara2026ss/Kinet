@@ -57,7 +57,7 @@ export default function PrivacyPage() {
                   isIvory ? 'text-ink-secondary' : 'text-text-secondary'
                 }`}
               >
-                Directivas operativas que rigen el tratamiento de datos técnicos, autenticación de sesiones y telemetría en el ecosistema NEXORA.
+                Directivas operativas que rigen el tratamiento de datos técnicos, autenticación de sesiones y telemetría en la plataforma ALVRYX.
               </p>
             </div>
 
@@ -161,8 +161,8 @@ export default function PrivacyPage() {
                   2. Cookies y Persistencia de Sesión
                 </h2>
                 <p className={`text-sm leading-relaxed ${isIvory ? 'text-ink-secondary' : 'text-text-secondary'}`}>
-                  NEXORA emplea exclusivamente una cookie técnica esencial de sesión denominada{' '}
-                  <code className="font-mono font-bold">nexora_session</code>.
+                  ALVRYX emplea exclusivamente una cookie técnica esencial de sesión denominada{' '}
+                  <code className="font-mono font-bold">alvryx_session</code> (con soporte transparente para tokens legados).
                 </p>
                 <ul className={`list-disc pl-5 space-y-1.5 font-mono text-xs ${isIvory ? 'text-ink-secondary' : 'text-text-tertiary'}`}>
                   <li>Configurada con atributos HttpOnly, SameSite=&quot;Lax&quot; y Secure en producción.</li>

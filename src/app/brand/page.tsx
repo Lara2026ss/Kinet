@@ -1,88 +1,62 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'motion/react';
+import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Button } from '@/components/ui/Button';
-import {
-  BRAND_CONCEPTS,
-  BrandConceptDefinition,
-} from '@/components/brand/BrandConcepts';
-import {
-  NexoraSymbolSvg,
-  NexoraWordmarkSvg,
-} from '@/components/brand/NexoraLogo';
+import { BRAND_CONCEPTS } from '@/components/brand/BrandConcepts';
 import {
   CheckCircle2,
   Download,
-  Eye,
-  Layers,
-  Play,
-  RotateCcw,
-  ShieldCheck,
-  Sparkles,
-  ArrowRight,
   Sun,
   Moon,
-  Compass,
 } from 'lucide-react';
 
 export default function BrandPage() {
-  const [selectedConceptId, setSelectedConceptId] = useState<'aperture' | 'dihedral' | 'continuous'>('aperture');
+  const [selectedConceptId, setSelectedConceptId] = useState<
+    'master' | 'geometric' | 'emblem'
+  >('master');
   const [activeSubstrate, setActiveSubstrate] = useState<'dark' | 'light'>('dark');
-  const [isAnimationPlaying, setIsAnimationPlaying] = useState<boolean>(false);
-  const [animKey, setAnimKey] = useState<number>(0);
 
-  const activeConcept = BRAND_CONCEPTS.find((c) => c.id === selectedConceptId) || BRAND_CONCEPTS[0];
-
-  const handlePlayAnimation = () => {
-    setIsAnimationPlaying(true);
-    setAnimKey((prev) => prev + 1);
-  };
-
-  const handleSkipAnimation = () => {
-    setIsAnimationPlaying(false);
-  };
+  const activeConcept =
+    BRAND_CONCEPTS.find((c) => c.id === selectedConceptId) || BRAND_CONCEPTS[0];
 
   const reductionScales = [
-    { label: '512 px', size: 120, optical: false, realLabel: 'App Icon / Cartel' },
+    { label: '512 px', size: 112, optical: false, realLabel: 'App Icon / PWA' },
     { label: '128 px', size: 64, optical: false, realLabel: 'Header / Lockup' },
-    { label: '64 px', size: 48, optical: false, realLabel: 'Navbar Desktop' },
-    { label: '32 px', size: 32, optical: false, realLabel: 'Dock / Barra' },
-    { label: '22 px', size: 22, optical: true, realLabel: 'Navbar Mobile' },
-    { label: '16 px', size: 16, optical: true, realLabel: 'Favicon / Pestaña' },
+    { label: '64 px', size: 48, optical: false, realLabel: 'Símbolo Maestro' },
+    { label: '32 px', size: 32, optical: false, realLabel: 'Navbar / Dock 32px' },
+    { label: '24 px', size: 24, optical: true, realLabel: 'Variante Óptica 24px' },
+    { label: '16 px', size: 16, optical: true, realLabel: 'Favicon Óptico 16px' },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#08090B] text-text-primary">
+    <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        {/* HERO EDITORIAL: PRESENTACIÓN DE LA IDENTIDAD */}
-        <section className="relative w-full border-b border-border bg-[#08090B] overflow-hidden">
+        {/* HERO EDITORIAL: IDENTIDAD CORPORATIVA OFICIAL ALVRYX */}
+        <section className="relative w-full border-b border-border bg-[#050811] overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-x border-border">
             <div className="space-y-6 max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface border border-border font-mono text-xs text-text-secondary uppercase tracking-[0.16em]">
-                <span className="w-2 h-2 rounded-full bg-accent" />
-                <span>NEXORA // IDENTIDAD VISUAL &amp; SISTEMA DE MARCA</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface border border-border font-mono text-xs text-blue-400 uppercase tracking-[0.16em]">
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                <span>IDENTIDAD CORPORATIVA OFICIAL · ALVRYX TECHNOLOGIES</span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-text-primary leading-[1.04]">
-                Arquitectura del Isotipo N×A
+                Identidad Visual ALVRYX
               </h1>
 
               <p className="text-base sm:text-xl text-text-secondary leading-relaxed max-w-3xl">
-                Tres exploraciones geométricas independientes para representar la convergencia entre{' '}
-                <strong className="text-text-primary font-semibold">NEXORA</strong> y{' '}
-                <strong className="text-text-primary font-semibold">Alvryx</strong>. Cada propuesta fue construida sobre una retícula matemática de 64×64 unidades con variante óptica dedicada para tamaños inferiores a 22px.
+                Dossier técnico de la identidad corporativa oficial de{' '}
+                <strong className="text-text-primary font-semibold">ALVRYX Technologies</strong>. Diseñada como una pieza de ingeniería visual: una A angular y arquitectónica con pliegues en azul eléctrico, un trazo curvo dinámico aerodinámico que simboliza la aceleración tecnológica y el wordmark institucional <code className="font-mono text-xs text-blue-400">Λlvryx</code>.
               </p>
 
               {/* Substrate Global Switcher */}
               <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-border">
                 <span className="font-mono text-xs uppercase tracking-wider text-text-tertiary">
-                  FONDO DE EVALUACIÓN:
+                  SUSTRATO DE EVALUACIÓN:
                 </span>
                 <div className="inline-flex p-1 rounded-lg bg-surface border border-border">
                   <button
@@ -90,12 +64,12 @@ export default function BrandPage() {
                     onClick={() => setActiveSubstrate('dark')}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded font-mono text-xs transition-colors ${
                       activeSubstrate === 'dark'
-                        ? 'bg-[#08090B] text-text-primary border border-border font-bold'
+                        ? 'bg-[#050811] text-text-primary border border-border font-bold'
                         : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
-                    <Moon className="w-3.5 h-3.5 text-accent" />
-                    <span>Obsidiana (#08090B)</span>
+                    <Moon className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Obsidiana Marina (#050811)</span>
                   </button>
                   <button
                     type="button"
@@ -106,8 +80,8 @@ export default function BrandPage() {
                         : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
-                    <Sun className="w-3.5 h-3.5 text-[#9B4E36]" />
-                    <span>Marfil (#F4F1EA)</span>
+                    <Sun className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Marfil Puro (#F8FAFC)</span>
                   </button>
                 </div>
               </div>
@@ -115,11 +89,11 @@ export default function BrandPage() {
           </div>
         </section>
 
-        {/* CONCEPT SELECTION TABS (STUDIO EDITORIAL STYLE) */}
-        <section className="w-full border-b border-border bg-[#0B0D12]">
+        {/* CONCEPT SELECTION TABS */}
+        <section className="w-full border-b border-border bg-[#090E1A]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-x border-border">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-              {BRAND_CONCEPTS.map((concept, index) => {
+              {BRAND_CONCEPTS.map((concept) => {
                 const isSelected = concept.id === selectedConceptId;
                 const ConceptComponent = concept.component;
 
@@ -128,30 +102,30 @@ export default function BrandPage() {
                     key={concept.id}
                     type="button"
                     onClick={() => setSelectedConceptId(concept.id)}
-                    className={`p-6 sm:p-8 text-left transition-all relative flex flex-col justify-between gap-6 ${
+                    className={`p-6 sm:p-8 text-left transition-all relative flex flex-col justify-between gap-6 cursor-pointer ${
                       isSelected
                         ? 'bg-surface-elevated/80'
                         : 'hover:bg-surface/50 opacity-80 hover:opacity-100'
                     }`}
                   >
                     {isSelected && (
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-accent" />
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-blue-500" />
                     )}
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between font-mono text-xs">
-                        <span className={isSelected ? 'text-accent font-bold' : 'text-text-tertiary'}>
-                          0{index + 1} // PROPUESTA
+                        <span className={isSelected ? 'text-blue-400 font-bold' : 'text-text-tertiary'}>
+                          {concept.variantLabel}
                         </span>
-                        {concept.id === 'aperture' && (
+                        {concept.isApproved && (
                           <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">
-                            SELECCIONADO
+                            OFICIAL APROBADA
                           </span>
                         )}
                       </div>
 
                       <h2 className="font-display text-xl font-bold text-text-primary">
-                        {concept.name.replace(/Concepto 0\d: /, '')}
+                        {concept.name}
                       </h2>
 
                       <p className="text-xs text-text-secondary leading-relaxed line-clamp-2">
@@ -161,7 +135,7 @@ export default function BrandPage() {
 
                     <div className="flex items-center justify-between pt-4 border-t border-border">
                       <div className="p-3 rounded-lg bg-background border border-border">
-                        <ConceptComponent size={36} color="#F4F2ED" />
+                        <ConceptComponent size={40} />
                       </div>
                       <span className="font-mono text-xs text-text-tertiary">
                         {concept.scores.brandFit.toFixed(1)} / 10 Fit
@@ -177,7 +151,7 @@ export default function BrandPage() {
         {/* DETAILED VIEW OF SELECTED CONCEPT */}
         <section
           className={`w-full py-16 sm:py-24 border-b border-border transition-colors duration-300 ${
-            activeSubstrate === 'dark' ? 'bg-[#08090B] text-text-primary' : 'bg-surface-ivory text-ink-primary'
+            activeSubstrate === 'dark' ? 'bg-[#050811] text-text-primary' : 'bg-surface-ivory text-ink-primary'
           }`}
         >
           <div
@@ -188,8 +162,8 @@ export default function BrandPage() {
             {/* Header del concepto seleccionado */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-border">
               <div className="space-y-3 max-w-3xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-                  ESPECIFICACIÓN FORMAL
+                <span className="font-mono text-xs uppercase tracking-widest text-blue-500 font-bold">
+                  ESPECIFICACIÓN GEOMÉTRICA CANÓNICA
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
                   {activeConcept.name}
@@ -199,12 +173,12 @@ export default function BrandPage() {
                 </p>
               </div>
 
-              {activeConcept.id === 'aperture' && (
+              {activeConcept.isApproved && (
                 <div className="shrink-0 p-4 rounded-xl bg-surface/80 border border-border flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   <div className="text-xs font-mono">
-                    <span className="text-text-primary font-bold block">CONCEPTO ADOPTADO</span>
-                    <span className="text-text-secondary">Elegido como identidad de NEXORA</span>
+                    <span className="text-text-primary font-bold block">IDENTIDAD OFICIAL</span>
+                    <span className="text-text-secondary">Activa en Header, Hero, Favicon y Docs</span>
                   </div>
                 </div>
               )}
@@ -216,11 +190,10 @@ export default function BrandPage() {
               <div
                 className={`lg:col-span-7 p-8 sm:p-14 rounded-2xl border flex flex-col justify-between gap-10 relative overflow-hidden ${
                   activeSubstrate === 'dark'
-                    ? 'bg-[#0B0D12] border-border'
-                    : 'bg-[#FAF8F4] border-border-stone shadow-editorial-light'
+                    ? 'bg-[#090E1A] border-border'
+                    : 'bg-[#FFFFFF] border-border-stone shadow-editorial-light'
                 }`}
               >
-                {/* Cuadrícula sutil de fondo */}
                 <div
                   className="absolute inset-0 opacity-15 pointer-events-none"
                   style={{
@@ -233,21 +206,16 @@ export default function BrandPage() {
                 />
 
                 <div className="relative z-10 flex items-center justify-between font-mono text-xs opacity-70">
-                  <span>RETÍCULA 64×64</span>
-                  <span>ESCALABILIDAD VECTORIAL PURA</span>
+                  <span>ESPECIFICACIÓN ORIGINAL</span>
+                  <span>ALTA FIDELIDAD VECTORIAL &amp; RASTER</span>
                 </div>
 
                 <div className="relative z-10 flex items-center justify-center py-8">
-                  <activeConcept.component
-                    size={220}
-                    color={activeSubstrate === 'dark' ? '#F4F2ED' : '#08090B'}
-                    accentColor="#C86D51"
-                    animated
-                  />
+                  <activeConcept.component size={240} />
                 </div>
 
                 <div className="relative z-10 space-y-2 pt-6 border-t border-border/50 text-xs font-mono opacity-80 leading-relaxed">
-                  <div className="font-bold text-accent">FUNDAMENTO GEOMÉTRICO:</div>
+                  <div className="font-bold text-blue-400">FUNDAMENTO GEOMÉTRICO:</div>
                   <p>{activeConcept.geometrySummary}</p>
                 </div>
               </div>
@@ -255,30 +223,44 @@ export default function BrandPage() {
               {/* Columna Derecha (5 Cols): Lectura en Positivo / Negativo */}
               <div className="lg:col-span-5 flex flex-col gap-6">
                 {/* Tarjeta Negativa (Fondo Obsidiana) */}
-                <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#08090B] text-[#F4F2ED] border border-border flex flex-col justify-between gap-4">
+                <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#050811] text-[#F8FAFC] border border-border flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between font-mono text-xs text-text-tertiary">
-                    <span className="uppercase">VERSIÓN NEGATIVA</span>
-                    <span>SUSTRATO OBSIDIANA</span>
+                    <span className="uppercase">APLICACIÓN MODO OSCURO</span>
+                    <span>OBSIDIANA MARINA (#050811)</span>
                   </div>
                   <div className="flex items-center justify-center py-4">
-                    <activeConcept.component size={96} color="#F4F2ED" accentColor="#C86D51" />
+                    <Image
+                      src="/brand/alvryx-isotype-original.png"
+                      alt="ALVRYX Dark"
+                      width={120}
+                      height={80}
+                      className="object-contain"
+                      unoptimized
+                    />
                   </div>
                   <div className="font-mono text-[11px] text-text-secondary text-center">
-                    Cuerpo: #F4F2ED · Keystone: #C86D51
+                    Gama: Azul Eléctrico (#0066FF) &amp; Azul Marino (#051433)
                   </div>
                 </div>
 
-                {/* Tarjeta Positiva (Fondo Marfil) */}
-                <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#F4F1EA] text-[#090B0F] border border-border-stone flex flex-col justify-between gap-4">
+                {/* Tarjeta Positiva (Fondo Claro) */}
+                <div className="flex-1 p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] text-[#050811] border border-border-stone flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between font-mono text-xs text-ink-tertiary">
-                    <span className="uppercase">VERSIÓN POSITIVA</span>
-                    <span>SUSTRATO MARFIL</span>
+                    <span className="uppercase">EMBLEMA CIRCULAR OFICIAL</span>
+                    <span>APLICACIONES &amp; DOCKS</span>
                   </div>
                   <div className="flex items-center justify-center py-4">
-                    <activeConcept.component size={96} color="#090B0F" accentColor="#9B4E36" />
+                    <Image
+                      src="/brand/alvryx-circle-original.png"
+                      alt="ALVRYX Circle Emblem"
+                      width={96}
+                      height={96}
+                      className="object-contain"
+                      unoptimized
+                    />
                   </div>
                   <div className="font-mono text-[11px] text-ink-secondary text-center">
-                    Cuerpo: #090B0F · Keystone: #9B4E36
+                    Círculo azul marino con silueta blanca canónica
                   </div>
                 </div>
               </div>
@@ -287,14 +269,14 @@ export default function BrandPage() {
             {/* PRUEBAS DE REDUCCIÓN ÓPTICA Y ESCALABILIDAD (16px a 512px) */}
             <div className="space-y-6 pt-10 border-t border-border">
               <div className="space-y-2">
-                <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-                  PRUEBA DE RESOLUCIÓN &amp; ESCALA
+                <span className="font-mono text-xs uppercase tracking-widest text-blue-500 font-bold">
+                  CALIBRACIÓN ÓPTICA Y ESCALAS
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl font-bold">
-                  Comportamiento Óptico en Tamaños Críticos
+                  Rendimiento en 16 px, 24 px, 32 px y 512 px
                 </h3>
                 <p className="text-sm opacity-80 max-w-2xl">
-                  Evaluación de contraste y apertura en tamaños estándar de interfaz. A 22px o inferior se activa la variante óptica con vano ensanchado y pilar reforzado para evitar el empaste de subpíxeles.
+                  Evaluación de contraste y legibilidad en entornos críticos. En tamaños micro (16 px / 24 px) se ensanchan los canales y se mantiene nítido el trazo curvo para asegurar lectura inmediata en pestañas de navegador y accesos directos.
                 </p>
               </div>
 
@@ -308,17 +290,12 @@ export default function BrandPage() {
                         : 'bg-surface-stone border-border-stone'
                     }`}
                   >
-                    <div className="font-mono text-xs font-bold text-accent">
+                    <div className="font-mono text-xs font-bold text-blue-400">
                       {scale.label}
                     </div>
 
                     <div className="flex items-center justify-center min-h-[64px]">
-                      <activeConcept.component
-                        size={scale.size}
-                        smallOptical={scale.optical}
-                        color={activeSubstrate === 'dark' ? '#F4F2ED' : '#08090B'}
-                        accentColor="#C86D51"
-                      />
+                      <activeConcept.component size={scale.size} />
                     </div>
 
                     <div className="font-mono text-[10px] opacity-70">
@@ -329,277 +306,119 @@ export default function BrandPage() {
               </div>
             </div>
 
-            {/* RAZONAMIENTO CONCEPTUAL DEL SÍMBOLO */}
+            {/* MANIFIESTO Y JUSTIFICACIÓN CORPORATIVA */}
             <div
               className={`p-8 sm:p-10 rounded-2xl border space-y-4 ${
-                activeSubstrate === 'dark' ? 'bg-[#0B0D12] border-border' : 'bg-surface-alabaster border-border-stone'
+                activeSubstrate === 'dark' ? 'bg-[#090E1A] border-border' : 'bg-surface-alabaster border-border-stone'
               }`}
             >
               <h4 className="font-display text-xl font-bold">
-                Razonamiento de Diseño y Arquitectura de Marca
+                Arquitectura de Marca: ALVRYX como Empresa Tecnológica Matriz
               </h4>
               <p className="text-sm sm:text-base opacity-85 leading-relaxed">
                 {activeConcept.conceptualCore}
               </p>
-              <p className="text-xs font-mono text-accent">
+              <p className="text-xs font-mono text-blue-400">
                 {activeConcept.opticalStrengths}
               </p>
             </div>
           </div>
         </section>
 
-        {/* COMPARATIVA DE EVALUACIÓN Y JUSTIFICACIÓN DEL CONCEPTO ELEGIDO */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 border-x border-border space-y-16">
-          <div className="space-y-4 max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-              DICTAMEN DE DIRECCIÓN DE ARTE
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-text-primary tracking-tight">
-              Comparativa Técnica y Selección Definitiva
-            </h2>
-            <p className="text-base text-text-secondary leading-relaxed">
-              Para garantizar que el isotipo perdure y responda a las exigencias de un ecosistema tecnológico, se auditaron las tres propuestas según cuatro vectores objetivos de calidad:
-            </p>
-          </div>
-
-          {/* Matriz Comparativa */}
-          <div className="overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs border border-border rounded-xl overflow-hidden">
-              <thead className="bg-[#0B0D12] text-text-secondary border-b border-border">
-                <tr>
-                  <th className="p-4 sm:p-5 uppercase">Criterio de Evaluación</th>
-                  <th className="p-4 sm:p-5 uppercase text-accent">01. Architectural Aperture</th>
-                  <th className="p-4 sm:p-5 uppercase">02. Nexus Dihedral</th>
-                  <th className="p-4 sm:p-5 uppercase">03. Continuous Ribbon</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border bg-surface">
-                <tr>
-                  <td className="p-4 sm:p-5 font-semibold text-text-primary">
-                    Legibilidad a 16px (Favicon)
-                  </td>
-                  <td className="p-4 sm:p-5 text-emerald-400 font-bold">
-                    9.8 / 10 · Vano nítido sin empaste
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    8.8 / 10 · Ranuras complejas
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    8.9 / 10 · Hueco interior reducido
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-4 sm:p-5 font-semibold text-text-primary">
-                    Singularidad Formal (Anti-cliché)
-                  </td>
-                  <td className="p-4 sm:p-5 text-emerald-400 font-bold">
-                    9.6 / 10 · Silueta monolítica propia
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    9.2 / 10 · Fuerte pero técnico
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    8.7 / 10 · Familiar en identidades SaaS
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-4 sm:p-5 font-semibold text-text-primary">
-                    Equilibrio Estructural y Tensión
-                  </td>
-                  <td className="p-4 sm:p-5 text-emerald-400 font-bold">
-                    9.7 / 10 · Gravedad y pasador keystone
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    9.0 / 10 · Dinamismo diedro
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    9.1 / 10 · Bucle cerrado uniforme
-                  </td>
-                </tr>
-                <tr>
-                  <td className="p-4 sm:p-5 font-semibold text-text-primary">
-                    Idoneidad con NEXORA &amp; Alvryx
-                  </td>
-                  <td className="p-4 sm:p-5 text-emerald-400 font-bold">
-                    9.9 / 10 · Dualidad N y A en negativo
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    9.1 / 10 · Enfoque puramente hardware
-                  </td>
-                  <td className="p-4 sm:p-5 text-text-secondary">
-                    8.9 / 10 · Enfoque de servicios
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* Justificación de la Elección */}
-          <div className="p-8 sm:p-12 rounded-2xl bg-surface-elevated border border-accent/40 space-y-6 shadow-architectural">
-            <div className="flex items-center gap-3 font-mono text-xs text-accent font-bold uppercase tracking-wider">
-              <ShieldCheck className="w-5 h-5 text-accent" />
-              <span>DICTAMEN: CONCEPTO 01 SELECCIONADO</span>
-            </div>
-
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">
-              Por qué Architectural Aperture es la Identidad Definitiva
-            </h3>
-
-            <div className="space-y-4 text-sm sm:text-base text-text-secondary leading-relaxed">
-              <p>
-                <strong className="text-text-primary">1. Resolución simultánea de N y A:</strong> A diferencia de fórmulas literales donde se dibuja una letra dentro de otra, el Concepto 01 resuelve las dos entidades en una sola estructura: las columnas verticales forman los límites de la <span className="text-text-primary font-semibold">N</span>, mientras que el vano angular central traza la silueta de acceso piramidal de la <span className="text-text-primary font-semibold">A</span> de Alvryx.
-              </p>
-              <p>
-                <strong className="text-text-primary">2. Ausencia de clichés artificiales:</strong> Rechaza hexágonos, órbitas atómicas, círculos concéntricos o gradientes decorativos. Su reconocimiento radica en el corte geométrico de 45° y el espacio negativo, no en efectos cosméticos.
-              </p>
-              <p>
-                <strong className="text-text-primary">3. Rendimiento en miniatura:</strong> Gracias a su variante óptica con canales de 4.5px, el isotipo funciona limpiamente en 16×16px (favicon de navegador) sin cerrarse ni convertirse en una mancha sólida, conservando el pasador de cobre perceptible a cualquier resolución.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* DEMO DE ANIMACIÓN DE ENTRADA (1.4 SEGUNDOS) */}
-        <section className="w-full border-t border-border bg-[#07090D] py-20 sm:py-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-x border-border space-y-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-border">
-              <div className="space-y-3 max-w-2xl">
-                <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-                  SISTEMA CINEMÁTICO DE ENTRADA
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold text-text-primary">
-                  Animación de Ensamblaje (~1.4s)
-                </h2>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  Movimiento no bloqueante: traslación en contrafase de los dos monolitos (0.6s), inserción del pasador keystone con resorte crítico (0.5s) y fijación sin oscilaciones ni neones.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Button
-                  variant="primary"
-                  onClick={handlePlayAnimation}
-                  leftIcon={<Play className="w-4 h-4" />}
-                >
-                  Probar Animación (1.4s)
-                </Button>
-                {isAnimationPlaying && (
-                  <Button
-                    variant="outline"
-                    onClick={handleSkipAnimation}
-                    leftIcon={<RotateCcw className="w-4 h-4" />}
-                  >
-                    Detener / Saltar
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            {/* Escenario de Simulación de Animación */}
-            <div className="p-12 sm:p-20 rounded-2xl bg-[#050608] border border-border flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
-              <div
-                className="absolute inset-0 opacity-10 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(244,242,237,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,242,237,0.1) 1px, transparent 1px)',
-                  backgroundSize: '40px 40px',
-                }}
-              />
-
-              <div key={animKey} className="relative z-10 flex flex-col items-center gap-6">
-                <NexoraSymbolSvg size={110} color="#F4F2ED" animated={isAnimationPlaying} />
-                <div className="flex flex-col items-center">
-                  <NexoraWordmarkSvg height={28} color="#F4F2ED" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-text-secondary mt-2">
-                    ARQUITECTURA DE SOFTWARE · BY ALVRYX
-                  </span>
-                </div>
-              </div>
-
-              <div className="absolute bottom-4 right-6 font-mono text-[11px] text-text-tertiary">
-                Duración: 1.4s · Easing: [0.16, 1, 0.3, 1] · Respeto a prefers-reduced-motion
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* REPOSITORIO DE ASSETS VECTORIALES */}
+        {/* REPOSITORIO DE ASSETS VECTORIALES Y RASTER */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-x border-border space-y-10">
           <div className="space-y-2">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent font-bold">
-              ASSETS LISTOS PARA PRODUCCIÓN
+            <span className="font-mono text-xs uppercase tracking-widest text-blue-500 font-bold">
+              ACTIVOS OFICIALES DISPONIBLES
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">
-              Descargas y Recursos de Marca
+              Descargas Vectoriales y Raster de Alta Fidelidad
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 font-mono text-xs">
             <a
-              href="/brand/concepts/concept-01-architectural-aperture.svg"
-              download="nexora-isotipo-master.svg"
-              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-accent/50 transition-colors flex flex-col justify-between gap-4 group"
+              href="/brand/alvryx-symbol.svg"
+              download="alvryx-symbol.svg"
+              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div>
-                <span className="text-accent font-bold block mb-1">ISOTIPO MASTER (64×64)</span>
+                <span className="text-blue-400 font-bold block mb-1">ISOTIPO SVG</span>
                 <span className="text-text-secondary text-[11px]">
-                  SVG compuesto con fill-rule="evenodd"
+                  Vector canónico con gradiente
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-accent">
+              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-blue-400">
                 <Download className="w-4 h-4" />
                 <span>Descargar SVG</span>
               </div>
             </a>
 
             <a
-              href="/brand/concepts/concept-01-aperture-optical.svg"
-              download="nexora-favicon-16.svg"
-              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-accent/50 transition-colors flex flex-col justify-between gap-4 group"
+              href="/brand/alvryx-logo-horizontal.svg"
+              download="alvryx-logo-horizontal.svg"
+              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div>
-                <span className="text-accent font-bold block mb-1">VARIANTE ÓPTICA (≤22px)</span>
+                <span className="text-blue-400 font-bold block mb-1">LOCKUP HORIZONTAL</span>
                 <span className="text-text-secondary text-[11px]">
-                  Favicon de 16px con vanos de 4.5px
+                  Isotipo + Wordmark para cabeceras
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-accent">
+              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-blue-400">
                 <Download className="w-4 h-4" />
-                <span>Descargar SVG</span>
+                <span>Descargar Lockup</span>
               </div>
             </a>
 
             <a
-              href="/brand/nexora-wordmark.svg"
-              download="nexora-wordmark.svg"
-              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-accent/50 transition-colors flex flex-col justify-between gap-4 group"
+              href="/brand/alvryx-app-icon-512.svg"
+              download="alvryx-app-icon-512.svg"
+              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div>
-                <span className="text-accent font-bold block mb-1">WORDMARK VECTORIAL</span>
+                <span className="text-blue-400 font-bold block mb-1">APP ICON (512×512)</span>
                 <span className="text-text-secondary text-[11px]">
-                  Tipografía Display con tracking calibrado
+                  Emblema circular para PWA / Dock
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-accent">
+              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-blue-400">
                 <Download className="w-4 h-4" />
-                <span>Descargar SVG</span>
+                <span>Descargar 512px</span>
               </div>
             </a>
 
             <a
-              href="/brand/nexora-app-icon-512.svg"
-              download="nexora-app-icon-512.svg"
-              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-accent/50 transition-colors flex flex-col justify-between gap-4 group"
+              href="/brand/alvryx-favicon-32.svg"
+              download="alvryx-favicon-32.svg"
+              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-4 group"
             >
               <div>
-                <span className="text-accent font-bold block mb-1">APP ICON (512×512)</span>
+                <span className="text-blue-400 font-bold block mb-1">FAVICON 32×32 PX</span>
                 <span className="text-text-secondary text-[11px]">
-                  Icono de aplicación PWA / Manifest
+                  Optimizado para pestañas
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-accent">
+              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-blue-400">
                 <Download className="w-4 h-4" />
-                <span>Descargar SVG</span>
+                <span>Descargar 32px</span>
+              </div>
+            </a>
+
+            <a
+              href="/brand/alvryx-logo-original.png"
+              download="alvryx-logo-original.png"
+              className="p-5 rounded-xl bg-surface hover:bg-surface-elevated border border-border hover:border-blue-500/50 transition-colors flex flex-col justify-between gap-4 group"
+            >
+              <div>
+                <span className="text-blue-400 font-bold block mb-1">PNG TRANSPARENTE</span>
+                <span className="text-text-secondary text-[11px]">
+                  Recorte canónico de alta fidelidad
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-text-primary font-semibold group-hover:text-blue-400">
+                <Download className="w-4 h-4" />
+                <span>Descargar PNG</span>
               </div>
             </a>
           </div>

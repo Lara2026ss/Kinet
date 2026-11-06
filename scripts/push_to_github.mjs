@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
-import { resolve } from "node:path";
 
 const sessionPath = "C:\\Users\\mauri\\OneDrive\\Documentos\\Sistemas\\MCP\\Zalvryx Host\\data\\github_session.json";
 const raw = readFileSync(sessionPath, "utf8");

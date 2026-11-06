@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { useAuth } from '@/components/auth/AuthContext';
-import { NexoraLogo } from '@/components/brand/NexoraLogo';
+import { AlvryxLogo } from '@/components/brand/AlvryxLogo';
 import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
 
 export default function RegisterPage() {
@@ -70,17 +70,7 @@ export default function RegisterPage() {
         />
 
         <div className="relative z-10 flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <NexoraLogo size={32} showWordmark={false} />
-            <div className="flex flex-col">
-              <span className="font-display text-sm font-bold tracking-widest text-text-primary group-hover:text-accent transition-colors">
-                NEXORA
-              </span>
-              <span className="text-[10px] tracking-wider text-text-tertiary uppercase">
-                Alvryx Systems
-              </span>
-            </div>
-          </Link>
+          <AlvryxLogo size={32} showSubtitle />
           <span className="px-2.5 py-1 rounded border border-border text-[11px] font-mono text-emerald-400 bg-surface-base/80">
             REGISTRO ABIERTO
           </span>
@@ -130,8 +120,8 @@ export default function RegisterPage() {
       <div className="lg:col-span-5 flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-surface-base">
         <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-border">
           <Link href="/" className="flex items-center gap-2">
-            <NexoraLogo size={28} showWordmark={false} />
-            <span className="font-display font-bold text-sm tracking-wider">NEXORA</span>
+            <AlvryxLogo size={28} showWordmark={false} />
+            <span className="font-display font-bold text-sm tracking-wider">ALVRYX</span>
           </Link>
           <span className="text-xs font-mono text-accent">NUEVA CUENTA</span>
         </div>

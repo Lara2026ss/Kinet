@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes alvryx-mark-enter {
+  from { opacity: 0; transform: translateY(5px) scale(0.96); filter: drop-shadow(0 0 0 rgba(37, 99, 235, 0)); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.2)); }
+}
+
+.alvryx-mark-entrance {
+  animation: alvryx-mark-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: filter 240ms ease;
+}
+
+.group:hover .alvryx-mark-entrance {
+  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.38));
+}
+
 @property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -15,47 +29,47 @@
 }
 
 :root {
-  /* Cuatro Roles Cromáticos Principales */
-  --obsidian: #08090B;
-  --ivory: #F4F1EA;
-  --stone-base: #EAE5DB;
-  --stone-dark: #D5CFC3;
-  --copper: #C86D51;
-  --copper-hover: #E07D5F;
-  --copper-dark: #9B4E36;
+  /* Sistema Cromático Oficial ALVRYX — Azul Eléctrico & Midnight Navy */
+  --obsidian: #050811;
+  --ivory: #F8FAFC;
+  --stone-base: #E2E8F0;
+  --stone-dark: #CBD5E1;
+  --brand-blue: #0066FF;
+  --brand-blue-hover: #2563EB;
+  --brand-blue-dark: #0B3075;
 
-  /* Deep Obsidian & Multi-Surface Substrates */
-  --background: #08090B;
-  --surface: #0B0D12;
-  --surface-elevated: #11151E;
-  --surface-secondary: #161B26;
+  /* Deep Midnight Navy & Multi-Surface Substrates */
+  --background: #050811;
+  --surface: #090E1A;
+  --surface-elevated: #0E172A;
+  --surface-secondary: #131F37;
 
   /* Editorial Light Substrates (Ivory, Warm Stone & Alabaster) */
-  --surface-ivory: #F4F1EA;
-  --surface-stone: #EAE5DB;
-  --surface-alabaster: #FAF8F4;
-  --border-stone: #D5CFC3;
-  --ink-primary: #090B0F;
-  --ink-secondary: #3B404C;
-  --ink-tertiary: #686F7D;
+  --surface-ivory: #F8FAFC;
+  --surface-stone: #F1F5F9;
+  --surface-alabaster: #FFFFFF;
+  --border-stone: #E2E8F0;
+  --ink-primary: #050811;
+  --ink-secondary: #334155;
+  --ink-tertiary: #64748B;
 
   /* Structural Rules & Tension Lines */
-  --border: #1D222D;
-  --border-subtle: #131720;
-  --border-bright: #2E3646;
+  --border: #1E293B;
+  --border-subtle: #0F172A;
+  --border-bright: #334155;
 
   /* Typography Hierarchy */
-  --text-primary: #F4F2ED;
-  --text-secondary: #9BA2B0;
-  --text-tertiary: #666E7E;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
 
-  /* Functional Color System */
-  --accent: #C86D51;
-  --accent-hover: #E07D5F;
-  --accent-dark: #9B4E36;
-  --domain-zenith: #E58E3C;
+  /* Functional Color System ALVRYX (Azul Eléctrico & Azul Marino) */
+  --accent: #0066FF;
+  --accent-hover: #2563EB;
+  --accent-dark: #0B3075;
+  --domain-zenith: #38BDF8;
   --domain-works: #10B981;
-  --domain-coldgas: #38BDF8;
+  --domain-coldgas: #00A3FF;
 
   /* Semantic Status */
   --status-verified: #10B981;
@@ -100,7 +114,7 @@
   --oklch-surface-l1: oklch(15.4% 0.014 264);
   --oklch-surface-l2: oklch(19.2% 0.018 262);
   --oklch-surface-ivory: oklch(95.8% 0.009 85);
-  --oklch-accent-copper: oklch(63.4% 0.145 38);
+  --oklch-accent-blue: oklch(62.3% 0.214 259.8);
   --oklch-accent-teal: oklch(54.2% 0.088 192);
   --radius-outer: 16px;
   --radius-inner: 10px;
@@ -182,8 +196,8 @@ body {
 .bg-architectural-subgrid {
   background-size: 120px 120px;
   background-image:
-    linear-gradient(to right, rgba(200, 109, 81, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 109, 81, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
 }
 
 /* Specular Top-Edge Depth Surface */
@@ -210,7 +224,7 @@ body {
   background: radial-gradient(
     460px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
     var(--spotlight-color, rgba(244, 242, 237, 0.065)),
-    rgba(200, 109, 81, 0.03) 42%,
+    rgba(37, 99, 235, 0.03) 42%,
     transparent 78%
   );
   opacity: var(--spotlight-active, 0);
@@ -222,7 +236,7 @@ body {
 .spotlight-surface-light::before {
   background: radial-gradient(
     460px circle at var(--spotlight-x, -999px) var(--spotlight-y, -999px),
-    rgba(200, 109, 81, 0.09),
+    rgba(37, 99, 235, 0.09),
     rgba(9, 11, 15, 0.03) 45%,
     transparent 78%
   );
@@ -254,15 +268,16 @@ body {
 
 /* Touch & Coarse Pointer Safeguard for Custom Cursor */
 @media (pointer: coarse), (hover: none) {
+  .alvryx-custom-cursor,
   .nexora-custom-cursor {
     display: none !important;
   }
 }
 
-/* NEXORA v3.4 Architectural Kinetic Precision Utilities */
+/* ALVRYX v4.0 Architectural Kinetic Precision Utilities */
 .bg-tactile-substrate {
   background-image: 
-    radial-gradient(circle at 50% 0%, rgba(200, 109, 81, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
     radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
   background-size: 100% 100%, 28px 28px;
 }
@@ -280,7 +295,7 @@ body {
 }
 
 .keystone-glow {
-  box-shadow: 0 0 25px -4px rgba(224, 86, 43, 0.35);
+  box-shadow: 0 0 25px -4px rgba(37, 99, 235, 0.35);
 }
 
 .transition-calm {
@@ -324,6 +339,10 @@ body {
 
 /* Unconditional Reduced Motion Compliance */
 @media (prefers-reduced-motion: reduce) {
+  .alvryx-mark-entrance {
+    animation: none;
+  }
+
   *,
   ::before,
   ::after {

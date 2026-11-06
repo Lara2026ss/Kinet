@@ -55,8 +55,8 @@ export default function ContactPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-border">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-accent/30 bg-accent/10 font-mono text-xs uppercase text-accent mb-3">
-              <EcosystemIcon name="enterprise" size={14} accentColor="#E07A5F" />
-              <span>ALVRYX SYSTEMS // CANAL DIRECTO DE INGENIERÍA</span>
+              <EcosystemIcon name="enterprise" size={14} accentColor="#2563EB" />
+              <span>ALVRYX · CANAL DIRECTO DE INGENIERÍA Y CONTACTO</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
               Contacto de Ingeniería &amp; Alianzas

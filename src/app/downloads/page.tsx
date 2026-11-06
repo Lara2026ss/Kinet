@@ -113,13 +113,13 @@ export default function DownloadsPage() {
           <div className="max-w-3xl space-y-4 pb-10 border-b border-border">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-text-secondary">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>03 // CENTRO DE DISTRIBUCIÓN Y VERIFICACIÓN</span>
+              <span>DOWNLOADS · CENTRO DE DISTRIBUCIÓN Y VERIFICACIÓN</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
               Descargas con Integridad Criptográfica Certificada
             </h1>
             <p className="text-base text-text-secondary leading-relaxed">
-              Todos los paquetes distribuidos en <strong className="text-text-primary">NEXORA</strong> se sirven con sumas de verificación FIPS 180-4 (SHA-256) e inspección de cabeceras binarias PE/ZIP.
+              Centro oficial de distribución y verificación de binarios de <strong className="text-text-primary">ALVRYX</strong>. Cada paquete publica su versión, arquitectura, requisitos, fecha, notas de versión y suma SHA-256 oficial.
             </p>
           </div>
 
@@ -169,19 +169,28 @@ export default function DownloadsPage() {
                       {item.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-text-tertiary pt-1">
-                      <span>
-                        ARQUITECTURA:{' '}
-                        <strong className="text-text-primary">{item.architecture}</strong>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-text-tertiary pt-1">
+                      <div className="p-3 rounded-lg bg-background/70 border border-border">
+                        <span className="block text-[10px] uppercase text-text-tertiary">PLATAFORMA &amp; ARQUITECTURA</span>
+                        <strong className="text-text-primary mt-0.5 block">{item.architecture}</strong>
+                      </div>
+                      <div className="p-3 rounded-lg bg-background/70 border border-border">
+                        <span className="block text-[10px] uppercase text-text-tertiary">TAMAÑO &amp; FECHA DE PUBLICACIÓN</span>
+                        <strong className="text-text-primary mt-0.5 block">
+                          {item.sizeFormatted} · {item.releaseDate}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-background/70 border border-border space-y-1.5">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-text-tertiary block">
+                        REQUISITOS &amp; NOTAS DE VERSIÓN (v{item.version})
                       </span>
-                      <span>·</span>
-                      <span>
-                        TAMAÑO: <strong className="text-text-primary">{item.sizeFormatted}</strong>
-                      </span>
-                      <span>·</span>
-                      <span>
-                        FECHA: <strong className="text-text-primary">{item.releaseDate}</strong>
-                      </span>
+                      <ul className="space-y-1 text-xs text-text-secondary">
+                        {item.requirements.slice(0, 2).map((req, idx) => (
+                          <li key={idx}>· {req}</li>
+                        ))}
+                      </ul>
                     </div>
 
                     {item.sha256 && (
@@ -298,7 +307,7 @@ export default function DownloadsPage() {
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-ink-primary text-surface-ivory font-mono text-xs uppercase tracking-[0.15em]">
                   <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>ESTACIÓN DE AUDITORÍA LOCAL // WEB CRYPTO API (FIPS 180-4)</span>
+                  <span>ESTACIÓN DE AUDITORÍA LOCAL · WEB CRYPTO API (FIPS 180-4)</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink-primary tracking-tight">
                   Verificador Criptográfico SHA-256 en Navegador

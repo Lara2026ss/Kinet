@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/Button';
-import { NexoraSymbolSvg } from '@/components/brand/NexoraLogo';
+import { AlvryxSymbolSvg } from '@/components/brand/AlvryxLogo';
 import {
   ArrowLeft,
   Download,
@@ -30,7 +30,7 @@ export default function NotFound() {
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-text-primary leading-[1.04]">
-              Coordenada no registrada en el monolito NEXORA.
+              Coordenada no registrada en la plataforma ALVRYX.
             </h1>
 
             <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl">
@@ -120,7 +120,7 @@ export default function NotFound() {
                 </text>
               </svg>
               <div className="absolute pointer-events-none">
-                <NexoraSymbolSvg size={48} color="#F4F2ED" />
+                <AlvryxSymbolSvg size={54} />
               </div>
             </div>
 

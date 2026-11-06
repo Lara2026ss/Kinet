@@ -24,7 +24,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { KineticHeading } from '@/components/interaction/KineticText';
 
-const INTRO_STORAGE_KEY = 'nexora_intro_choreography_done_v30';
+const INTRO_STORAGE_KEY = 'alvryx_hero_choreography_done_v40';
 
 interface HeroEcosystemNode {
   id: 'zenithpulse' | 'alvryx-works' | 'cold-gas-lab' | 'sha256-vault';
@@ -201,31 +201,31 @@ export function HeroEditorial() {
         {/* Main Hero Split Composition (7 Cols Editorial Monument / 5 Cols Interactive Node Topology) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-border">
           {/* LEFT COLUMN (7 Cols): Editorial Monument, Headline & Actions */}
-          <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border bg-architectural-grid">
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 xl:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border bg-architectural-grid">
             <div className="space-y-8">
-              {/* Stage 1: Distintivo de ingeniería editorial */}
+              {/* Stage 1: Distintivo de identidad y jerarquía corporativa */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, delay: introDelay, ease: [0.16, 1, 0.3, 1] }}
                 className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-elevated/90 border border-white/10 text-xs font-mono shadow-sm"
               >
-                <span className="w-2 h-2 rounded-full bg-[#CB6D51]" />
-                <span className="text-text-primary font-semibold">NEXORA</span>
-                <span className="text-text-tertiary">/</span>
+                <span className="w-2 h-2 rounded-full bg-blue-500" />
+                <span className="text-text-primary font-semibold">ALVRYX</span>
+                <span className="text-text-tertiary">·</span>
                 <span className="text-text-secondary text-[11px] uppercase tracking-wider">
-                  Arquitectura Soberana por Alvryx
+                  Sovereign Systems &amp; Engineering
                 </span>
               </motion.div>
 
-              {/* Stage 2: Monumental Editorial Headline (7 words max 8 words) */}
+              {/* Stage 2: Monumental Editorial Headline */}
               <div className="space-y-5">
                 <KineticHeading
                   as="h1"
                   delay={introDelay + 0.12}
-                  accentWords={['física', 'verificable.']}
-                  text="Software nativo, física computacional y arquitectura verificable."
-                  className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-text-primary tracking-[-0.035em] leading-[1.05]"
+                  accentWords={['soberanos', 'avanzada.']}
+                  text="Sistemas soberanos e ingeniería de computación avanzada."
+                  className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold text-text-primary tracking-[-0.035em] leading-[1.06]"
                 />
 
                 <motion.p
@@ -234,8 +234,7 @@ export function HeroEditorial() {
                   transition={{ duration: 0.45, delay: introDelay + 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl"
                 >
-                  <strong className="text-text-primary font-semibold">NEXORA</strong> reúne las aplicaciones desarrolladas por{' '}
-                  <strong className="text-text-primary font-semibold">Alvryx</strong>: análisis acústico en Windows, simulación orbital y distribución protegida con sumas criptográficas.
+                  <strong className="text-text-primary font-semibold">ALVRYX</strong> desarrolla software nativo de alto rendimiento, simuladores físicos en tiempo real, suites de infraestructura MCP y distribución verificable con criptografía SHA-256.
                 </motion.p>
               </div>
             </div>
@@ -331,7 +330,7 @@ export function HeroEditorial() {
             ref={fieldRef}
             onPointerMove={handleFieldPointerMove}
             onPointerLeave={handleFieldPointerLeave}
-            className="lg:col-span-5 spotlight-surface flex flex-col justify-between bg-[#080A0F] p-6 sm:p-8 relative"
+            className="lg:col-span-5 spotlight-surface flex flex-col justify-between bg-[#080A0F] p-4 sm:p-6 lg:p-5 xl:p-8 relative overflow-hidden"
           >
             {/* Header */}
             <div className="relative z-10 flex items-center justify-between border-b border-border pb-3">
@@ -355,7 +354,7 @@ export function HeroEditorial() {
                 viewBox="0 0 490 354"
                 className="w-full h-auto max-h-[310px] select-none overflow-visible"
                 role="img"
-                aria-label="Grafo interactivo de nodos del ecosistema NEXORA"
+                aria-label="Grafo interactivo de nodos de la plataforma ALVRYX"
               >
                 {/* Outer Architectural Coordinate Frame */}
                 <motion.g style={{ x: outerGridX, y: outerGridY }}>
@@ -487,30 +486,35 @@ export function HeroEditorial() {
                   })}
                 </motion.g>
 
-                {/* Central Counter-Moving NEXORA Monolith Kernel */}
+                {/* Central Counter-Moving ALVRYX Sovereign Kernel */}
                 <motion.g style={{ x: coreHubX, y: coreHubY }}>
                   <circle
                     cx="245"
                     cy="177"
-                    r="42"
-                    fill="#0D1118"
-                    stroke={activeNode.color}
+                    r="44"
+                    fill="#050C1A"
+                    stroke="#2563EB"
                     strokeWidth="2"
                   />
-                  <g transform="translate(225, 157) scale(0.625)">
-                    <path
-                      fill="#F4F2ED"
-                      d="M 7 55 L 7 15.5 L 15.5 7 L 44.5 7 L 39 16.5 L 18.5 16.5 L 18.5 49.5 L 7 55 Z"
-                    />
-                    <path
-                      fill="#F4F2ED"
-                      d="M 57 9 L 57 48.5 L 48.5 57 L 19.5 57 L 25 47.5 L 45.5 47.5 L 45.5 14.5 L 57 9 Z"
-                    />
-                    <polygon
-                      fill={activeNode.color}
-                      points="24.5,22.5 36.2,19.5 39.5,41.5 27.8,44.5"
-                    />
-                  </g>
+                  <circle
+                    cx="245"
+                    cy="177"
+                    r="48"
+                    fill="none"
+                    stroke="#1D4ED8"
+                    strokeWidth="1"
+                    strokeDasharray="4 4"
+                    opacity="0.6"
+                  />
+                  {/* Isotipo canónico ALVRYX */}
+                  <image
+                    href="/brand/alvryx-isotype-original.png"
+                    x="215"
+                    y="157"
+                    width="60"
+                    height="40"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 </motion.g>
               </svg>
             </div>
@@ -526,7 +530,7 @@ export function HeroEditorial() {
                       key={n.id}
                       type="button"
                       onClick={() => setActiveNodeId(n.id)}
-                      className={`relative py-1.5 px-2 rounded font-mono text-[10px] truncate transition-colors z-10 ${
+                      className={`relative py-2 px-2 rounded font-mono text-[10px] sm:text-xs truncate transition-colors z-10 min-h-[42px] sm:min-h-[44px] flex items-center justify-center ${
                         active
                           ? 'text-[#050608] font-bold'
                           : 'text-text-secondary hover:text-text-primary'

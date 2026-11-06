@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="16" height="16" fill="none">
-  <title>NEXORA Favicon 16px Optical</title>
-  <path fill="#F4F2ED" fill-rule="evenodd" clip-rule="evenodd" d="M 5 59 L 5 14 L 16 5 L 43 5 L 36 18 L 19 18 L 19 49 L 5 59 Z M 59 5 L 59 50 L 48 59 L 21 59 L 28 46 L 45 46 L 45 15 L 59 5 Z" />
-  <polygon fill="#CB6D51" points="23,21 37,18 41,43 27,46" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="16" height="16" fill="none">
+  
+  <!-- N Pilares Micro -->
+  <path fill="#F4F1EA" d="M 18 14 L 32 14 L 32 86 L 18 86 L 14 82 L 14 18 Z M 68 14 L 82 14 L 86 18 L 86 82 L 82 86 L 68 86 Z" />
+  <polygon points="14,18 18,14 18,86 14,82" fill="#C9C4B7" />
+  <polygon points="82,14 86,18 86,82 82,86" fill="#C9C4B7" />
+  <!-- N Diagonales Micro -->
+  <polygon points="32,14 46,14 36,44 32,38" fill="#F4F1EA" />
+  <polygon points="52,62 64,74 68,86 54,86" fill="#F4F1EA" />
+  <!-- A Prisma 3D Micro -->
+  <polygon points="50,26 31,59 36,59 51,33" fill="#E0836C" />
+  <polygon points="51,33 36,59 41,53 50,40" fill="#C86B52" />
+  <polygon points="36,59 64,59 59,53 41,53" fill="#C86B52" />
+  <polygon points="31,59 36,59 64,59 69,59 65,62 35,62" fill="#772F1F" />
+  <polygon points="50,26 51,33 64,59 69,59" fill="#9B4632" />
+  <polygon points="51,33 50,40 59,53 64,59" fill="#772F1F" />
 </svg>

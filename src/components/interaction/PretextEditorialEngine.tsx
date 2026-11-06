@@ -18,7 +18,7 @@ interface ComputedLine {
 }
 
 const EDITORIAL_PASSAGE =
-  'NEXORA concibe cada interfaz como un sistema físico determinista. En lugar de forzar reflujos síncronos del DOM (getBoundingClientRect / offsetHeight) durante animaciones a 120Hz, este laboratorio aplica el paradigma de dos fases inspirado en Pretext de Cheng Lou: primero mide los glifos una sola vez mediante Canvas 2D y luego calcula en memoria los saltos de línea alrededor del núcleo móvil en fracciones de milisegundo.';
+  'ALVRYX concibe cada interfaz como un sistema físico determinista. En lugar de forzar reflujos síncronos del DOM (getBoundingClientRect / offsetHeight) durante animaciones a 120Hz, este laboratorio aplica el paradigma de dos fases inspirado en Pretext de Cheng Lou: primero mide los glifos una sola vez mediante Canvas 2D y luego calcula en memoria los saltos de línea alrededor del núcleo móvil en fracciones de milisegundo.';
 
 /**
  * Pure userland text measurement & dynamic obstacle line-breaking engine
@@ -182,7 +182,7 @@ export function PretextEditorialEngine() {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-[#9B4E36]" />
           <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-primary font-bold">
-            PRETEXT USERLAND TYPOGRAPHY ENGINE // ZERO-DOM-REFLOW REFLOW LAB
+            PRETEXT USERLAND TYPOGRAPHY ENGINE · ZERO-DOM-REFLOW LAB
           </span>
         </div>
 

@@ -1,24 +1,24 @@
 {
-  "name": "NEXORA — Your Digital Ecosystem by Alvryx",
-  "short_name": "NEXORA",
-  "description": "Ecosistema digital de ingeniería por Alvryx: software nativo, simulaciones físicas, microservicios y descargas verificadas mediante SHA-256.",
+  "name": "ALVRYX — Sovereign Systems & Advanced Engineering",
+  "short_name": "ALVRYX",
+  "description": "Plataforma tecnológica corporativa de ALVRYX: software nativo, servicios MCP, simulación física y distribución verificada mediante SHA-256.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08090B",
-  "theme_color": "#C86D51",
+  "background_color": "#050811",
+  "theme_color": "#0066FF",
   "icons": [
     {
-      "src": "/brand/nexora-favicon-16.svg",
+      "src": "/brand/alvryx-favicon-16.svg",
       "sizes": "16x16",
       "type": "image/svg+xml"
     },
     {
-      "src": "/brand/nexora-favicon-32.svg",
+      "src": "/brand/alvryx-favicon-32.svg",
       "sizes": "32x32",
       "type": "image/svg+xml"
     },
     {
-      "src": "/brand/nexora-app-icon-512.svg",
+      "src": "/brand/alvryx-app-icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

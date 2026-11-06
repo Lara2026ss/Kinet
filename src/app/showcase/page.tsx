@@ -30,7 +30,7 @@ export default function ShowcasePage() {
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded border border-accent/30 bg-accent/10 font-mono text-xs uppercase tracking-wider text-accent mb-3">
               <EcosystemIcon name="labs" size={14} accentColor="#E07A5F" />
-              <span>NEXORA SHOWCASE // EXPERIMENTOS INTERACTIVOS v3.4</span>
+              <span>ALVRYX SHOWCASE // EXPERIMENTOS INTERACTIVOS v4.0</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-text-primary leading-tight">

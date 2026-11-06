@@ -54,7 +54,7 @@ const INITIAL_USERS: UserAccount[] = [
     name: 'Alvryx Systems Architect',
     role: 'admin',
     passwordSalt: ADMIN_SALT,
-    passwordHash: hashPassword('NexoraArchitect2026!', ADMIN_SALT),
+    passwordHash: hashPassword('AlvryxArchitect2026!', ADMIN_SALT),
     avatarSeed: 'AlvryxAdmin',
     createdAt: '2026-10-01T00:00:00.000Z',
     isEmailVerified: true,
@@ -66,8 +66,8 @@ const INITIAL_USERS: UserAccount[] = [
     apiKeys: [
       {
         id: 'key_master_01',
-        keyPrefix: 'nx_live_9a8b',
-        keyHash: crypto.createHash('sha256').update('nx_live_9a8b_master_alvryx_2026').digest('hex'),
+        keyPrefix: 'alv_live_9a8b',
+        keyHash: crypto.createHash('sha256').update('alv_live_9a8b_master_alvryx_2026').digest('hex'),
         name: 'Producción Cluster Render',
         createdAt: '2026-10-15T12:00:00.000Z',
       },
@@ -75,7 +75,7 @@ const INITIAL_USERS: UserAccount[] = [
   },
   {
     id: 'usr_dev_tester',
-    email: 'developer@nexora.io',
+    email: 'developer@alvryx.dev',
     name: 'Engineered Developer',
     role: 'developer',
     passwordSalt: ADMIN_SALT,
@@ -98,7 +98,7 @@ const SESSIONS_MAP = new Map<string, UserSession>();
 const FAILED_ATTEMPTS = new Map<string, { count: number; lockedUntil: number }>();
 const PASSWORD_RESETS = new Map<string, { token: string; expiresAt: number }>();
 
-export const COOKIE_NAME = 'nexora_session';
+export const COOKIE_NAME = 'alvryx_session';
 
 // -----------------------------------------------------------------------------
 // CONTROLADORES DE AUTENTICACIÓN Y SEGURIDAD
@@ -215,7 +215,7 @@ export async function registerUser(
   const newUser: UserAccount = {
     id: userId,
     email: cleanEmail,
-    name: name.trim() || 'Desarrollador NEXORA',
+    name: name.trim() || 'Desarrollador ALVRYX',
     role: 'developer',
     passwordSalt: salt,
     passwordHash,

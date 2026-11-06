@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { useAuth } from '@/components/auth/AuthContext';
-import { NexoraLogo } from '@/components/brand/NexoraLogo';
+import { AlvryxLogo } from '@/components/brand/AlvryxLogo';
 import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
 import { PRODUCTS_CATALOG } from '@/data/ecosystemData';
 
@@ -38,13 +38,13 @@ export default function DashboardPage() {
     return (
       <main id="main-content" className="min-h-screen flex items-center justify-center bg-background p-6">
         <div className="max-w-md w-full p-8 rounded-2xl border border-border bg-surface-base text-center">
-          <NexoraLogo size={40} className="mx-auto mb-4" />
+          <AlvryxLogo size={40} className="mx-auto mb-4" />
           <h1 className="font-display text-xl font-bold text-text-primary">
             Acceso Requiere Autenticación
           </h1>
           <p className="mt-2 text-xs text-text-secondary leading-relaxed">
             Para acceder al panel de control, descargar paquetes de software firmados y gestionar tus claves de API,
-            debes iniciar sesión en NEXORA.
+            debes iniciar sesión en ALVRYX.
           </p>
           <div className="mt-6 flex flex-col gap-2.5">
             <Link
@@ -130,10 +130,10 @@ export default function DashboardPage() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <NexoraLogo size={26} showWordmark={false} />
+              <AlvryxLogo size={26} showWordmark={false} />
               <div className="flex flex-col">
                 <span className="font-display font-bold text-sm tracking-wider text-text-primary group-hover:text-accent transition-colors">
-                  NEXORA
+                  ALVRYX
                 </span>
                 <span className="text-[9px] font-mono tracking-widest text-text-tertiary uppercase">
                   Workspace Hub
@@ -287,7 +287,7 @@ export default function DashboardPage() {
                 Hola, {user.name}
               </h1>
               <p className="mt-1 text-xs text-text-secondary max-w-xl">
-                Bienvenido al centro operativo de NEXORA v3.4. Aquí puedes inspeccionar tus artefactos de software,
+                Bienvenido al centro operativo de ALVRYX. Aquí puedes inspeccionar tus artefactos de software,
                 verificar integridad criptográfica y administrar claves de API persistentes.
               </p>
             </div>
