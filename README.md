@@ -1,8 +1,10 @@
-# ALVRYX
+# Kinet
 
-Sitio web de ALVRYX construido con Next.js App Router. El repositorio incluye páginas públicas, un catálogo de productos y proyectos, documentación, una demostración tipográfica y el archivo ZIP de Cold-Gas Lab.
+Diario de entrenamiento, calculadora interactiva de discos por lado, mapa de progreso, explorador de gimnasios con Google Maps y grupos reales con publicación de marcas, encuestas y fotos.
 
-## Desarrollo
+Repositorio oficial: `https://github.com/Lara2026ss/Kinet`
+
+## Desarrollo local
 
 Requisitos: Node.js `>=24 <25` y npm.
 
@@ -18,30 +20,16 @@ npm run lint
 npm run typecheck
 npm run build
 npm run start
-npm run test:pipeline
 ```
 
-## Estructura
+## Variables de entorno (`.env.local` / Render)
 
-- `src/app/`: rutas públicas, APIs y páginas de cuenta.
-- `src/components/`: navegación, marca, interfaces y experiencias interactivas.
-- `src/data/ecosystemData.ts`: contenido del catálogo y artículos.
-- `public/brand/`: recursos de marca aprobados.
-- `public/downloads/cold-gas-lab.zip`: único archivo de producto localizado en este repositorio.
-- `docs/`: notas de proyecto y revisión legal pendiente.
-- `research/`: fuentes y resultados de investigación; los hallazgos no verificados están identificados como tales.
+Consulta `.env.example` para ver las variables soportadas:
 
-## Servicios y límites conocidos
+- `NEXT_PUBLIC_APP_URL`: URL pública (en Render se detecta automáticamente vía `RENDER_EXTERNAL_URL` o headers `x-forwarded-*`).
+- `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`: credenciales OAuth 2.0 de Google Cloud Console (`https://<tu-app>.onrender.com/api/auth/google/callback`).
+- `KINET_DATA_DIR`: ruta opcional para persistencia en servidor (por defecto `./data`, o `/var/data` si conectas un Persistent Disk en Render).
 
-- El sitio usa fuentes Next.js locales con `next/font/google` durante el build.
-- El ZIP de Cold-Gas Lab se sirve desde `/api/download/cold-gas-lab`. Su SHA-256 debe calcularse de nuevo si cambia el archivo.
-- La autenticación actual usa mapas en memoria en el servidor. Las cuentas, sesiones y tokens de recuperación no son persistentes; el sitio no está integrado con Firebase Authentication.
-- El endpoint de soporte valida el formulario y devuelve un folio temporal, pero no almacena ni envía el reporte.
-- ALVRYX MCP Suite aparece en el catálogo y la documentación, pero su código de servidor y su paquete no están incluidos aquí. Sus capacidades publicadas requieren verificación.
-- Las páginas de privacidad y términos son borradores informativos. Requieren datos del operador y revisión legal antes de considerarse documentos finales.
+## Despliegue automático en Render
 
-## Configuración
-
-La configuración de despliegue se encuentra en `render.yaml` y `next.config.ts`. Las variables de autenticación administrativa se leen en el servidor desde `ALVRYX_ADMIN_EMAIL` y `ALVRYX_ADMIN_PASSWORD`. No guardes credenciales en el repositorio.
-
-Consulta `docs/project/ALVRYX_REBUILD_STATE.md` para el estado auditado, y `docs/legal/LEGAL_REVIEW_REQUIRED.md` para los pendientes legales y de privacidad.
+El repositorio incluye `render.yaml` listo para Blueprint / Web Service en Render (`autoDeploy: true`, `healthCheckPath: /api/health`). Al conectar `https://github.com/Lara2026ss/Kinet` en Render, cada `git push` a `main` actualiza la app automáticamente.

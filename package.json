@@ -1,7 +1,11 @@
 {
-  "name": "alvryx-platform",
+  "name": "kinet",
   "version": "4.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lara2026ss/Kinet.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "next dev",
