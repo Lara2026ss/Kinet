@@ -34,11 +34,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Kinet — Diario de entrenamiento',
-    template: '%s · Kinet',
+    default: 'Kinetic — Entrenamiento, Progreso y Comunidad',
+    template: '%s · Kinetic',
   },
   description:
-    'Kinet by ALVRYX: diario minimalista de entrenamiento en gimnasio. Registra series, peso, repeticiones y descansos 100% en tu navegador, sin cuentas ni suscripciones.',
+    'Kinetic by ALVRYX: entrenamiento en gimnasio, discos calibrados por lado, mapa de progreso, gimnasios cercanos y grupos reales con videollamada.',
   manifest: '/manifest.json',
   icons: {
     icon: [

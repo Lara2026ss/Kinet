@@ -94,15 +94,21 @@ export default function KinetWelcomePage() {
         </AnimatePresence>
 
         {/* Minimal Floating Header */}
-        <header className="w-full max-w-[1120px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between">
+        <header className="w-full max-w-[1140px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-4">
           <KinetLogo size={30} showWordmark accentColor="#FF4D1C" />
 
-          <nav className="flex items-center gap-5 sm:gap-7 text-xs sm:text-[13px] font-medium text-[#52525B]">
-            <Link href="/#sesion" className="hidden sm:inline hover:text-[#18181B] transition-colors">
-              Sesión
+          <nav className="flex items-center gap-4 sm:gap-6 text-xs sm:text-[13px] font-medium text-[#52525B]">
+            <Link href="/features" className="hidden md:inline hover:text-[#18181B] transition-colors">
+              Funciones
             </Link>
-            <Link href="/" className="hidden sm:inline hover:text-[#18181B] transition-colors">
-              Progreso
+            <Link href="/gyms" className="hidden md:inline hover:text-[#18181B] transition-colors">
+              Gimnasios
+            </Link>
+            <Link href="/community" className="hidden md:inline hover:text-[#18181B] transition-colors">
+              Comunidad
+            </Link>
+            <Link href="/download" className="hidden sm:inline hover:text-[#18181B] transition-colors">
+              Celular y PC
             </Link>
             <Link
               href="/"
@@ -121,7 +127,7 @@ export default function KinetWelcomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#EAECEF] bg-[#FAFAFB] text-[11px] font-mono text-[#52525B]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D1C]" />
-                <span>KINET · DIARIO LOCAL DE ENTRENAMIENTO</span>
+                <span>KINETIC · ENTRENAMIENTO, PROGRESO Y COMUNIDAD</span>
               </div>
 
               <div className="space-y-1 overflow-hidden">
@@ -333,8 +339,14 @@ export default function KinetWelcomePage() {
           </div>
         </main>
 
-        <footer className="w-full max-w-[1120px] mx-auto px-5 sm:px-8 py-5 flex items-center justify-between text-[11px] font-mono text-[#9CA3AF]">
-          <span>Kinet · Local-first</span>
+        <footer className="w-full max-w-[1140px] mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[#9CA3AF]">
+          <div className="flex items-center gap-4">
+            <span>Kinetic</span>
+            <Link href="/features" className="hover:text-[#18181B]">Funciones</Link>
+            <Link href="/gyms" className="hover:text-[#18181B]">Gimnasios</Link>
+            <Link href="/community" className="hover:text-[#18181B]">Comunidad</Link>
+            <Link href="/download" className="hover:text-[#18181B]">Celular y PC</Link>
+          </div>
           <span>by ALVRYX</span>
         </footer>
       </div>

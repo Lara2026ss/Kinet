@@ -40,7 +40,7 @@ export function KinetLogo({
 
       {showWordmark && (
         <span className="font-display text-[18px] font-semibold tracking-[-0.04em] text-[#18181B]">
-          Kinet
+          Kinetic
         </span>
       )}
     </span>

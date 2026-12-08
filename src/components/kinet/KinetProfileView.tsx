@@ -345,13 +345,21 @@ export function KinetProfileView({
             </div>
 
             {profile.provider === 'google' ? (
-              <button
-                type="button"
-                onClick={handleDisconnectGoogle}
-                className="px-3 py-1.5 rounded-full border border-[#EAECEF] bg-[#FAFAFB] text-[11.5px] font-medium text-[#52525B] hover:text-[#18181B] cursor-pointer"
-              >
-                Desconectar
-              </button>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href="/api/auth/google"
+                  className="px-3 py-1.5 rounded-full border border-[#EAECEF] bg-[#FAFAFB] text-[11.5px] font-medium text-[#18181B] hover:bg-white transition-colors"
+                >
+                  Cambiar cuenta
+                </a>
+                <button
+                  type="button"
+                  onClick={handleDisconnectGoogle}
+                  className="px-3 py-1.5 rounded-full border border-[#EAECEF] bg-[#FAFAFB] text-[11.5px] font-medium text-[#52525B] hover:text-[#18181B] cursor-pointer"
+                >
+                  Desconectar
+                </button>
+              </div>
             ) : googleStatus?.configured ? (
               <a
                 href="/api/auth/google"
