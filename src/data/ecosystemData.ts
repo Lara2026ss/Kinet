@@ -86,11 +86,11 @@ export const PRODUCTS_CATALOG: ProductDetail[] = [
     category: 'Desktop',
     status: 'Unverified',
     version: 'Unverified',
-    releaseDate: 'Not verified',
-    architecture: 'Not verified against source or release artifact',
+    releaseDate: 'Sin verificar',
+    architecture: 'Sin verificar contra código o paquete',
     sizeFormatted: 'No public artifact in this repository',
     requirements: [],
-    compatibility: 'Not verified',
+    compatibility: 'Sin verificar',
     description:
       'ZenithPulse aparece en los datos del catálogo, pero su código fuente y paquete de distribución no están presentes en este repositorio. Las especificaciones técnicas y el estado de publicación requieren confirmación contra una fuente mantenida del producto.',
     features: ['Las capacidades descritas anteriormente no se han verificado contra código o artefacto disponible.'],
@@ -113,11 +113,11 @@ export const PRODUCTS_CATALOG: ProductDetail[] = [
     category: 'Developer Tools',
     status: 'Unverified',
     version: 'Unverified',
-    releaseDate: 'Not verified',
-    architecture: 'No runtime source found in this repository',
+    releaseDate: 'Sin verificar',
+    architecture: 'No se encontró código de ejecución aquí',
     sizeFormatted: 'No package found in this repository',
     requirements: [],
-    compatibility: 'Not verified',
+    compatibility: 'Sin verificar',
     description:
       'El catálogo incluye una ficha y documentación de ALVRYX MCP Suite, pero este repositorio no contiene su servidor, CLI ni paquete instalable. No es posible verificar aquí las capacidades, transportes, clientes compatibles ni controles de seguridad descritos anteriormente.',
     features: ['La implementación y sus capacidades requieren revisión del código fuente y de una versión distribuida.'],
@@ -139,7 +139,7 @@ export const PRODUCTS_CATALOG: ProductDetail[] = [
     category: 'Web & Simulation',
     status: 'Available',
     version: '1.0.0',
-    releaseDate: 'Not verified',
+    releaseDate: 'Sin verificar',
     architecture: 'Aplicación web Three.js y fuentes en ZIP',
     sizeFormatted: '209.9 KB (ZIP)',
     sha256: '4DCF87E172956C8C7E001C585B8F8326F81509057413E3EA84FD26D59B3CD5AE',
@@ -174,11 +174,11 @@ export const PRODUCTS_CATALOG: ProductDetail[] = [
     category: 'Cloud',
     status: 'Unverified',
     version: 'Unverified',
-    releaseDate: 'Not verified',
-    architecture: 'Separate Render service; application implementation not audited here',
+    releaseDate: 'Sin verificar',
+    architecture: 'Servicio de Render separado; implementación no auditada aquí',
     sizeFormatted: 'Hosted service',
     requirements: [],
-    compatibility: 'Not verified',
+    compatibility: 'Sin verificar',
     description:
       'Render informa de un servicio llamado Alvryx Works y muestra su estado como activo. En esta revisión, la petición HTTP al dominio agotó el tiempo de espera; sus rutas, comportamiento, autenticación, versión y capacidades no se han confirmado.',
     features: ['Servicio listado en Render; funcionalidad de la aplicación pendiente de verificación.'],
@@ -197,34 +197,33 @@ export const PRODUCTS_CATALOG: ProductDetail[] = [
     id: 'prod-pretext-engine',
     slug: 'pretext',
     title: 'Pretext Editorial Engine',
-    tagline: 'Userland Glyph Measurement & Zero-Reflow Line Breaking Module',
+    tagline: 'Experimento interactivo de composición tipográfica',
     category: 'Developer Tools',
     status: 'Experimental',
-    version: '0.4.0-lab',
-    releaseDate: 'Octubre 2026',
-    architecture: 'Módulo TypeScript / Canvas 2D & React 19 Runtime',
+    version: 'Experimental',
+    releaseDate: 'Sin fecha de versión publicada',
+    architecture: 'Componente React con Canvas 2D',
     sizeFormatted: 'Integrado en ALVRYX',
     requirements: [
       'Entorno de navegador con soporte para HTML5 Canvas 2D context',
       'React 19 / Next.js 16 para integración del área interactiva',
     ],
-    compatibility: 'Web Runtime (Integrado en /projects y /products/pretext)',
+    compatibility: 'Demostración incluida en /showcase',
     description:
-      'Implementación experimental en espacio de usuario inspirada en el enfoque de medición tipográfica sin reflujo DOM. Mide el ancho de cada palabra una única vez sobre un contexto Canvas 2D fuera de pantalla y recalcula aritméticamente los saltos de línea alrededor de obstáculos dinámicos.',
+      'Experimento en navegador que mide palabras con Canvas 2D y recalcula saltos de línea alrededor de una forma móvil. No se han publicado comparaciones de rendimiento ni mediciones de reflow.',
     features: [
-      'Cálculo aritmético de saltos de línea sin invocar getBoundingClientRect ni forzar layout reflow',
-      'Exclusión geométrica en tiempo real alrededor de un obstáculo móvil dentro del flujo editorial',
-      'Inspección en vivo de líneas generadas, ancho disponible por fila y tiempo de cómputo en milisegundos',
-      'Integrado directamente en el laboratorio de ALVRYX para pruebas interactivas',
+      'Medición de texto a través de Canvas 2D',
+      'Composición alrededor de un obstáculo móvil',
+      'Controles interactivos para explorar la disposición',
     ],
-    techStack: ['TypeScript', 'Canvas 2D API', 'React 19', 'Zero-Reflow Layout'],
+    techStack: ['TypeScript', 'Canvas 2D API', 'React'],
     downloadAvailable: false,
     downloadStateNotice:
-      'Pretext es un motor experimental integrado directamente dentro del runtime web de ALVRYX. No se distribuye como instalador separado; puedes ejecutarlo interactivamente en esta ficha o en el Laboratorio (/projects).',
+      'Pretext es un experimento incluido en esta interfaz. No se distribuye por separado y no cuenta con pruebas de rendimiento publicadas.',
     docSlug: 'motor-pretext-tipografia',
     highlights: [
       { label: 'Estado', value: 'Experimental' },
-      { label: 'DOM Reflows', value: '0 por frame' },
+      { label: 'Rendimiento', value: 'No medido' },
       { label: 'Ejecución', value: 'En navegador' },
       { label: 'Versión', value: '0.4.0-lab' },
     ],
@@ -256,7 +255,6 @@ export const PROJECTS_CATALOG: ProjectItem[] = [
       { label: 'Implementación', value: 'No encontrada' },
       { label: 'Resultados', value: 'Pendientes' },
     ],
-    sandboxId: 'spring',
   },
   {
     id: 'proj-pretext-userland-layout',
@@ -324,27 +322,26 @@ export const PROJECTS_CATALOG: ProjectItem[] = [
     category: 'Geometric Identity & SVG',
     status: 'Active',
     summary:
-      'Sistema de geometría vectorial y dinámica aerodinámica que construye el isotipo A con trazo curvo y el wordmark institucional de ALVRYX.',
+      'Activos SVG y raster del logotipo ALVRYX integrados en una nueva dirección visual digital.',
     details:
-      'Ingeniería de identidad visual desarrollada a partir de la especificación técnica oficial. Sintetiza la estructura angular arquitectónica de la A con un pliegue superior en azul eléctrico y un trazo curvo dinámico que cruza el vano interior proyectándose hacia el cuadrante superior derecho.',
+      'El sitio conserva los archivos de marca proporcionados y los aplica sobre una interfaz de grafito, papel cálido, azul ALVRYX y luz fría. No se presenta la dirección digital como una aprobación institucional adicional.',
     problemStatement:
-      'Los símbolos tecnológicos complejos suelen empastarse al reducirse a tamaños de favicon (16×16 px) o pierden contraste sobre fondos oscuros o claros.',
+      'Aplicar la marca suministrada a una experiencia web nueva sin reciclar la anterior composición de producto.',
     methodology: [
-      'Trazado con vectores limpios y versiones raster anti-alias extraídas con precisión.',
-      'Variante óptica dedicada para tamaños micro y versión circular con isotipo blanco sobre fondo marino.',
-      'Pruebas de contraste sobre Obsidiana (#050811) y Marfil (#F8FAFC).',
+      'Inspección de los archivos de marca disponibles en public/brand.',
+      'Definición de tokens OKLCH para superficies oscuras y claras, azul y acento frío.',
+      'Aplicación de tipografía, espaciado y movimiento a las rutas principales.',
     ],
     outcomes: [
-      'Isotipo maestro reproducible en header, Hero, login, footer y favicons.',
-      'Dossier interactivo completo disponible en /brand.',
+      'El logotipo horizontal se muestra en la navegación.',
+      'La página de identidad describe la paleta y las decisiones de interfaz observables.',
     ],
-    techStack: ['SVG Compound Paths', 'Optical Scaling', 'Negative Space Geometry', 'Brand Architecture'],
+    techStack: ['SVG', 'CSS', 'OKLCH', 'Next.js'],
     metrics: [
       { label: 'Marca', value: 'ALVRYX' },
       { label: 'Recursos', value: 'SVG y raster' },
-      { label: 'Guía', value: '/brand' },
+      { label: 'Dirección digital', value: 'Grafito y papel' },
     ],
-    sandboxId: 'aperture',
   },
 ];
 
@@ -469,43 +466,46 @@ Las pruebas incluidas en el ZIP verifican parte del comportamiento del motor. No
     slug: 'motor-pretext-tipografia',
     product: 'Pretext',
     category: 'Infraestructura',
-    title: 'Pretext: Medición de Glifos en Espacio de Usuario sin Reflow DOM',
+    title: 'Pretext: composición tipográfica experimental',
     readingTime: '4 min',
     summary:
-      'Cómo funciona el motor experimental Pretext integrado en ALVRYX para fluir texto alrededor de obstáculos dinámicos en tiempo real.',
+      'Cómo funciona el prototipo de composición incluido en el sitio y qué límites tiene la medición mostrada.',
     content: `
-# Pretext: Composición Tipográfica sin Reflow DOM
+# Pretext: composición tipográfica experimental
 
-Cuando un elemento cambia de posición dentro de un bloque de texto tradicional en el navegador, el motor de renderizado debe invalidar el árbol de layout y recalcular las cajas de línea de manera síncrona.
+El componente Pretext incluido en este repositorio mide tokens con Canvas 2D y los distribuye en líneas alrededor de una forma móvil. La demostración se puede manipular en /showcase y en la ficha del proyecto.
 
-## Enfoque en Espacio de Usuario
+## Qué hace el código
 
-El módulo experimental **Pretext** desarrollado en ALVRYX desacopla la medición del renderizado:
+1. Divide un pasaje de texto en tokens y mide sus anchos con \`CanvasRenderingContext2D.measureText()\` después del montaje.
+2. Observa el ancho del área con \`ResizeObserver\`.
+3. Calcula la posición de las líneas según la posición y el radio de la forma.
+4. Consulta el rectángulo del lienzo durante el movimiento del puntero para convertir coordenadas.
 
-1. **Medición única en Canvas 2D:** Cada palabra del párrafo se mide una sola vez empleando \`ctx.measureText()\` sobre la fuente activa.
-2. **Geometría aritmética por fila:** Al mover el núcleo de exclusión con el puntero, el algoritmo calcula para cada banda horizontal qué segmentos quedan libres.
-3. **Asignación voraz en memoria:** Las palabras pre-medidas se asignan en microsegundos a los segmentos disponibles sin consultar el DOM.
+El valor de tiempo visible mide el cálculo local de esa renderización. No es una comparación de rendimiento ni una medición estable, y no demuestra cero reflows del navegador.
     `,
   },
   {
     slug: 'alvryx-creador',
     product: 'ALVRYX Platform',
     category: 'Primeros Pasos',
-    title: 'ALVRYX: Empresa Tecnológica, Filosofía y Arquitectura Soberana',
+    title: 'ALVRYX: estructura de este sitio',
     readingTime: '3 min',
     summary:
-      'Manifiesto institucional de ALVRYX: sistemas soberanos, computación verificable e independencia tecnológica.',
+      'Qué contiene este repositorio y cómo distinguir productos, prototipos y servicios no verificados.',
     content: `
-# Manifiesto Corporativo de ALVRYX
+# ALVRYX: estructura de este sitio
 
-**ALVRYX** es una empresa tecnológica orientada a la ingeniería de sistemas soberanos, software de alto rendimiento y computación determinista.
+Este repositorio contiene una experiencia web construida con Next.js y recursos asociados. La existencia de una ficha en el catálogo no implica que cada producto tenga código, artefacto descargable o servicio comprobado.
 
-## Áreas de Operación
+## Lo que se puede inspeccionar
 
-1. **Software de Escritorio de Alto Rendimiento:** Aplicaciones nativas de baja latencia como **ZenithPulse** optimizadas para hardware moderno.
-2. **Simulación Física y Modelado Computacional:** Herramientas web interactivas como **Cold-Gas Lab 3D** con física real de fluidos y mecánica orbital.
-3. **Infraestructura de Inteligencia Artificial:** Servidores y herramientas bajo el estándar **Model Context Protocol (ALVRYX MCP)**.
-4. **Investigación de Algoritmos Web:** Motores de composición tipográfica con cero reflujos como **Pretext** y laboratoros de física elástica.
+- El sitio y sus rutas de presentación.
+- Un archivo ZIP de Cold-Gas Lab con aplicación, fuentes y pruebas incluidas.
+- Un experimento tipográfico Pretext integrado en la interfaz.
+- Fichas de ZenithPulse, ALVRYX MCP Suite y Alvryx Works cuya implementación o disponibilidad no se verificó en esta revisión.
+
+La documentación debe actualizarse cuando se inspeccione la fuente o distribución mantenida de cada producto.
     `,
   },
 ];
@@ -513,9 +513,9 @@ El módulo experimental **Pretext** desarrollado en ALVRYX desacopla la medició
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'identidad-corporativa-alvryx-aerodinamica-arquitectonica',
-    title: 'Identidad Corporativa de ALVRYX: Precisión Geométrica y Continuidad Dinámica',
+    title: 'La marca ALVRYX dentro de una interfaz nueva',
     subtitle:
-      'Fundamentos del isotipo oficial de ALVRYX: la convergencia entre solidez arquitectónica, aceleración aerodinámica y azules eléctricos.',
+      'Activos gráficos suministrados y decisiones visuales observables en el sitio.',
     date: '2 de Noviembre de 2026',
     readingTime: '4 min',
     category: 'Identidad & Diseño',
@@ -523,23 +523,17 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedRoute: '/brand',
     relatedLabel: 'Inspeccionar Dossier de Marca (/brand)',
     summary:
-      'Análisis técnico de la identidad corporativa de ALVRYX: construcción de la letra A arquitectónica con pliegue superior en azul eléctrico, trazo curvo dinámico supersónico y tipografía institucional.',
+      'Descripción del logotipo existente y de la paleta de interfaz construida alrededor de él, sin atribuir resultados empresariales o aprobación adicional.',
     content: `
-## La identidad de una empresa tecnológica soberana
+## Recurso existente
 
-Al consolidar la presencia institucional de **ALVRYX**, la dirección de arte estableció un imperativo: el logotipo debía expresar al mismo tiempo solidez estructural y velocidad de ejecución.
+El archivo vectorial ALVRYX se conserva en public/brand y se usa en la navegación. La página /brand describe cómo se integra en la nueva interfaz.
 
-## Anatomía del Isotipo Canónico
+## Lenguaje de interfaz
 
-El símbolo corporativo se articula sobre tres vectores visuales:
+La paleta combina grafito, papel cálido, azul de marca y un acento frío. La escala tipográfica y la composición varían entre secciones para dar ritmo sin convertir la página en una cuadrícula repetitiva.
 
-- **Estructura A Arquitectónica:** Fustes diagonales limpios en ángulo de precisión que transmiten firmeza y capacidad ingenieril.
-- **Pliegue Superior Facetado:** Vértice superior con claroscuro en azul eléctrico vibrante que añade tridimensionalidad y volumen táctil.
-- **Trazo Curvo Dinámico (Swoosh):** Una curva aerodinámica que nace en la apertura interior y se proyecta veloz hacia el cuadrante superior derecho, simbolizando la aceleración tecnológica y el avance continuo.
-
-## Rendimiento Multidispositivo
-
-El isotipo cuenta con variantes vectoriales y rasterizadas de alta definición con transparencia alfa perfeccionada, además de la versión emblemática en círculo azul marino con isotipo blanco para entornos de aplicación y accesos directos.
+El lenguaje visual del sitio no constituye un manual corporativo aprobado ni una prueba de validación óptica del logotipo.
     `,
   },
   {

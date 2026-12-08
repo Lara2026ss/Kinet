@@ -5,7 +5,7 @@ export async function GET() {
   const current = await getCurrentSession();
 
   if (!current) {
-    return NextResponse.json({ ok: false, user: null }, { status: 401 });
+    return NextResponse.json({ ok: false, user: null }, { status: 200 });
   }
 
   const { user, session } = current;

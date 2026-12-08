@@ -144,13 +144,13 @@ export default function DownloadsPage() {
                         {item.title}
                       </h2>
                       <Badge variant={item.downloadAvailable ? 'emerald' : 'amber'}>
-                        {item.downloadAvailable ? 'Descarga Directa' : 'Beta Resguardada'}
+                        {item.downloadAvailable ? 'ZIP disponible' : 'Sin paquete local'}
                       </Badge>
                       <span
                         className="px-2 py-0.5 rounded bg-background border border-border font-mono text-xs"
                         style={{ color: domainColor }}
                       >
-                        v{item.version}
+                        {item.version === 'Unverified' ? 'Versión sin verificar' : `v${item.version}`}
                       </span>
                     </div>
 
@@ -172,8 +172,8 @@ export default function DownloadsPage() {
                     </div>
 
                     <div className="p-3.5 rounded-lg bg-background/70 border border-border space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-text-tertiary block">
-                        REQUISITOS &amp; NOTAS DE VERSIÓN (v{item.version})
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-text-tertiary block">
+                        REQUISITOS DEL PRODUCTO
                       </span>
                       <ul className="space-y-1 text-xs text-text-secondary">
                         {item.requirements.slice(0, 2).map((req, idx) => (

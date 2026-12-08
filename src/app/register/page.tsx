@@ -248,7 +248,7 @@ export default function RegisterPage() {
                 className="w-4 h-4 mt-0.5 rounded border-border bg-surface-elevated text-accent focus:ring-accent focus:ring-offset-background"
               />
               <label htmlFor="agree" className="text-xs text-text-secondary select-none cursor-pointer leading-tight">
-                Acepto los términos de servicio para desarrolladores y las políticas de telemetría inmutable de Alvryx.
+                Entiendo que esta cuenta es temporal y no persistente. Consulta el <Link href="/terms" className="text-accent underline">borrador informativo de términos</Link>.
               </label>
             </div>
 

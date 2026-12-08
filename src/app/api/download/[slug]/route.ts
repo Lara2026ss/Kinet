@@ -46,7 +46,7 @@ export async function GET(
       {
         error: 'DOWNLOAD_RESTRICTED_BETA',
         message:
-          'La descarga de ZenithPulse está restringida mientras se encuentra en compilación interna de depuración (Debug). Se publicará oficialmente una vez compilado el paquete Release self-contained.',
+          'No hay un paquete de ZenithPulse en este repositorio. La versión y disponibilidad deben confirmarse con una fuente mantenida del producto.',
       },
       { status: 403 }
     );

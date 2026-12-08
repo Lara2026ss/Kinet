@@ -1,0 +1,68 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "brand": "ALVRYX",
+    "version": "4.1.0",
+    "theme": "Architectural Graphite & Precision Cobalt",
+    "source": "docs/DESIGN_CONTRACT.md"
+  },
+  "color": {
+    "surface": {
+      "bg": { "value": "#0A0F14", "oklch": "oklch(15% 0.018 239)", "type": "color" },
+      "bgDeep": { "value": "#070C12", "oklch": "oklch(13% 0.016 242)", "type": "color" },
+      "raised": { "value": "#101820", "oklch": "oklch(20% 0.022 236)", "type": "color" },
+      "paper": { "value": "#EFECE6", "oklch": "oklch(94% 0.018 92)", "type": "color" },
+      "paperWarm": { "value": "#E7E2D8", "oklch": "oklch(91% 0.020 88)", "type": "color" }
+    },
+    "text": {
+      "primaryDark": { "value": "#F4F7F9", "oklch": "oklch(97% 0.006 230)", "type": "color" },
+      "secondaryDark": { "value": "#9BB0C1", "oklch": "oklch(73% 0.030 235)", "type": "color" },
+      "primaryLight": { "value": "#0A0F14", "oklch": "oklch(15% 0.018 239)", "type": "color" },
+      "secondaryLight": { "value": "#2B3744", "oklch": "oklch(32% 0.024 240)", "type": "color" }
+    },
+    "brand": {
+      "alvryxBlue": { "value": "#0070F3", "oklch": "oklch(58% 0.21 254)", "type": "color" },
+      "alvryxBlueInk": { "value": "#0055D4", "oklch": "oklch(48% 0.20 258)", "type": "color" },
+      "ice": { "value": "#8FD8E8", "oklch": "oklch(83% 0.065 212)", "type": "color" }
+    },
+    "border": {
+      "hairlineDark": { "value": "rgba(255, 255, 255, 0.12)", "type": "color" },
+      "hairlineLight": { "value": "rgba(10, 15, 20, 0.16)", "type": "color" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": { "value": "Space Grotesk, sans-serif", "type": "fontFamily" },
+      "body": { "value": "Plus Jakarta Sans, sans-serif", "type": "fontFamily" },
+      "mono": { "value": "JetBrains Mono, monospace", "type": "fontFamily" }
+    },
+    "scale": {
+      "hero": { "size": "clamp(2.85rem, 6.8vw, 5.75rem)", "lineHeight": "0.94", "letterSpacing": "-0.05em" },
+      "h2": { "size": "clamp(2.15rem, 5vw, 4.35rem)", "lineHeight": "0.96", "letterSpacing": "-0.048em" },
+      "h3": { "size": "clamp(1.35rem, 2.2vw, 1.85rem)", "lineHeight": "1.08", "letterSpacing": "-0.03em" },
+      "body": { "size": "15px", "lineHeight": "1.65", "letterSpacing": "0em" },
+      "monoIndex": { "size": "11px", "lineHeight": "1.4", "letterSpacing": "0.14em" }
+    }
+  },
+  "spacing": {
+    "intraGroup": ["8px", "12px", "16px"],
+    "interBlock": ["24px", "32px", "48px"],
+    "sectionY": { "mobile": "96px", "desktop": "128px" },
+    "touchTargetMin": "44px"
+  },
+  "radius": {
+    "bezelOuter": "30px",
+    "bezelInner": "22px",
+    "panel": "20px",
+    "control": "12px",
+    "pill": "9999px"
+  },
+  "motion": {
+    "easeEditorial": [0.22, 1, 0.36, 1],
+    "easeUi": [0.23, 1, 0.32, 1],
+    "easeDrawer": [0.32, 0.72, 0, 1],
+    "durationRevealMs": 650,
+    "durationUiMs": 255,
+    "springTactile": { "stiffness": 420, "damping": 32, "mass": 0.8 }
+  }
+}

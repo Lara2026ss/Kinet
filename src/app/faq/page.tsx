@@ -78,7 +78,7 @@ export default function FAQPage() {
               Preguntas Frecuentes de Ingeniería
             </h1>
             <p className="mt-2 text-xs sm:text-base text-text-secondary leading-relaxed">
-              Respuestas verificadas sobre la plataforma corporativa de ALVRYX, validación de binarios SHA-256 y estándares de seguridad.
+              Respuestas basadas en el código y los archivos inspeccionados en este repositorio.
             </p>
           </div>
 

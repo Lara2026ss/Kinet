@@ -43,6 +43,11 @@
 
 # Temporary / Scratch scripts and secret helpers
 /scripts/scratch/
+
+# Local Kinet server database, uploaded media & env secrets
+/data/
+.env.local
+.env*.local
 /scripts/push_to_github.mjs
 /scripts/test_*.svg
 /scripts/test_*.mjs

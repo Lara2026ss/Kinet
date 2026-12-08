@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AuthProvider } from '@/components/auth/AuthContext';
@@ -25,19 +25,27 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#FFFFFF',
+};
+
 export const metadata: Metadata = {
-  title: 'ALVRYX — Software, producto e investigación',
+  title: {
+    default: 'Kinet — Diario de entrenamiento',
+    template: '%s · Kinet',
+  },
   description:
-    'ALVRYX es un estudio independiente de ingeniería de software, diseño de producto e investigación aplicada.',
+    'Kinet by ALVRYX: diario minimalista de entrenamiento en gimnasio. Registra series, peso, repeticiones y descansos 100% en tu navegador, sin cuentas ni suscripciones.',
   manifest: '/manifest.json',
   icons: {
     icon: [
-      { url: '/brand/alvryx-favicon-16.svg', sizes: '16x16', type: 'image/svg+xml' },
-      { url: '/brand/alvryx-favicon-24.svg', sizes: '24x24', type: 'image/svg+xml' },
-      { url: '/brand/alvryx-favicon-32.svg', sizes: '32x32', type: 'image/svg+xml' },
+      { url: '/kinet-icon.svg', type: 'image/svg+xml' },
     ],
-    shortcut: '/brand/alvryx-favicon-32.svg',
-    apple: '/brand/alvryx-app-icon-512.svg',
+    shortcut: '/kinet-icon.svg',
+    apple: '/kinet-icon.svg',
   },
 };
 
@@ -50,11 +58,11 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`dark ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-background text-text-primary font-sans antialiased selection:bg-accent/30 selection:text-text-primary"
+        className="bg-white text-[#18181B] font-sans antialiased selection:bg-[#0070F3] selection:text-white"
       >
         <a href="#main-content" className="skip-to-content-link">
           Saltar al contenido principal

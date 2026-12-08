@@ -62,14 +62,13 @@ export default function ContactPage() {
               Contacto de Ingeniería &amp; Alianzas
             </h1>
             <p className="mt-2 text-xs sm:text-base text-text-secondary leading-relaxed">
-              Comunícate directamente con el equipo de arquitectura de software, reporta vulnerabilidades o consulta
-              sobre licencias y despliegues en infraestructura dedicada.
+              Usa este formulario para validar una consulta. La versión actual no almacena ni envía los datos a un destinatario.
             </p>
           </div>
 
           <div className="p-3.5 rounded-xl border border-border bg-surface-base font-mono text-[11px] space-y-1 shrink-0">
-            <div className="text-emerald-400 font-bold">SLA DE RESPUESTA: &lt; 24 HORAS HÁBILES</div>
-            <div className="text-text-tertiary">END-TO-END ROUTING · POST /api/support</div>
+            <div className="text-amber-300 font-bold">VALIDACIÓN TEMPORAL · SIN ENVÍO</div>
+            <div className="text-text-tertiary">El servidor devuelve un folio temporal; no crea un ticket persistente.</div>
           </div>
         </div>
 
@@ -81,7 +80,7 @@ export default function ContactPage() {
             <div className="inline-block px-3 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs text-emerald-400">
               FORMULARIO VALIDADO · FOLIO TEMPORAL {ticketId}
             </div>
-            <h2 className="font-display text-2xl font-bold text-text-primary">Mensaje Recibido por Ingeniería</h2>
+            <h2 className="font-display text-2xl font-bold text-text-primary">Formulario validado</h2>
             <p className="text-xs sm:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
               Los datos fueron validados, pero no se almacenaron ni se enviaron. No se enviará respuesta a <strong>{email}</strong>. No incluyas información sensible.
             </p>
@@ -128,7 +127,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-mono text-text-secondary uppercase mb-1.5">
-                      Correo Electrónico Corporativo
+                      Correo electrónico
                     </label>
                     <input
                       id="contact-email"
@@ -156,15 +155,15 @@ export default function ContactPage() {
                       onChange={(e) => setDepartment(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface-elevated text-xs text-text-primary focus:outline-none focus:border-accent"
                     >
-                      <option value="architecture">Arquitectura de Sistemas &amp; WinUI 3</option>
-                      <option value="security_crypto">Seguridad &amp; Verificación SHA-256</option>
-                      <option value="cloud_licensing">Infraestructura Cloud &amp; Licencias</option>
-                      <option value="webgl_simulation">Simulación Física &amp; Cold-Gas Lab</option>
+                      <option value="architecture">Arquitectura y software</option>
+                      <option value="security_crypto">Seguridad o corrección del sitio</option>
+                      <option value="cloud_licensing">Publicación y distribución</option>
+                      <option value="webgl_simulation">Cold-Gas Lab</option>
                     </select>
                   </div>
                   <div>
                     <label htmlFor="contact-priority" className="block text-xs font-mono text-text-secondary uppercase mb-1.5">
-                      Nivel de Prioridad Operativa
+                      Nivel de urgencia indicado
                     </label>
                     <select
                       id="contact-priority"
@@ -173,9 +172,9 @@ export default function ContactPage() {
                       onChange={(e) => setPriority(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-surface-elevated text-xs text-text-primary focus:outline-none focus:border-accent"
                     >
-                      <option value="normal">Estándar — Consulta Técnica (24h)</option>
-                      <option value="high">Alta — Integración / Despliegue (8h)</option>
-                      <option value="critical">Crítica — Reporte de Seguridad / Hash</option>
+                      <option value="normal">Normal</option>
+                      <option value="high">Alta</option>
+                      <option value="critical">Urgente</option>
                     </select>
                   </div>
                 </div>
@@ -221,30 +220,29 @@ export default function ContactPage() {
                     disabled={loading}
                     className="py-2.5 px-6 rounded-lg bg-text-primary text-background text-xs font-semibold hover:bg-accent hover:text-white transition-colors disabled:opacity-50"
                   >
-                    {loading ? 'Registrando despacho...' : 'Enviar Mensaje a Ingeniería'}
+                    {loading ? 'Validando campos…' : 'Validar formulario'}
                   </button>
                 </div>
               </form>
             </div>
 
-            {/* Datos de contacto oficial */}
+            {/* Estado del canal de contacto */}
             <div className="lg:col-span-4 space-y-4 text-xs font-sans">
               <div className="p-5 rounded-xl border border-border bg-surface-base">
-                <div className="font-mono text-[10px] uppercase text-accent font-bold mb-2">Canal Primario</div>
-                <div className="font-mono text-sm text-text-primary font-semibold">contact@alvryx.dev</div>
-                <div className="text-text-tertiary text-[11px] mt-1">Huella PGP: 4F9A · 82C1 · E056 · 2B91</div>
+                <div className="font-mono text-[10px] uppercase text-accent font-bold mb-2">Canal disponible</div>
+                <div className="text-text-secondary leading-relaxed">El formulario solo realiza validación temporal. No hay correo receptor configurado en esta implementación.</div>
               </div>
 
               <div className="p-5 rounded-xl border border-border bg-surface-base">
                 <div className="font-mono text-[10px] uppercase text-accent font-bold mb-2">Infraestructura Nube</div>
-                <div className="font-mono text-sm text-text-primary font-semibold">alvryx-works.onrender.com</div>
-                <div className="text-text-tertiary text-[11px] mt-1">Monitoreo asíncrono 24/7 y endpoints HMAC</div>
+                <div className="font-mono text-sm text-text-primary font-semibold">Alvryx Works</div>
+                <div className="text-text-tertiary text-[11px] mt-1">Servicio listado en Render; dominio y funciones no confirmados.</div>
               </div>
 
               <div className="p-5 rounded-xl border border-border bg-surface-base">
                 <div className="font-mono text-[10px] uppercase text-accent font-bold mb-2">Seguridad &amp; CVEs</div>
                 <div className="text-text-secondary leading-relaxed">
-                  Para reportar discrepancias en sumas SHA-256 o vulnerabilidades en binarios nativos, utiliza también el{' '}
+                  Para revisar las preguntas frecuentes y los límites actuales, consulta el{' '}
                   <Link href="/support" className="text-accent hover:underline font-medium">
                     Centro de Soporte Técnico →
                   </Link>

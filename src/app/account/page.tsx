@@ -1,244 +1,155 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowUpRight, LogOut, ShieldCheck, UserCheck } from 'lucide-react';
 import { useAuth } from '@/components/auth/AuthContext';
-import { AlvryxLogo } from '@/components/brand/AlvryxLogo';
-import { EcosystemIcon } from '@/components/ui/EcosystemIcons';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { ProfileAvatarManager } from '@/components/account/ProfileAvatarManager';
 
 export default function AccountPage() {
   const router = useRouter();
   const { user, loading, logout } = useAuth();
+  const [localDisplayName, setLocalDisplayName] = useState('');
 
-  const [name, setName] = useState(user?.name || '');
-  const [telemetry, setTelemetry] = useState(user?.preferences?.telemetryOptIn || false);
-  const [notify, setNotify] = useState(user?.preferences?.notifyOnRelease ?? true);
-  const [devMode, setDevMode] = useState(user?.preferences?.developerMode ?? true);
-  const [savedMessage, setSavedMessage] = useState<string | null>(null);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-text-primary font-mono text-xs">
-        Cargando perfil de usuario...
-      </div>
-    );
-  }
-
-  if (!user) {
-    router.push('/login');
-    return null;
-  }
-
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSavedMessage('Preferencias actualizadas localmente en la sesión activa.');
-    setTimeout(() => setSavedMessage(null), 3000);
-  };
-
-  const handleLogout = async () => {
+  async function signOut() {
     await logout();
     router.push('/login');
-  };
+  }
+
+  const effectiveName = localDisplayName.trim() || user?.name || 'Invitado ALVRYX';
 
   return (
-    <div className="min-h-screen bg-background text-text-primary flex flex-col">
-      {/* HEADER */}
-      <header className="border-b border-border bg-surface-base px-6 py-3.5">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <AlvryxLogo size={24} showWordmark={false} />
-            <span className="font-display font-bold text-sm tracking-wider">ALVRYX</span>
-            <span className="text-[10px] font-mono text-text-tertiary">/ MI CUENTA</span>
-          </Link>
+    <div className="site-shell bg-[#0A0F14] text-[#F4F7F9]">
+      <Navbar />
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/dashboard"
-              className="text-xs text-text-secondary hover:text-text-primary transition-colors"
-            >
-              ← Volver al Dashboard
-            </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="px-2.5 py-1 rounded border border-border text-xs text-text-tertiary hover:text-red-400 hover:border-red-500/40 transition-colors"
-            >
-              Cerrar sesión
-            </button>
-          </div>
-        </div>
-      </header>
+      <main id="main-content" className="pt-28 sm:pt-36 pb-24 px-6 sm:px-10 lg:px-20">
+        <div className="max-w-[1120px] mx-auto space-y-10">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[11px] text-[#8FD8E8]">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#9BB0C1]">Account &amp; Profile</span>
+          </nav>
 
-      {/* CONTENIDO PRINCIPAL */}
-      <main id="main-content" className="max-w-5xl mx-auto w-full p-6 sm:p-10 flex-1 border-x border-border">
-        <div className="mb-8">
-          <h1 className="font-display text-2xl font-bold text-text-primary">
-            Ajustes de Perfil &amp; Seguridad
-          </h1>
-          <p className="mt-1 text-xs text-text-secondary">
-            Administra tu identidad en Alvryx Systems, tus preferencias de telemetría y tus sesiones autorizadas.
-          </p>
-        </div>
-
-        {savedMessage && (
-          <div className="mb-6 p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs text-emerald-400 flex items-center gap-2">
-            <EcosystemIcon name="check" size={14} color="#10B981" />
-            <span>{savedMessage}</span>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* COLUMNA 1: PERFIL */}
-          <div className="md:col-span-2 space-y-6">
-            <form onSubmit={handleSave} className="p-6 rounded-xl border border-border bg-surface-base space-y-5">
-              <h2 className="font-display text-base font-bold text-text-primary flex items-center gap-2">
-                <EcosystemIcon name="account" size={16} accentColor="#E07A5F" />
-                Información de Identidad
-              </h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="account-name-input" className="block text-xs font-mono text-text-secondary uppercase tracking-wider mb-1">
-                    Nombre o Alias
-                  </label>
-                  <input
-                    id="account-name-input"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    value={name || user.name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-border bg-surface-elevated text-xs text-text-primary focus:outline-none focus:border-accent"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="account-email-input" className="block text-xs font-mono text-text-secondary uppercase tracking-wider mb-1">
-                    Correo Electrónico
-                  </label>
-                  <input
-                    id="account-email-input"
-                    name="email"
-                    type="email"
-                    disabled
-                    value={user.email}
-                    className="w-full px-3 py-2 rounded-lg border border-border bg-surface-elevated/50 text-xs text-text-tertiary cursor-not-allowed font-mono"
-                  />
-                </div>
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+            <div className="space-y-3">
+              <div className="font-mono text-[11px] tracking-[0.15em] uppercase text-[#8FD8E8]">
+                ALVRYX · IDENTIDAD Y PERFIL
               </div>
+              <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.4rem)] font-semibold tracking-[-0.055em] leading-[0.96]">
+                {loading ? 'Verificando sesión…' : user ? 'Perfil activo' : 'Cuenta y vista previa'}
+              </h1>
+            </div>
 
-              <div className="pt-4 border-t border-border">
-                <h3 className="text-xs font-mono text-text-secondary uppercase tracking-wider mb-3">
-                  Preferencias del Ecosistema
-                </h3>
+            <div className="flex flex-wrap gap-3">
+              {user ? (
+                <>
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-white/15 bg-white/[0.05] text-xs font-medium text-white hover:bg-white/10 transition-colors"
+                  >
+                    <span>Ir al espacio</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={signOut}
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-red-400/30 bg-red-500/10 text-xs font-medium text-red-200 hover:bg-red-500/20 transition-colors cursor-pointer"
+                  >
+                    <LogOut size={14} aria-hidden="true" />
+                    <span>Cerrar sesión</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#0070F3] text-white text-xs font-semibold hover:bg-[#1A82FF] transition-colors"
+                  >
+                    <span>Iniciar sesión</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-white/15 bg-white/[0.05] text-xs font-medium text-white hover:bg-white/10 transition-colors"
+                  >
+                    <span>Crear cuenta temporal</span>
+                  </Link>
+                </>
+              )}
+            </div>
+          </header>
 
-                <div className="space-y-3 text-xs">
-                  <label htmlFor="pref-telemetry" className="flex items-center gap-2.5 cursor-pointer">
-                    <input
-                      id="pref-telemetry"
-                      type="checkbox"
-                      checked={telemetry}
-                      onChange={(e) => setTelemetry(e.target.checked)}
-                      className="w-4 h-4 rounded border-border bg-surface-elevated text-accent focus:ring-accent"
-                    />
-                    <span className="text-text-primary">
-                      Permitir telemetría de depuración anónima (latencia WASAPI y cuadros WebGL)
-                    </span>
-                  </label>
-
-                  <label htmlFor="pref-notify" className="flex items-center gap-2.5 cursor-pointer">
-                    <input
-                      id="pref-notify"
-                      type="checkbox"
-                      checked={notify}
-                      onChange={(e) => setNotify(e.target.checked)}
-                      className="w-4 h-4 rounded border-border bg-surface-elevated text-accent focus:ring-accent"
-                    />
-                    <span className="text-text-primary">
-                      Notificarme por correo cuando se publique una nueva release oficial
-                    </span>
-                  </label>
-
-                  <label htmlFor="pref-devmode" className="flex items-center gap-2.5 cursor-pointer">
-                    <input
-                      id="pref-devmode"
-                      type="checkbox"
-                      checked={devMode}
-                      onChange={(e) => setDevMode(e.target.checked)}
-                      className="w-4 h-4 rounded border-border bg-surface-elevated text-accent focus:ring-accent"
-                    />
-                    <span className="text-text-primary">
-                      Modo desarrollador activo (muestra hashes SHA-256 completos y métricas de frame)
-                    </span>
-                  </label>
-                </div>
+          {/* Estado real de autenticación */}
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 rounded-[24px] border border-white/10 bg-[#0F1720] space-y-5">
+              <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.14em] uppercase text-[#8FD8E8]">
+                <UserCheck size={15} aria-hidden="true" />
+                <span>ESTADO DE SESIÓN</span>
               </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-lg bg-text-primary text-background font-semibold text-xs hover:bg-accent hover:text-white transition-colors"
-                >
-                  Guardar Preferencias
-                </button>
-              </div>
-            </form>
-
-            {/* SESIONES ACTIVAS */}
-            <div className="p-6 rounded-xl border border-border bg-surface-base">
-              <h2 className="font-display text-base font-bold text-text-primary mb-3 flex items-center gap-2">
-                <EcosystemIcon name="security" size={16} accentColor="#E07A5F" />
-                Sesiones Autorizadas
-              </h2>
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 flex items-center justify-between">
-                  <div className="text-xs">
-                    <div className="font-semibold text-text-primary flex items-center gap-2">
-                      <span>Navegador Actual (Chromium / Windows)</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">
-                        ESTA SESIÓN
-                      </span>
-                    </div>
-                    <div className="text-[11px] font-mono text-text-tertiary mt-0.5">
-                      IP: 127.0.0.1 · Actividad: Ahora mismo
-                    </div>
+              {user ? (
+                <dl className="space-y-3 text-sm">
+                  <div className="flex justify-between gap-4 pb-3 border-b border-white/10">
+                    <dt className="text-[#9BB0C1]">Nombre visible</dt>
+                    <dd className="text-white font-medium">{effectiveName}</dd>
                   </div>
-                  <span className="text-xs font-mono text-text-tertiary">Activa</span>
+                  <div className="flex justify-between gap-4 pb-3 border-b border-white/10">
+                    <dt className="text-[#9BB0C1]">Correo</dt>
+                    <dd className="text-white font-mono text-xs">{user.email}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 pb-3 border-b border-white/10">
+                    <dt className="text-[#9BB0C1]">Rol</dt>
+                    <dd className="text-[#8FD8E8] font-mono text-xs uppercase">{user.role}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[#9BB0C1]">Almacenamiento</dt>
+                    <dd className="text-amber-200 text-xs text-right">Memoria del servidor (no persistente)</dd>
+                  </div>
+                </dl>
+              ) : (
+                <div className="space-y-3 text-sm text-[#B8C7D4]">
+                  <p>
+                    Actualmente navegas sin sesión iniciada. Puedes probar el flujo completo de registro/acceso en memoria o probar localmente el gestor de imagen de perfil abajo.
+                  </p>
+                  <p className="text-xs text-[#8FA4B5]">
+                    Para persistencia en producción se requiere conectar un proveedor externo de identidad y almacenamiento (ej. Firebase Authentication + Cloud Storage).
+                  </p>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* COLUMNA 2: RESUMEN DE ROL & SEGURIDAD */}
-          <div className="space-y-6">
-            <div className="p-6 rounded-xl border border-border bg-surface-base text-center">
-              <div className="w-16 h-16 rounded-full bg-accent/20 text-accent font-display text-2xl font-bold flex items-center justify-center mx-auto mb-3">
-                {user.name.slice(0, 1).toUpperCase()}
-              </div>
-              <h3 className="font-display text-base font-bold text-text-primary">{user.name}</h3>
-              <p className="text-xs text-text-secondary font-mono mt-0.5">{user.email}</p>
-
-              <div className="mt-4 pt-4 border-t border-border/70 flex justify-center">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-accent/10 border border-accent/40 text-accent">
-                  ROL: {user.role}
-                </span>
-              </div>
+              )}
             </div>
 
-            <div className="p-6 rounded-xl border border-border bg-surface-base text-xs space-y-3">
-              <h4 className="font-mono text-text-tertiary uppercase tracking-wider text-[11px]">
-                Auditoría Inmutable
-              </h4>
-              <div className="text-text-secondary leading-relaxed">
-                Tu identificador universal en Alvryx Systems es{' '}
-                <code className="text-text-primary font-mono">{user.id}</code>. Todas las descargas y accesos a claves
-                quedan registrados bajo firma SHA-256.
+            <div className="p-6 sm:p-8 rounded-[24px] border border-white/10 bg-[#0F1720] space-y-5">
+              <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.14em] uppercase text-[#8FD8E8]">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>NOMBRE DE VISTA PREVIA LOCAL</span>
+              </div>
+              <div className="space-y-3">
+                <label htmlFor="profile-display-name" className="block text-xs font-mono uppercase text-[#9BB0C1]">
+                  Nombre visible (vista previa en sesión)
+                </label>
+                <input
+                  id="profile-display-name"
+                  type="text"
+                  value={localDisplayName}
+                  onChange={(e) => setLocalDisplayName(e.target.value)}
+                  placeholder={user?.name || 'Tu nombre visible'}
+                  className="w-full min-h-[46px] px-4 rounded-xl border border-white/15 bg-[#0A1016] text-[16px] sm:text-sm text-white placeholder:text-[#6D8296] focus:outline-none focus:border-[#0070F3]"
+                />
+                <p className="text-xs text-[#8FA4B5] leading-relaxed">
+                  Los cambios de nombre y avatar en esta interfaz actúan como vista previa local y no sobrescriben una base de datos externa.
+                </p>
               </div>
             </div>
-          </div>
+          </section>
+
+          {/* Gestor interactivo de carga, validación y recorte de imagen de perfil */}
+          <ProfileAvatarManager displayName={effectiveName} />
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

@@ -18,12 +18,12 @@ interface ComputedLine {
 }
 
 const EDITORIAL_PASSAGE =
-  'ALVRYX concibe cada interfaz como un sistema físico determinista. En lugar de forzar reflujos síncronos del DOM (getBoundingClientRect / offsetHeight) durante animaciones a 120Hz, este laboratorio aplica el paradigma de dos fases inspirado en Pretext de Cheng Lou: primero mide los glifos una sola vez mediante Canvas 2D y luego calcula en memoria los saltos de línea alrededor del núcleo móvil en fracciones de milisegundo.';
+  'Este prototipo explora la composición de texto alrededor de una forma móvil. Mide palabras con Canvas 2D y calcula segmentos de línea disponibles según la posición y el tamaño de esa forma.';
 
 /**
  * Pure userland text measurement & dynamic obstacle line-breaking engine
  * inspired by Cheng Lou's `pretext` architecture (Phase 1: prepare via Canvas measureText,
- * Phase 2: pure arithmetic layout around a moving exclusion zone with zero DOM reflow).
+ * Phase 2: calculate line positions around a moving exclusion zone from current component state.
  */
 export function PretextEditorialEngine() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export function PretextEditorialEngine() {
   }, []);
 
   // Phase 1: Prepare — Measure word tokens once per font size using offscreen Canvas 2D
-  // Wait for client mount before switching from deterministic char estimate to Canvas 2D so SSR & initial hydration match 100%
+  // Keep server and initial client output deterministic, then measure tokens in Canvas after mount.
   const preparedTokens = useMemo(() => {
     const rawWords = EDITORIAL_PASSAGE.split(' ');
     if (!isCanvasReady || typeof document === 'undefined') {
@@ -83,7 +83,7 @@ export function PretextEditorialEngine() {
     return () => ro.disconnect();
   }, []);
 
-  // Phase 2: Hot-path Pure Arithmetic Layout (Zero DOM queries)
+  // Calculate the text-line geometry from prepared token widths and component state.
   const layoutResult = useMemo(() => {
     const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
     const lineHeight = Math.round(fontSize * 1.65);
@@ -180,16 +180,16 @@ export function PretextEditorialEngine() {
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3B82F6]" />
           <span className="font-mono text-xs uppercase tracking-[0.15em] text-white font-bold">
-            PRETEXT USERLAND TYPOGRAPHY ENGINE · ZERO-DOM-REFLOW LAB
+            PRETEXT · EXPERIMENTO DE COMPOSICIÓN
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
           <span className="px-2.5 py-1 rounded bg-[#0E172A] border border-white/10 text-slate-300">
-            LAYOUT PASS: <strong className="text-blue-400">{layoutResult.elapsedUs} µs</strong>
+            CÁLCULO LOCAL: <strong className="text-blue-400">{layoutResult.elapsedUs} µs</strong>
           </span>
           <span className="px-2.5 py-1 rounded bg-[#0E172A] border border-white/10 text-slate-300">
-            DOM REFLOWS: <strong className="text-emerald-400">0</strong>
+            SIN BENCHMARK PUBLICADO
           </span>
           <button
             type="button"
@@ -274,11 +274,11 @@ export function PretextEditorialEngine() {
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
-              Mueve el cursor sobre el lienzo editorial izquierdo. El motor calcula la cuerda de intersección geométrica{' '}
+              Mueve el puntero sobre el lienzo. La composición se vuelve a calcular a partir del ancho observado y la posición del obstáculo. El evento de puntero consulta el rectángulo del lienzo para convertir coordenadas.{' '}
               <code className="font-mono text-[11px] px-1 py-0.5 bg-[#0B152A] border border-blue-500/20 rounded text-blue-300">
                 Δx = √(R² − Δy²)
               </code>{' '}
-              por cada línea sin invocar el layout del DOM.
+              para determinar el espacio disponible en cada línea.
             </p>
 
             <div className="space-y-3 pt-2">

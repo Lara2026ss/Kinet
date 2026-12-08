@@ -105,7 +105,7 @@ export default function DocArticlePage() {
     <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <Navbar />
 
-      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-x border-border">
+      <main id="main-content" className="doc-article-page">
         {/* Top Breadcrumb + Editorial Substrate Switcher */}
         <div className="pb-8 border-b border-border flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-xs text-text-tertiary">
@@ -148,9 +148,9 @@ export default function DocArticlePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-10">
+        <div className="doc-article-grid grid grid-cols-1 lg:grid-cols-12 gap-10 py-10">
           {/* Contextual Sidebar Navigation (4 Cols) */}
-          <aside className="lg:col-span-4 space-y-6 order-2 lg:order-1">
+          <aside className="doc-article-sidebar lg:col-span-4 space-y-6 order-2 lg:order-1">
             {sectionHeadings.length > 0 && (
               <div className="p-6 rounded-xl surface-depth-dark border border-border space-y-3">
                 <div className="flex items-center gap-2 font-mono text-xs text-accent font-bold uppercase tracking-wider border-b border-border pb-3">
@@ -224,9 +224,9 @@ export default function DocArticlePage() {
           </aside>
 
           {/* Editorial Article Body (8 Cols) */}
-          <div className="lg:col-span-8 order-1 lg:order-2 space-y-8">
+          <div className="doc-article-column lg:col-span-8 order-1 lg:order-2 space-y-8">
             <article
-              className={`space-y-8 rounded-2xl border p-6 sm:p-12 transition-colors duration-300 ${
+              className={`doc-article-reading ${paperMode ? 'paper-mode' : 'night-mode'} space-y-8 rounded-2xl border p-6 sm:p-12 transition-colors duration-300 ${
                 paperMode
                   ? 'bg-surface-ivory text-ink-primary border-border-stone shadow-editorial-light'
                   : 'surface-depth-dark text-text-primary border-border'
