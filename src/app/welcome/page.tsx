@@ -137,7 +137,7 @@ export default function KinetWelcomePage() {
                   initial={prefersReduced ? false : { y: '100%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.45, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-display text-4xl sm:text-[54px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#FF4D1C]"
+                  className="kinet-gradient-greeting font-display text-4xl sm:text-[54px] font-semibold tracking-[-0.04em] leading-[1.05]"
                 >
                   Cada serie cuenta.
                 </motion.p>

@@ -14,6 +14,18 @@ const CreatePostSchema = z.object({
       url: z.string(),
     })
     .optional(),
+  attachments: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        sizeKb: z.number(),
+        mime: z.string(),
+        url: z.string(),
+      })
+    )
+    .max(4)
+    .optional(),
   poll: z
     .object({
       question: z.string().trim().min(2).max(160),
@@ -57,7 +69,14 @@ export async function POST(
       return NextResponse.json({ ok: false, error: 'Publicación inválida.' }, { status: 400 });
     }
     const d = parsed.data;
-    if (!d.text?.trim() && !d.attachment && !d.poll && !d.prCard && !d.sticker) {
+    if (
+      !d.text?.trim() &&
+      !d.attachment &&
+      !(d.attachments && d.attachments.length > 0) &&
+      !d.poll &&
+      !d.prCard &&
+      !d.sticker
+    ) {
       return NextResponse.json({ ok: false, error: 'La publicación está vacía.' }, { status: 400 });
     }
 

@@ -1131,15 +1131,16 @@ export function KinetApp() {
                   transition={{ type: 'spring', stiffness: 480, damping: 34, mass: 0.7 }}
                   className="space-y-5"
                 >
-                    {/* Dynamic Personalized Greeting & Focus Strip */}
+                    {/* Dynamic Personalized Greeting & Focus Strip (Warm Diffused Gradient Typography) */}
                     <div className="flex flex-wrap items-center justify-between gap-2.5 pb-1">
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-medium text-[#18181B] truncate">
-                          {profile.name && profile.name !== 'Atleta Kinet'
-                            ? `Hola, ${profile.name.split(' ')[0]}`
-                            : 'Tu sesión de hoy'}
-                          <span className="text-[#9CA3AF] font-normal">
-                            {' '}·{' '}
+                        <p className="font-display text-[19px] sm:text-[21px] font-semibold tracking-[-0.03em] leading-tight truncate">
+                          <span className="kinet-gradient-greeting">
+                            {profile.name && profile.name !== 'Atleta Kinet'
+                              ? `Hola, ${profile.name}`
+                              : 'Hola, Atleta'}
+                          </span>
+                          <span className="font-sans text-[12px] text-[#9CA3AF] font-normal ml-2">
                             {profile.goal === 'strength'
                               ? 'Enfoque Fuerza'
                               : profile.goal === 'endurance'

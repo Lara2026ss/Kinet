@@ -86,6 +86,7 @@ export interface RealPost {
   timestamp: string;
   text: string;
   attachment?: RealAttachment;
+  attachments?: RealAttachment[];
   poll?: RealPoll;
   prCard?: RealPrCard;
   sticker?: RealSticker;
@@ -449,6 +450,7 @@ export function createRealPost(
   input: {
     text?: string;
     attachment?: RealAttachment;
+    attachments?: RealAttachment[];
     poll?: { question: string; options: string[] };
     prCard?: RealPrCard;
     sticker?: RealSticker;
@@ -483,6 +485,7 @@ export function createRealPost(
     timestamp: now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
     text: (input.text ?? '').trim(),
     attachment: input.attachment,
+    attachments: input.attachments,
     poll: input.poll
       ? {
           question: input.poll.question,
@@ -522,8 +525,8 @@ export function mutateRealPost(
 
   if (action.type === 'clear_group_files') {
     grp.posts = grp.posts
-      .map((p) => ({ ...p, attachment: undefined }))
-      .filter((p) => p.text.trim().length > 0 || Boolean(p.poll) || Boolean(p.prCard));
+      .map((p) => ({ ...p, attachment: undefined, attachments: undefined }))
+      .filter((p) => p.text.trim().length > 0 || Boolean(p.poll) || Boolean(p.prCard) || Boolean(p.sticker));
     writeStore(store);
     return { ok: true, group: grp };
   }

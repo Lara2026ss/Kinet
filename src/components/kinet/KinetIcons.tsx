@@ -13,11 +13,13 @@ interface IconProps {
 export function WorkoutDuotoneIcon({ size = 20, className = '' }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`shrink-0 ${className}`}>
-      <rect x="2.2" y="8" width="3.4" height="8" rx="1.7" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.65" />
-      <rect x="18.4" y="8" width="3.4" height="8" rx="1.7" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.65" />
-      <rect x="5.8" y="5.6" width="3.2" height="12.8" rx="1.6" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1.65" />
-      <rect x="15" y="5.6" width="3.2" height="12.8" rx="1.6" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1.65" />
-      <path d="M9.2 12H14.8" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+      <g className="kinet-svg-dumbbell">
+        <rect x="2.2" y="8" width="3.4" height="8" rx="1.7" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.65" />
+        <rect x="18.4" y="8" width="3.4" height="8" rx="1.7" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.65" />
+        <rect x="5.8" y="5.6" width="3.2" height="12.8" rx="1.6" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1.65" />
+        <rect x="15" y="5.6" width="3.2" height="12.8" rx="1.6" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1.65" />
+        <path d="M9.2 12H14.8" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
@@ -26,15 +28,17 @@ export function MapPinDuotoneIcon({ size = 20, className = '' }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`shrink-0 ${className}`}>
       <ellipse cx="12" cy="20.4" rx="5.2" ry="1.5" fill="currentColor" fillOpacity="0.18" />
-      <path
-        d="M12 2.8C8.13 2.8 5 5.93 5 9.8C5 14.7 10.65 19.35 11.42 19.95C11.76 20.22 12.24 20.22 12.58 19.95C13.35 19.35 19 14.7 19 9.8C19 5.93 15.87 2.8 12 2.8Z"
-        fill="currentColor"
-        fillOpacity="0.18"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="9.7" r="2.7" fill="currentColor" />
+      <g className="kinet-svg-pin">
+        <path
+          d="M12 2.8C8.13 2.8 5 5.93 5 9.8C5 14.7 10.65 19.35 11.42 19.95C11.76 20.22 12.24 20.22 12.58 19.95C13.35 19.35 19 14.7 19 9.8C19 5.93 15.87 2.8 12 2.8Z"
+          fill="currentColor"
+          fillOpacity="0.18"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="9.7" r="2.7" fill="currentColor" />
+      </g>
     </svg>
   );
 }
@@ -50,7 +54,7 @@ export function CalcDuotoneIcon({ size = 20, className = '' }: IconProps) {
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <path d="M12 16.5L15.8 11.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path className="kinet-svg-needle" d="M12 16.5L15.8 11.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <circle cx="12" cy="16.5" r="2.1" fill="currentColor" />
       <path d="M6.5 19.5H17.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeOpacity="0.5" />
     </svg>
@@ -72,8 +76,8 @@ export function SlidersDuotoneIcon({ size = 18, className = '' }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`shrink-0 ${className}`}>
       <path d="M4 7.5H20M4 16.5H20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.4" />
-      <circle cx="9" cy="7.5" r="2.8" fill="currentColor" />
-      <circle cx="15" cy="16.5" r="2.8" fill="currentColor" />
+      <circle className="kinet-svg-knob-a" cx="9" cy="7.5" r="2.8" fill="currentColor" />
+      <circle className="kinet-svg-knob-b" cx="15" cy="16.5" r="2.8" fill="currentColor" />
     </svg>
   );
 }
@@ -144,9 +148,9 @@ export function CommunityDuotoneIcon({ size = 20, className = '' }: IconProps) {
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
-      <circle cx="9.2" cy="10.6" r="1.25" fill="currentColor" />
-      <circle cx="12.5" cy="10.6" r="1.25" fill="currentColor" />
-      <circle cx="15.8" cy="10.6" r="1.25" fill="currentColor" fillOpacity="0.55" />
+      <circle className="kinet-svg-dot-1" cx="9.2" cy="10.6" r="1.25" fill="currentColor" />
+      <circle className="kinet-svg-dot-2" cx="12.5" cy="10.6" r="1.25" fill="currentColor" />
+      <circle className="kinet-svg-dot-3" cx="15.8" cy="10.6" r="1.25" fill="currentColor" fillOpacity="0.55" />
     </svg>
   );
 }

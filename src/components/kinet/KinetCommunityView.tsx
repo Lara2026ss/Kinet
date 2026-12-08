@@ -98,6 +98,7 @@ interface RealPost {
   timestamp: string;
   text: string;
   attachment?: RealAttachment;
+  attachments?: RealAttachment[];
   poll?: RealPoll;
   prCard?: RealPrCard;
   sticker?: RealSticker;
@@ -288,7 +289,10 @@ export function KinetCommunityView({
 
   const [draft, setDraft] = useState('');
   const [uploadingFile, setUploadingFile] = useState(false);
-  const [pendingAttachment, setPendingAttachment] = useState<RealAttachment | null>(null);
+  const [pendingAttachments, setPendingAttachments] = useState<RealAttachment[]>([]);
+  const [uploadToasts, setUploadToasts] = useState<
+    { id: string; name: string; sizeKb: number; progress: number; done: boolean }[]
+  >([]);
   const [replyingTo, setReplyingTo] = useState<{ authorName: string; text: string } | null>(null);
   const [openCommentsPostId, setOpenCommentsPostId] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState('');
@@ -349,9 +353,14 @@ export function KinetCommunityView({
     return () => window.clearInterval(id);
   }, [fetchGroups]);
 
+  const getPostFiles = (m: RealPost): RealAttachment[] => {
+    if (Array.isArray(m.attachments) && m.attachments.length > 0) return m.attachments;
+    return m.attachment ? [m.attachment] : [];
+  };
+
   const activeGroup = groups.find((g) => g.id === activeGroupId) ?? groups[0] ?? null;
   const filesInGroup = activeGroup
-    ? activeGroup.posts.filter((m) => Boolean(m.attachment)).length
+    ? activeGroup.posts.reduce((acc, m) => acc + getPostFiles(m).length, 0)
     : 0;
   const pinnedMessage = activeGroup?.posts.find((m) => m.pinned);
 
@@ -359,12 +368,13 @@ export function KinetCommunityView({
     if (!activeGroup) return [];
     const q = searchQuery.trim().toLowerCase();
     return activeGroup.posts.filter((m) => {
-      if (filterMode === 'files' && !m.attachment) return false;
+      const files = getPostFiles(m);
+      if (filterMode === 'files' && files.length === 0) return false;
       if (!q) return true;
       return (
         m.text.toLowerCase().includes(q) ||
         m.authorName.toLowerCase().includes(q) ||
-        (m.attachment?.name.toLowerCase().includes(q) ?? false) ||
+        files.some((f) => f.name.toLowerCase().includes(q)) ||
         (m.prCard?.exercise.toLowerCase().includes(q) ?? false) ||
         (m.poll?.question.toLowerCase().includes(q) ?? false)
       );
@@ -375,22 +385,47 @@ export function KinetCommunityView({
     setGroups((prev) => prev.map((g) => (g.id === updatedGroup.id ? updatedGroup : g)));
   };
 
-  const handleAttachFile = async (file: File | undefined) => {
-    if (!file || file.size > 4 * 1024 * 1024) return;
+  const handleAttachFiles = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    const files = Array.from(fileList)
+      .filter((f) => f.size > 0 && f.size <= 4 * 1024 * 1024)
+      .slice(0, Math.max(1, 4 - pendingAttachments.length));
+    if (files.length === 0) return;
+
     setUploadingFile(true);
     try {
-      const form = new FormData();
-      form.append('file', file);
-      const res = await fetch('/api/kinet/upload', { method: 'POST', body: form });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        setPendingAttachment({
-          id: data.id,
-          name: data.name,
-          sizeKb: data.sizeKb,
-          mime: data.mime,
-          url: data.url,
-        });
+      for (const file of files) {
+        const toastId = `up-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        setUploadToasts((prev) => [
+          { id: toastId, name: file.name, sizeKb, progress: 24, done: false },
+          ...prev.slice(0, 3),
+        ]);
+
+        const form = new FormData();
+        form.append('file', file);
+        const res = await fetch('/api/kinet/upload', { method: 'POST', body: form });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          setUploadToasts((prev) =>
+            prev.map((t) => (t.id === toastId ? { ...t, progress: 100, done: true } : t))
+          );
+          setPendingAttachments((prev) => [
+            ...prev.slice(0, 3),
+            {
+              id: data.id,
+              name: data.name,
+              sizeKb: data.sizeKb,
+              mime: data.mime,
+              url: data.url,
+            },
+          ]);
+          window.setTimeout(() => {
+            setUploadToasts((prev) => prev.filter((t) => t.id !== toastId));
+          }, 1800);
+        } else {
+          setUploadToasts((prev) => prev.filter((t) => t.id !== toastId));
+        }
       }
     } finally {
       setUploadingFile(false);
@@ -400,6 +435,7 @@ export function KinetCommunityView({
   const publishPost = async (payload: {
     text?: string;
     attachment?: RealAttachment;
+    attachments?: RealAttachment[];
     poll?: { question: string; options: string[] };
     prCard?: RealPrCard;
     sticker?: RealSticker;
@@ -437,14 +473,15 @@ export function KinetCommunityView({
 
   const sendMessage = async (customText?: string) => {
     const content = (customText ?? draft).trim();
-    if (!content && !pendingAttachment) return;
+    if (!content && pendingAttachments.length === 0) return;
     await publishPost({
       text: content,
-      attachment: pendingAttachment ?? undefined,
+      attachment: pendingAttachments[0],
+      attachments: pendingAttachments.length > 0 ? pendingAttachments : undefined,
       replyTo: replyingTo ?? undefined,
     });
     setDraft('');
-    setPendingAttachment(null);
+    setPendingAttachments([]);
     setReplyingTo(null);
   };
 
@@ -1155,41 +1192,69 @@ export function KinetCommunityView({
                         </div>
                       )}
 
-                      {msg.attachment && (
-                        <div className="pt-1">
-                          {msg.attachment.mime.startsWith('image/') ? (
-                            <motion.div
-                              initial={prefersReduced ? false : { opacity: 0, scale: 0.88 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                              className="rounded-xl overflow-hidden border border-[#EAECEF] bg-[#FAFAFB] max-w-[320px]"
-                            >
-                              <img
-                                src={msg.attachment.url}
-                                alt={msg.attachment.name}
-                                className="w-full max-h-[220px] object-cover"
-                              />
-                              <div className="px-2.5 py-1.5 flex items-center justify-between text-[10.5px] font-mono text-[#71717A]">
-                                <span className="truncate">{msg.attachment.name}</span>
-                                <span>{msg.attachment.sizeKb} KB</span>
+                      {(() => {
+                        const files = getPostFiles(msg);
+                        if (files.length === 0) return null;
+                        const images = files.filter((f) => f.mime.startsWith('image/'));
+                        const others = files.filter((f) => !f.mime.startsWith('image/'));
+                        return (
+                          <div className="pt-1 space-y-2">
+                            {images.length > 0 && (
+                              <div
+                                className={`grid gap-2 ${
+                                  images.length === 1 ? 'grid-cols-1 max-w-[320px]' : 'grid-cols-2 max-w-[420px]'
+                                }`}
+                              >
+                                {images.map((img, i) => (
+                                  <motion.div
+                                    key={img.id}
+                                    initial={
+                                      prefersReduced
+                                        ? false
+                                        : { opacity: 0, scale: 0.9, filter: 'blur(6px)' }
+                                    }
+                                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                                    transition={{
+                                      type: 'spring',
+                                      stiffness: 360,
+                                      damping: 26,
+                                      delay: i * 0.04,
+                                    }}
+                                    className="relative rounded-xl overflow-hidden border border-[#EAECEF] bg-[#FAFAFB]"
+                                  >
+                                    <img
+                                      src={img.url}
+                                      alt={img.name}
+                                      className={`w-full object-cover ${
+                                        images.length === 1 ? 'max-h-[220px]' : 'h-[136px]'
+                                      }`}
+                                    />
+                                    <div className="px-2 py-1 flex items-center justify-between text-[10px] font-mono text-[#71717A] bg-white/90">
+                                      <span className="truncate">{img.name}</span>
+                                      <span>{img.sizeKb} KB</span>
+                                    </div>
+                                  </motion.div>
+                                ))}
                               </div>
-                            </motion.div>
-                          ) : (
-                            <a
-                              href={msg.attachment.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[#EAECEF] bg-[#FAFAFB] text-xs text-[#18181B] hover:bg-white"
-                            >
-                              <FileText size={14} className="text-[#71717A]" />
-                              <span className="truncate max-w-[200px]">{msg.attachment.name}</span>
-                              <span className="font-mono text-[10px] text-[#9CA3AF]">
-                                {msg.attachment.sizeKb} KB
-                              </span>
-                            </a>
-                          )}
-                        </div>
-                      )}
+                            )}
+                            {others.map((doc) => (
+                              <a
+                                key={doc.id}
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[#EAECEF] bg-[#FAFAFB] text-xs text-[#18181B] hover:bg-white mr-2"
+                              >
+                                <FileText size={14} className="text-[#71717A]" />
+                                <span className="truncate max-w-[200px]">{doc.name}</span>
+                                <span className="font-mono text-[10px] text-[#9CA3AF]">
+                                  {doc.sizeKb} KB
+                                </span>
+                              </a>
+                            ))}
+                          </div>
+                        );
+                      })()}
 
                       {/* Reactions + Comments Toggle */}
                       <div className="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
@@ -1301,8 +1366,8 @@ export function KinetCommunityView({
               )}
             </AnimatePresence>
 
-            {/* Reply / Scaled Attachment Preview */}
-            {(replyingTo || pendingAttachment || uploadingFile) && (
+            {/* Reply / Multi-Image Dither-to-Sharp Preview Strip (@benchodev) */}
+            {(replyingTo || pendingAttachments.length > 0 || uploadingFile) && (
               <div className="px-4 py-2.5 bg-white border-t border-[#EAECEF] space-y-2">
                 {replyingTo && (
                   <div className="flex items-center justify-between gap-2 text-[11.5px] text-[#52525B]">
@@ -1321,33 +1386,61 @@ export function KinetCommunityView({
                 {uploadingFile && (
                   <div className="flex items-center gap-2 text-xs text-[#71717A]">
                     <Loader2 size={14} className="animate-spin" style={{ color: accentHex }} />
-                    <span>Subiendo archivo real al servidor…</span>
+                    <span>Subiendo archivos al servidor…</span>
                   </div>
                 )}
-                {pendingAttachment && (
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {pendingAttachment.mime.startsWith('image/') && (
-                        <motion.img
-                          initial={prefersReduced ? false : { opacity: 0, scale: 0.7 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-                          src={pendingAttachment.url}
-                          alt={pendingAttachment.name}
-                          className="w-11 h-11 rounded-xl object-cover border border-[#EAECEF]"
-                        />
-                      )}
-                      <span className="text-xs text-[#52525B] truncate">
-                        Listo: <strong>{pendingAttachment.name}</strong> ({pendingAttachment.sizeKb} KB)
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setPendingAttachment(null)}
-                      className="text-[#71717A] hover:text-[#18181B] cursor-pointer"
-                    >
-                      <X size={14} />
-                    </button>
+                {pendingAttachments.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {pendingAttachments.map((att, idx) => (
+                      <motion.div
+                        key={att.id}
+                        initial={
+                          prefersReduced
+                            ? false
+                            : { opacity: 0, scale: 0.72, filter: 'blur(6px)' }
+                        }
+                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 24, delay: idx * 0.04 }}
+                        className="relative flex items-center gap-2 p-1.5 pr-2.5 rounded-xl border border-[#EAECEF] bg-[#FAFAFB]"
+                      >
+                        {att.mime.startsWith('image/') ? (
+                          <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#EAECEF]">
+                            <img
+                              src={att.url}
+                              alt={att.name}
+                              className="w-full h-full object-cover"
+                            />
+                            <motion.div
+                              initial={{ scaleY: 1 }}
+                              animate={{ scaleY: 0 }}
+                              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                              style={{ transformOrigin: 'bottom center' }}
+                              className="absolute inset-0 bg-white/70 backdrop-blur-[2px] pointer-events-none"
+                            />
+                          </div>
+                        ) : (
+                          <FileText size={16} className="text-[#71717A] ml-1" />
+                        )}
+                        <div className="min-w-0 max-w-[110px]">
+                          <span className="block text-[11px] font-medium text-[#18181B] truncate">
+                            {att.name}
+                          </span>
+                          <span className="block font-mono text-[9.5px] text-[#71717A]">
+                            {att.sizeKb} KB
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={`Quitar ${att.name}`}
+                          onClick={() =>
+                            setPendingAttachments((prev) => prev.filter((x) => x.id !== att.id))
+                          }
+                          className="text-[#9CA3AF] hover:text-[#18181B] cursor-pointer"
+                        >
+                          <X size={13} />
+                        </button>
+                      </motion.div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -1462,10 +1555,11 @@ export function KinetCommunityView({
               <input
                 ref={fileInputRef}
                 type="file"
+                multiple
                 accept="image/*,.pdf,.json,.csv,.txt"
                 className="hidden"
                 onChange={(e) => {
-                  handleAttachFile(e.target.files?.[0]);
+                  handleAttachFiles(e.target.files);
                   e.target.value = '';
                 }}
               />
@@ -1510,6 +1604,51 @@ export function KinetCommunityView({
           </div>
         )}
       </div>
+
+      {/* Depth-of-Field File Upload Toast Stack (@a1x45h) */}
+      <AnimatePresence>
+        {uploadToasts.length > 0 && (
+          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[300px] pointer-events-none">
+            <div className="relative h-[64px]">
+              {uploadToasts.map((toast, i) => (
+                <motion.div
+                  key={toast.id}
+                  initial={prefersReduced ? false : { opacity: 0, y: 18, scale: 0.92 }}
+                  animate={{
+                    opacity: Math.max(0.45, 1 - i * 0.22),
+                    y: -i * 10,
+                    scale: 1 - i * 0.05,
+                    filter: `blur(${i * 1.6}px)`,
+                  }}
+                  exit={{ opacity: 0, y: 14, scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                  style={{ zIndex: 20 - i }}
+                  className="absolute inset-x-0 bottom-0 p-3 rounded-2xl bg-white border border-[#EAECEF] shadow-[0_14px_36px_rgba(15,23,42,0.12)] space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-[#18181B] truncate">{toast.name}</span>
+                    <span className="font-mono text-[10px] text-[#71717A] shrink-0">
+                      {toast.done ? 'Listo ✓' : `${toast.sizeKb} KB`}
+                    </span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[#F1F3F5] overflow-hidden">
+                    <motion.div
+                      initial={{ scaleX: 0.15 }}
+                      animate={{ scaleX: toast.progress / 100 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      style={{
+                        transformOrigin: 'left center',
+                        backgroundColor: toast.done ? '#059669' : accentHex,
+                      }}
+                      className="h-full w-full rounded-full"
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

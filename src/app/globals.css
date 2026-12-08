@@ -662,8 +662,78 @@ main:not(#main-content) { min-height: 60vh; }
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .kinet-vnav-item:hover .kinet-nav-icon svg {
-  transform: translateY(-1.5px) scale(1.06);
+  transform: translateY(-1px) scale(1.06);
 }
 .kinet-vnav-item:active .kinet-nav-icon svg {
   transform: scale(0.94);
+}
+
+/* Warm Diffused Animated Gradient Typography (Hola Lara Lozano reference) */
+@keyframes kinet-gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.kinet-gradient-greeting {
+  background-image: linear-gradient(90deg, #FBBF24 0%, #F97316 34%, #EA580C 68%, #DC2626 100%);
+  background-size: 180% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kinet-gradient-flow 6.5s ease-in-out infinite;
+}
+
+/* Bespoke SVG Part Micro-Animations (@doriannvdv + @keviduk) */
+@keyframes kinet-pin-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-2.4px); }
+}
+@keyframes kinet-dot-wave {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-1.8px); opacity: 1; }
+}
+@keyframes kinet-needle-sweep {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes kinet-dumbbell-lift {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  45% { transform: rotate(-6deg) translateY(-1.2px); }
+}
+
+.kinet-vnav-item:hover .kinet-svg-pin,
+button:hover .kinet-svg-pin {
+  animation: kinet-pin-hop 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kinet-vnav-item:hover .kinet-svg-dumbbell,
+button:hover .kinet-svg-dumbbell {
+  transform-origin: 12px 12px;
+  animation: kinet-dumbbell-lift 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kinet-vnav-item:hover .kinet-svg-needle,
+button:hover .kinet-svg-needle {
+  transform-origin: 12px 16.5px;
+  animation: kinet-needle-sweep 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kinet-vnav-item:hover .kinet-svg-dot-1,
+button:hover .kinet-svg-dot-1 {
+  animation: kinet-dot-wave 480ms ease-in-out 0ms;
+}
+.kinet-vnav-item:hover .kinet-svg-dot-2,
+button:hover .kinet-svg-dot-2 {
+  animation: kinet-dot-wave 480ms ease-in-out 85ms;
+}
+.kinet-vnav-item:hover .kinet-svg-dot-3,
+button:hover .kinet-svg-dot-3 {
+  animation: kinet-dot-wave 480ms ease-in-out 170ms;
+}
+.kinet-svg-knob-a,
+.kinet-svg-knob-b {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:hover .kinet-svg-knob-a {
+  transform: translateX(2.4px);
+}
+button:hover .kinet-svg-knob-b {
+  transform: translateX(-2.4px);
 }
