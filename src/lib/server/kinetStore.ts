@@ -49,6 +49,23 @@ export interface RealPrCard {
   reps: string;
 }
 
+export interface RealSticker {
+  id: string;
+  label: string;
+  sub: string;
+  emoji: string;
+  color: string;
+}
+
+export interface RealGroupTask {
+  id: string;
+  title: string;
+  meta: string;
+  done: boolean;
+  createdBy: string;
+  createdAt: string;
+}
+
 export interface RealComment {
   id: string;
   authorId: string;
@@ -71,6 +88,7 @@ export interface RealPost {
   attachment?: RealAttachment;
   poll?: RealPoll;
   prCard?: RealPrCard;
+  sticker?: RealSticker;
   pinned?: boolean;
   replyTo?: { authorName: string; text: string };
   reactions: Record<string, string[]>;
@@ -96,6 +114,7 @@ export interface RealGroup {
   createdAt: string;
   members: GroupMember[];
   posts: RealPost[];
+  tasks?: RealGroupTask[];
 }
 
 interface KinetStoreData {
@@ -130,6 +149,24 @@ function defaultStore(): KinetStoreData {
         createdBy: 'system',
         createdAt: now,
         members: [],
+        tasks: [
+          {
+            id: 'task-1',
+            title: 'Registrar tu marca base de press banca o sentadilla esta semana',
+            meta: 'Fuerza · 3 min',
+            done: false,
+            createdBy: 'Kinet',
+            createdAt: 'Hoy',
+          },
+          {
+            id: 'task-2',
+            title: 'Subir foto real de perfil o check-in de progreso en el grupo',
+            meta: 'Perfil · Rápido',
+            done: false,
+            createdBy: 'Kinet',
+            createdAt: 'Hoy',
+          },
+        ],
         posts: [
           {
             id: 'post-welcome-1',
@@ -155,6 +192,24 @@ function defaultStore(): KinetStoreData {
         createdBy: 'system',
         createdAt: now,
         members: [],
+        tasks: [
+          {
+            id: 'task-1',
+            title: 'Registrar tu marca base de press banca o sentadilla esta semana',
+            meta: 'Fuerza · 3 min',
+            done: false,
+            createdBy: 'Kinet',
+            createdAt: 'Hoy',
+          },
+          {
+            id: 'task-2',
+            title: 'Subir foto real de perfil o check-in de progreso en el grupo',
+            meta: 'Perfil · Rápido',
+            done: false,
+            createdBy: 'Kinet',
+            createdAt: 'Hoy',
+          },
+        ],
         posts: [],
       },
     ],
@@ -396,6 +451,7 @@ export function createRealPost(
     attachment?: RealAttachment;
     poll?: { question: string; options: string[] };
     prCard?: RealPrCard;
+    sticker?: RealSticker;
     replyTo?: { authorName: string; text: string };
   }
 ): { ok: boolean; post?: RealPost; group?: RealGroup; error?: string } {
@@ -438,6 +494,7 @@ export function createRealPost(
         }
       : undefined,
     prCard: input.prCard,
+    sticker: input.sticker,
     replyTo: input.replyTo,
     reactions: input.prCard ? { '🔥': [user.id] } : {},
     comments: [],
@@ -507,6 +564,42 @@ export function mutateRealPost(
       text: clean,
       createdAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
     });
+  }
+
+  writeStore(store);
+  return { ok: true, group: grp };
+}
+
+export function mutateGroupTasks(
+  uid: string,
+  groupId: string,
+  action:
+    | { type: 'add'; title: string; meta?: string }
+    | { type: 'toggle'; taskId: string }
+    | { type: 'delete'; taskId: string }
+): { ok: boolean; group?: RealGroup; error?: string } {
+  const store = readStore();
+  const grp = store.groups.find((g) => g.id === groupId);
+  if (!grp) return { ok: false, error: 'Grupo no encontrado.' };
+  if (!Array.isArray(grp.tasks)) grp.tasks = [];
+
+  if (action.type === 'add') {
+    const clean = action.title.trim();
+    if (!clean) return { ok: false, error: 'Título vacío.' };
+    const user = store.profiles[uid] ?? getOrCreateProfile(uid);
+    grp.tasks.push({
+      id: `tsk-${crypto.randomBytes(4).toString('hex')}`,
+      title: clean,
+      meta: action.meta?.trim() || 'Grupo',
+      done: false,
+      createdBy: user.name,
+      createdAt: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }),
+    });
+  } else if (action.type === 'toggle') {
+    const t = grp.tasks.find((item) => item.id === action.taskId);
+    if (t) t.done = !t.done;
+  } else if (action.type === 'delete') {
+    grp.tasks = grp.tasks.filter((item) => item.id !== action.taskId);
   }
 
   writeStore(store);

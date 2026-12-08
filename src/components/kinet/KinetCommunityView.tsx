@@ -18,12 +18,40 @@ import {
   Search,
   Send,
   Share2,
+  Smile,
   Trash2,
   Trophy,
   Users,
   X,
 } from 'lucide-react';
 import type { KinetUserProfile } from './routineGenerator';
+import { KinetGroupCallHuddle } from './KinetGroupCallHuddle';
+import { KinetGroupTaskList, type GroupTaskItem } from './KinetGroupTaskList';
+
+interface RealSticker {
+  id: string;
+  label: string;
+  sub: string;
+  emoji: string;
+  color: string;
+}
+
+const GYM_STICKERS: RealSticker[] = [
+  { id: 'pr-broken', label: 'PR ROTO', sub: 'Nueva marca', emoji: '🏆', color: '#FF4D1C' },
+  { id: 'beast-mode', label: 'MODO BESTIA', sub: 'Sin excusas', emoji: '🔥', color: '#EA580C' },
+  { id: 'heavy-plate', label: 'DISCO 25 KG', sub: 'Carga pesada', emoji: '🏋️', color: '#2563EB' },
+  { id: 'good-set', label: 'SERIE LIMPIA', sub: 'Técnica 10/10', emoji: '💪', color: '#059669' },
+  { id: 'energy-up', label: 'A TOPE', sub: 'Energía al 100', emoji: '⚡', color: '#D97706' },
+  { id: 'hydrate', label: 'AGUA', sub: 'Hidratación', emoji: '💧', color: '#0284C7' },
+  { id: 'rest-ok', label: 'DESCANSO', sub: 'Recuperando', emoji: '⏱️', color: '#7C3AED' },
+  { id: 'done-day', label: 'CUMPLIDO', sub: 'Entreno listo', emoji: '🚀', color: '#18181B' },
+];
+
+const CHAT_EMOJIS = [
+  '🔥', '💪', '🏆', '⚡', '🏋️', '👏', '🚀', '💯',
+  '😅', '😎', '🫡', '🤝', '💧', '⏱️', '🥗', '🎯',
+  '❤️', '🙌', '📈', '✅',
+];
 
 interface RealAttachment {
   id: string;
@@ -72,6 +100,7 @@ interface RealPost {
   attachment?: RealAttachment;
   poll?: RealPoll;
   prCard?: RealPrCard;
+  sticker?: RealSticker;
   pinned?: boolean;
   replyTo?: { authorName: string; text: string };
   reactions: Record<string, string[]>;
@@ -97,6 +126,7 @@ interface RealGroup {
   createdAt: string;
   members: GroupMember[];
   posts: RealPost[];
+  tasks?: GroupTaskItem[];
 }
 
 interface KinetCommunityViewProps {
@@ -284,6 +314,8 @@ export function KinetCommunityView({
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'files'>('all');
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerTab, setPickerTab] = useState<'stickers' | 'emojis'>('stickers');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -370,6 +402,7 @@ export function KinetCommunityView({
     attachment?: RealAttachment;
     poll?: { question: string; options: string[] };
     prCard?: RealPrCard;
+    sticker?: RealSticker;
     replyTo?: { authorName: string; text: string };
   }) => {
     if (!activeGroup) return;
@@ -377,6 +410,24 @@ export function KinetCommunityView({
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (res.ok && data.ok && data.group) {
+      syncUpdatedGroup(data.group);
+    }
+  };
+
+  const mutateTask = async (
+    action:
+      | { type: 'add'; title: string; meta?: string }
+      | { type: 'toggle'; taskId: string }
+      | { type: 'delete'; taskId: string }
+  ) => {
+    if (!activeGroup) return;
+    const res = await fetch(`/api/kinet/groups/${activeGroup.id}/tasks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(action),
     });
     const data = await res.json();
     if (res.ok && data.ok && data.group) {
@@ -647,9 +698,20 @@ export function KinetCommunityView({
           </form>
         </aside>
 
-        {/* Active Group Feed + Real Composer */}
+        {/* Active Group Feed + Tasks + Voice/Video Huddle + Real Composer */}
         {activeGroup && (
-          <section className="md:col-span-8 rounded-[20px] border border-[#EAECEF] bg-[#FAFAFB] flex flex-col overflow-hidden">
+          <div className="md:col-span-8 space-y-4">
+            {/* Upgraded Group Tasks & Checklists (@maybepratik 1lh + @nazmijavierl tray) */}
+            <KinetGroupTaskList
+              groupName={activeGroup.name}
+              tasks={activeGroup.tasks ?? []}
+              accentHex={accentHex}
+              onAddTask={(title, meta) => mutateTask({ type: 'add', title, meta })}
+              onToggleTask={(taskId) => mutateTask({ type: 'toggle', taskId })}
+              onDeleteTask={(taskId) => mutateTask({ type: 'delete', taskId })}
+            />
+
+            <section className="rounded-[20px] border border-[#EAECEF] bg-[#FAFAFB] flex flex-col overflow-hidden">
             {/* Header with Real Invite Code & Post Types */}
             <div className="px-4 py-3.5 bg-white border-b border-[#EAECEF] space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -679,6 +741,15 @@ export function KinetCommunityView({
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
+                  <KinetGroupCallHuddle
+                    groupName={activeGroup.name}
+                    currentUserName={profile.name || 'Atleta'}
+                    currentUserAvatar={profile.avatarUrl}
+                    members={activeGroup.members
+                      .filter((m) => m.id !== uid)
+                      .map((m) => ({ id: m.id, name: m.name, avatarUrl: m.avatarUrl }))}
+                    accentHex={accentHex}
+                  />
                   <button
                     type="button"
                     onClick={() => sendMessage(currentSessionSummary)}
@@ -976,6 +1047,33 @@ export function KinetCommunityView({
                         </p>
                       )}
 
+                      {/* Gym Sticker Card */}
+                      {msg.sticker && (
+                        <motion.div
+                          initial={prefersReduced ? false : { scale: 0.85, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                          style={{
+                            backgroundColor: `${msg.sticker.color}12`,
+                            borderColor: `${msg.sticker.color}38`,
+                          }}
+                          className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border"
+                        >
+                          <span className="text-2xl leading-none">{msg.sticker.emoji}</span>
+                          <div>
+                            <span
+                              style={{ color: msg.sticker.color }}
+                              className="block font-display text-xs font-bold tracking-[0.04em]"
+                            >
+                              {msg.sticker.label}
+                            </span>
+                            <span className="block font-mono text-[10px] text-[#71717A]">
+                              {msg.sticker.sub}
+                            </span>
+                          </div>
+                        </motion.div>
+                      )}
+
                       {msg.prCard && (
                         <div
                           style={{ backgroundColor: `${accentHex}0D`, borderColor: `${accentHex}38` }}
@@ -1255,6 +1353,104 @@ export function KinetCommunityView({
               </div>
             )}
 
+            {/* Stickers & Emojis Popover Tray */}
+            <AnimatePresence>
+              {pickerOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="overflow-hidden bg-white border-t border-[#EAECEF]"
+                >
+                  <div className="p-3 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex p-0.5 rounded-xl bg-[#F8F9FA] border border-[#EAECEF] text-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => setPickerTab('stickers')}
+                          className={`px-2.5 py-1 rounded-lg font-medium cursor-pointer ${
+                            pickerTab === 'stickers'
+                              ? 'bg-white text-[#18181B] shadow-sm'
+                              : 'text-[#71717A]'
+                          }`}
+                        >
+                          Stickers Gym
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPickerTab('emojis')}
+                          className={`px-2.5 py-1 rounded-lg font-medium cursor-pointer ${
+                            pickerTab === 'emojis'
+                              ? 'bg-white text-[#18181B] shadow-sm'
+                              : 'text-[#71717A]'
+                          }`}
+                        >
+                          Emojis
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Cerrar stickers y emojis"
+                        onClick={() => setPickerOpen(false)}
+                        className="text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+
+                    <div className="p-2 rounded-[14px] bg-[#F8F9FA] border border-[#F1F3F5]">
+                      {pickerTab === 'stickers' ? (
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                          {GYM_STICKERS.map((st) => (
+                            <motion.button
+                              key={st.id}
+                              type="button"
+                              whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                              onClick={async () => {
+                                await publishPost({ sticker: st });
+                                setPickerOpen(false);
+                              }}
+                              style={{
+                                borderColor: `${st.color}30`,
+                              }}
+                              className="p-2 rounded-xl bg-white border hover:shadow-sm flex items-center gap-2 text-left transition-shadow cursor-pointer"
+                            >
+                              <span className="text-lg leading-none">{st.emoji}</span>
+                              <div className="min-w-0">
+                                <span
+                                  style={{ color: st.color }}
+                                  className="block font-display text-[10.5px] font-bold truncate"
+                                >
+                                  {st.label}
+                                </span>
+                                <span className="block text-[9.5px] text-[#71717A] truncate">
+                                  {st.sub}
+                                </span>
+                              </div>
+                            </motion.button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-10 gap-1">
+                          {CHAT_EMOJIS.map((em) => (
+                            <button
+                              key={em}
+                              type="button"
+                              onClick={() => setDraft((prev) => prev + em)}
+                              className="h-8 rounded-lg hover:bg-white text-base flex items-center justify-center transition-colors cursor-pointer"
+                            >
+                              {em}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Composer */}
             <form
               onSubmit={(e) => {
@@ -1281,6 +1477,19 @@ export function KinetCommunityView({
               >
                 <Paperclip size={15} />
               </button>
+              <button
+                type="button"
+                aria-label="Abrir stickers y emojis"
+                onClick={() => setPickerOpen((v) => !v)}
+                style={
+                  pickerOpen
+                    ? { borderColor: accentHex, color: accentHex }
+                    : undefined
+                }
+                className="w-9 h-9 rounded-xl border border-[#EAECEF] bg-[#FAFAFB] hover:bg-white text-[#52525B] hover:text-[#18181B] flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <Smile size={16} />
+              </button>
               <input
                 type="text"
                 value={draft}
@@ -1297,7 +1506,8 @@ export function KinetCommunityView({
                 <Send size={14} />
               </button>
             </form>
-          </section>
+            </section>
+          </div>
         )}
       </div>
     </div>

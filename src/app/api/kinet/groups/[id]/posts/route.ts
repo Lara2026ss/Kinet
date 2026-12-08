@@ -27,6 +27,15 @@ const CreatePostSchema = z.object({
       reps: z.string().trim().min(1).max(12),
     })
     .optional(),
+  sticker: z
+    .object({
+      id: z.string().min(1).max(32),
+      label: z.string().min(1).max(40),
+      sub: z.string().max(60),
+      emoji: z.string().min(1).max(8),
+      color: z.string().min(4).max(20),
+    })
+    .optional(),
   replyTo: z
     .object({
       authorName: z.string().max(60),
@@ -48,7 +57,7 @@ export async function POST(
       return NextResponse.json({ ok: false, error: 'Publicación inválida.' }, { status: 400 });
     }
     const d = parsed.data;
-    if (!d.text?.trim() && !d.attachment && !d.poll && !d.prCard) {
+    if (!d.text?.trim() && !d.attachment && !d.poll && !d.prCard && !d.sticker) {
       return NextResponse.json({ ok: false, error: 'La publicación está vacía.' }, { status: 400 });
     }
 
